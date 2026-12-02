@@ -1,27 +1,33 @@
 {
-  "lastUpdated": "01 de diciembre de 2026 — 13:37 UTC",
+  "lastUpdated": "02 de diciembre de 2026 — 12:09 UTC",
   "ticker": [
-    "A tent in Gaza offers children with autism a space to learn and connect",
-    "Arsenal handball VAR controversy: Man City boss Maresca says answers needed",
-    "Kim Jong Un arrives in China for state visit",
-    "Israel’s Eisenkot reaches coalition deal with Naftali Bennett, Yair Lapid",
-    "Greta Thunberg warns fascism rising ‘everywhere’ as Swedish far right rally",
-    "Israeli settlers set fire to three churches in West Bank",
-    "‘Slopaganda’ wins Oxford word of the year amid rising fears of AI influence",
-    "India and Pakistan have a new battlefield: Netflix",
-    "Who is Bassam al-Hassan, the Syrian general arrested in Lebanon?",
-    "Why is North Korea’s Kim Jong Un visiting China now?",
-    "Russian daytime attacks kill four people in Ukraine’s capital, Kyiv",
-    "Palestine weekly: Israel kills Gaza officials; settlers run amok",
-    "Uzbekistan’s Sindarov leads Gukesh 4-2 in World Chess Championship",
-    "HIV infections rise in several countries as prevention funding falls",
-    "Why is Estonia closing all border crossings with Russia?"
+    "Tiger Woods ready for comeback after injury and arrest",
+    "Pope Leo condemns ‘racist’ settler attacks on Palestinian churches",
+    "Israel’s ‘religious war’ threatens Christian survival in the Holy Land",
+    "Pressure on Hezbollah as Beirut refers explosives case to Judicial Council",
+    "Barcelona vs Atletico: La Liga — preview, team news, predictions",
+    "US Supreme Court to hear cases against assault weapon bans: What we know",
+    "Nvidia’s Huang denies sharing secrets: Key takeaways from Congress hearing",
+    "Winter storm exposes Gaza’s fragile shelters, risks meningitis outbreak",
+    "Greek students solve housing problems by becoming ‘refugees’",
+    "The resurgence of Bangladesh’s Jamaat-e-Islami",
+    "What happens to Warren Buffett’s $160bn fortune after his death?",
+    "At least six killed in Russian strike on Ukraine’s Kharkiv",
+    "UAE withdraws from Quad group set up to end war in Sudan",
+    "Deadly floods across southern California and northern Mexico",
+    "Jerusalem bishop fears ‘religious war’ after church attacks"
   ],
   "sections": [
     {
       "flag": "🌍",
       "label": "GEOPOLÍTICA Y CONFLICTO",
       "rows": [
+        {
+          "event": "Will Oded Forer be the next Israeli Minister of Interior?",
+          "odds": "+1090",
+          "params": "Fuente: Polymarket",
+          "moved": "none"
+        },
         {
           "event": "EU country expels Russian ambassador by December 31?",
           "odds": "+900",
@@ -33,10 +39,16 @@
           "odds": "+1566",
           "params": "Fuente: Polymarket",
           "moved": "none"
-        },
+        }
+      ]
+    },
+    {
+      "flag": "💰",
+      "label": "ECONOMÍA Y RECURSOS",
+      "rows": [
         {
-          "event": "Will Borussia Dortmund be the 2026-27 Bundesliga champion?",
-          "odds": "+426",
+          "event": "Will the 2-year Treasury yield hit 4.90% before 2027?",
+          "odds": "-185",
           "params": "Fuente: Polymarket",
           "moved": "none"
         }
@@ -46,6 +58,12 @@
       "flag": "🏛️",
       "label": "POLÍTICA INTERNACIONAL",
       "rows": [
+        {
+          "event": "Will the Democrats win Texas in the 2028 Presidential Election?",
+          "odds": "+143",
+          "params": "Fuente: Polymarket",
+          "moved": "none"
+        },
         {
           "event": "Conservatives flip Liberals for Canada Seats Polls in 2026?",
           "odds": "+1654",
@@ -59,32 +77,32 @@
       "label": "ESCENARIOS GLOBALES",
       "rows": [
         {
-          "event": "Barnet FC vs. Rotherham United FC: Both Teams to Score",
-          "odds": "-143",
+          "event": "Exact Score: PFK Mash AL Mubarek 1 - 1 FK Neftchi Fargona?",
+          "odds": "+1566",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
         {
-          "event": "CA Bucaramanga vs. AD Cali: Both Teams to Score",
-          "odds": "-104",
+          "event": "M15 Santa Cruz: Felipe De Dios vs Leon Achurra Correa",
+          "odds": "-1328",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
         {
-          "event": "Hofstra Pride vs. LSU Tigers",
-          "odds": "+233",
+          "event": "Will Kroger (KR) beat quarterly earnings?",
+          "odds": "-156",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
         {
-          "event": "Will any other model be the best AI model on December 7, 2026?",
-          "odds": "+400",
+          "event": "Will OpenAI be the third-best AI Agent Lab at the end of December 2026?",
+          "odds": "-1150",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
         {
-          "event": "North Carolina State Wolfpack vs. Ole Miss Rebels (W)",
-          "odds": "-117",
+          "event": "Will the Bank of Japan increase the uncollateralized overnight call rate by 25 bps at the January meeting?",
+          "odds": "+455",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
@@ -101,8 +119,8 @@
           "moved": "none"
         },
         {
-          "event": "Will Lovable be acquired before 2027?",
-          "odds": "+2339",
+          "event": "Colorado Buffaloes vs. Denver Pioneers (W)",
+          "odds": "-3233",
           "params": "Fuente: Polymarket",
           "moved": "none"
         }
