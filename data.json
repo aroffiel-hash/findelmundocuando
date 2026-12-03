@@ -1,21 +1,21 @@
 {
-  "lastUpdated": "02 de diciembre de 2026 — 12:09 UTC",
+  "lastUpdated": "03 de diciembre de 2026 — 15:30 UTC",
   "ticker": [
-    "Tiger Woods ready for comeback after injury and arrest",
-    "Pope Leo condemns ‘racist’ settler attacks on Palestinian churches",
-    "Israel’s ‘religious war’ threatens Christian survival in the Holy Land",
-    "Pressure on Hezbollah as Beirut refers explosives case to Judicial Council",
-    "Barcelona vs Atletico: La Liga — preview, team news, predictions",
-    "US Supreme Court to hear cases against assault weapon bans: What we know",
-    "Nvidia’s Huang denies sharing secrets: Key takeaways from Congress hearing",
-    "Winter storm exposes Gaza’s fragile shelters, risks meningitis outbreak",
-    "Greek students solve housing problems by becoming ‘refugees’",
-    "The resurgence of Bangladesh’s Jamaat-e-Islami",
-    "What happens to Warren Buffett’s $160bn fortune after his death?",
-    "At least six killed in Russian strike on Ukraine’s Kharkiv",
-    "UAE withdraws from Quad group set up to end war in Sudan",
-    "Deadly floods across southern California and northern Mexico",
-    "Jerusalem bishop fears ‘religious war’ after church attacks"
+    "US oil reserve hits lowest level in more than four decades",
+    "Four injured in Riyadh after Houthi missile intercepted",
+    "Eighty UK MPs sign motion demanding gov’t urgently act to get aid into Gaza",
+    "New Ebola vaccine now being tested in DRC: Is it a silver bullet?",
+    "Several Syrian soldiers killed in ‘military exercise’ in Saudi Arabia",
+    "‘Tragedy’: Rains flood tents, hospitals in Gaza amid Israeli aid curbs",
+    "Spotify Wrapped sparks backlash over data and links to Israel and ICE",
+    "Four killed in Russian attack on Kyiv shopping centre",
+    "UNRWA chief says agency fired 70 Gaza workers over risk of Israeli attacks",
+    "Bennett’s party dumps him: What it means for Eisenkot, Israel gov’t talks",
+    "Italy’s Salvini calls Islam the country’s ‘number one problem’",
+    "Mother grieves drowned child amid flooding in Gaza",
+    "‘Strongest El Nino on record’ to peak in December-January, UN warns",
+    "LIVE: Nvidia CEO Jensen Huang testifies at Senate hearing on China chips",
+    "Trump’s cyber chief pick bought Oracle shares before announcing $7bn deal"
   ],
   "sections": [
     {
@@ -29,8 +29,14 @@
           "moved": "none"
         },
         {
-          "event": "EU country expels Russian ambassador by December 31?",
-          "odds": "+900",
+          "event": "Will China’s CPI increase by between 0.5% and 0.6% over the 12 month period ending in November 2026?",
+          "odds": "-132",
+          "params": "Fuente: Polymarket",
+          "moved": "none"
+        },
+        {
+          "event": "US x Iran effective ceasefire continues through December 7, 2026?",
+          "odds": "-222",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
@@ -39,16 +45,10 @@
           "odds": "+1566",
           "params": "Fuente: Polymarket",
           "moved": "none"
-        }
-      ]
-    },
-    {
-      "flag": "💰",
-      "label": "ECONOMÍA Y RECURSOS",
-      "rows": [
+        },
         {
-          "event": "Will the 2-year Treasury yield hit 4.90% before 2027?",
-          "odds": "-185",
+          "event": "Israel military action against Lebanon on December 22?",
+          "odds": "-488",
           "params": "Fuente: Polymarket",
           "moved": "none"
         }
@@ -77,26 +77,14 @@
       "label": "ESCENARIOS GLOBALES",
       "rows": [
         {
-          "event": "Exact Score: PFK Mash AL Mubarek 1 - 1 FK Neftchi Fargona?",
-          "odds": "+1566",
+          "event": "Will the highest temperature in Austin be between 82-83°F on December 5?",
+          "odds": "+117",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
         {
-          "event": "M15 Santa Cruz: Felipe De Dios vs Leon Achurra Correa",
-          "odds": "-1328",
-          "params": "Fuente: Polymarket",
-          "moved": "none"
-        },
-        {
-          "event": "Will Kroger (KR) beat quarterly earnings?",
-          "odds": "-156",
-          "params": "Fuente: Polymarket",
-          "moved": "none"
-        },
-        {
-          "event": "Will OpenAI be the third-best AI Agent Lab at the end of December 2026?",
-          "odds": "-1150",
+          "event": "Will the lowest temperature in Hong Kong be 25°C on December 5?",
+          "odds": "+2400",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
@@ -107,8 +95,20 @@
           "moved": "none"
         },
         {
+          "event": "Will \"The Angry Birds Movie 3\" score at least 50 on the Rotten Tomatoes Tomatometer?",
+          "odds": "-132",
+          "params": "Fuente: Polymarket",
+          "moved": "none"
+        },
+        {
           "event": "Counter-Strike: TTG Esports vs DINERO (BO1) - ESEA Advanced Europe Regular Season",
           "odds": "+455",
+          "params": "Fuente: Polymarket",
+          "moved": "none"
+        },
+        {
+          "event": "Will Abstract launch a token by March 31, 2027?",
+          "odds": "+2464",
           "params": "Fuente: Polymarket",
           "moved": "none"
         },
@@ -119,8 +119,8 @@
           "moved": "none"
         },
         {
-          "event": "Colorado Buffaloes vs. Denver Pioneers (W)",
-          "odds": "-3233",
+          "event": "Will Lovable be acquired before 2027?",
+          "odds": "+2339",
           "params": "Fuente: Polymarket",
           "moved": "none"
         }
