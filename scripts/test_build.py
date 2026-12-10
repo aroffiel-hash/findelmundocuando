@@ -63,6 +63,30 @@ class Tipos(unittest.TestCase):
         self.assertEqual(B.fecha_es('December 11'), '11 de diciembre')
         self.assertEqual(B.fecha_es('June 2027'), 'junio de 2027')
         self.assertEqual(B.fecha_es('Gadi Eisenkot'), '')
+        self.assertEqual(B.con_plazo('Houthis enter Aden by...?', '31 de diciembre de 2026'), 'antes del 31 de diciembre de 2026')
+        self.assertEqual(B.con_plazo('Israel x Iran ceasefire continues through...?', '11 de diciembre'), 'hasta el 11 de diciembre')
+        self.assertEqual(B.con_plazo('US recession by...?', 'junio de 2027'), 'antes de junio de 2027')
+        self.assertEqual(B.con_plazo('Nigerian Presidential Election Winner', ''), '')
+
+
+class Glosario(unittest.TestCase):
+    G = B.carga(B.DATOS / 'glosario.json')
+
+    def test_archivo(self):
+        ids = [x['id'] for x in self.G['entradas']]
+        self.assertEqual(len(ids), len(set(ids)))
+        for x in self.G['entradas']:
+            self.assertTrue(x['t'] and x['q'] and x['d'], x['id'])
+            if x.get('claves'):
+                B.re.compile(x['claves'])
+
+    def test_liga(self):
+        g = lambda titulo, paises: B.glosa_de(dict(titulo_en=titulo, paises=paises), self.G)
+        self.assertEqual(g('Houthis enter Aden by...?', ['887']), ['huties', 'aden', 'p-887'])
+        self.assertEqual(g('Will China invade Taiwan by end of 2026?', ['156', '158']), ['p-158', 'invadir', 'p-156'])
+        self.assertEqual(g('US strike on Mexico by...?', ['484', '840']), ['ataque'])
+        self.assertEqual(g('Nguesso out as President of the Republic of the Congo by December 31, 2026?', ['180']), [])
+        self.assertEqual(g('Tshisekedi out as President of the DRC by December 31, 2026?', ['180']), ['p-180'])
 
 
 class Titulares(unittest.TestCase):

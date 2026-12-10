@@ -394,3 +394,19 @@ LECTURAS = [
          'Un siglo de historia palestina contado por un historiador y su familia.'),
     ]),
 ]
+
+# Una línea por sector para quien llega sin contexto. Sale debajo del título de cada sector.
+SECTOR_NOTAS = {
+    'nuclear': 'Bombas atómicas, pruebas y tratados: lo que podría acabar con todo de un golpe.',
+    'asia-occidental': 'Lo que la prensa suele llamar «Medio Oriente»: Irán, Israel, Palestina, Yemen, Siria y el golfo Pérsico.',
+    'europa': 'La guerra de Rusia en Ucrania y lo que arrastra en el resto de Europa.',
+    'asia-oriental': 'China, Taiwán, las dos Coreas, Japón y Filipinas.',
+    'asia-sur': 'India, Pakistán, Bangladés y sus vecinos.',
+    'africa': 'Sudán, el Cuerno de África, el Congo y el resto del continente. Es de lo que menos se apuesta.',
+    'america-latina': 'Lo que EE.UU. hace o amenaza con hacer en México, Cuba, Venezuela y el resto de la región.',
+    'eeuu': 'Las guerras, aranceles y decisiones de Washington que pegan fuera de sus fronteras.',
+    'economia': 'Petróleo, recesiones y deudas: cuando la catástrofe llega por el bolsillo.',
+    'ia': 'Inteligencia artificial y otros riesgos de la tecnología.',
+    'pandemias': 'Epidemias, clima extremo y desastres.',
+    'otros': 'Lo que no cabe en los demás sectores.',
+}

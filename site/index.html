@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>¿Fin del Mundo Cuándo? — Unos ponen los muertos, otros hacen dinero</title>
 <meta name="description" content="Unos ponen los muertos, otros hacen dinero. Lo que los mercados de predicción apuestan hoy sobre guerras, armas nucleares y otras catástrofes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--am:#F2C200;--ne:#111;--pa:#F4F1E6;--gr:#5c574c;--ro:#C8102E;--li:#d5cfbb}
+:root{color-scheme:only light;--am:#F2C200;--ne:#111;--pa:#F4F1E6;--gr:#5c574c;--ro:#C8102E;--li:#d5cfbb}
 *{box-sizing:border-box}
 body{margin:0;background:var(--pa);color:var(--ne);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
@@ -32,24 +33,23 @@ a{color:inherit}
 .controles input,.controles select,button{font:inherit;padding:7px 10px;border:2px solid var(--ne);background:var(--pa);color:var(--ne);border-radius:0}
 .controles input{flex:1;min-width:160px}
 button{cursor:pointer;font-weight:600}
-button:hover,button.on{background:var(--ne);color:var(--am)}
+button.on{background:var(--ne);color:var(--am)}
+@media(hover:hover){button:hover{background:var(--ne);color:var(--am)}}
 #chip{background:var(--ro);color:#fff;border-color:var(--ro)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .tabs button{font-size:13px;padding:5px 8px}
 .rk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--li);font-size:14px;align-items:baseline}
 .rk a{text-decoration:none}.rk a:hover{text-decoration:underline}
 .sec{margin-top:26px}
-.sech{background:var(--ne);color:var(--am);padding:8px 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sech{background:var(--ne);color:var(--am);padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline}
 .sech h2{font:700 22px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}
-.sech span{font-size:12px;color:var(--pa)}
+.sech span{font-size:12px;color:var(--pa);white-space:nowrap}
 .ev{border:2px solid var(--ne);border-top:0;padding:12px;background:#fbf9f1}
-.ev h3{font-size:17px;line-height:1.3;margin:6px 0 2px}
+.ev h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
 .boleta{font-size:12px;color:var(--gr);margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{font-size:11px;font-weight:700;border:1.5px solid var(--ne);padding:1px 6px;text-transform:uppercase}
-.chip.esc{background:var(--ro);border-color:var(--ro);color:#fff}
-.chip.dis{background:var(--ne);color:var(--pa)}
-.chip.nv{background:var(--am)}
+.chips{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--gr)}
+.chip.esc,.chip.nv{color:var(--ro)}
+.chip.dis{color:var(--ne)}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) auto 54px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--li)}
 .ln .lt{font-size:14px}
 .ln .od{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;text-align:end}
@@ -57,8 +57,8 @@ button:hover,button.on{background:var(--ne);color:var(--am)}
 .ln .ba{grid-column:1/-1;height:6px;background:var(--li)}
 .ln .ba i{display:block;height:6px;background:var(--ne)}
 .ln .pie{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--gr);align-items:center}
-.mv{font-weight:700;border:2px solid var(--ne);padding:0 6px;color:var(--ne);font-size:11px}
-.mv.al{background:var(--ro);border-color:var(--ro);color:#fff}
+.mv{font-weight:700;color:var(--ne)}
+.mv.al{color:var(--ro)}
 details{margin-top:8px;font-size:13.5px}
 summary{cursor:pointer;font-weight:700}
 details p{margin:6px 0}
@@ -113,24 +113,23 @@ button:disabled:hover{background:var(--pa);color:var(--ne)}
 .dqg{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--ne)}
 .dqg:first-child{margin-top:0;padding-top:0;border-top:0}
 .dqg+.dq{border-top:0;padding-top:0}
-.ln .od,.dqf .od{direction:ltr;unicode-bidi:isolate}
+.ln .od{direction:ltr;unicode-bidi:isolate}
 .dq{padding:8px 0;border-top:1px dashed var(--li);font-size:13.5px}
 .dq:first-child{border-top:0;padding-top:0}
 .dq a{text-decoration:none;font-weight:600}
 .dq a:hover{text-decoration:underline}
 .dqf{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:3px 0}
 .dqf .se{font-size:11px;color:var(--gr);text-transform:uppercase;flex:1}
-.dqf .od{font:700 20px/1 "Barlow Condensed",Impact,sans-serif}
+.dqf .od{font:700 20px/1 "Barlow Condensed",Impact,sans-serif;white-space:nowrap}
 .dq .ba{height:5px;background:var(--li)}
 .dq .ba i{display:block;height:5px;background:var(--ne)}
 .lect h4{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 2px;color:var(--ne)}
 .ln .fr{font:700 22px/1 "Barlow Condensed",Impact,sans-serif;text-align:end;white-space:nowrap}
-.vb{font-size:11px;font-weight:700;text-transform:uppercase;border:1.5px solid var(--ne);padding:0 5px;color:var(--ne);background:#fbf9f1;white-space:nowrap}
-.vb.a{background:var(--am)}
-.vb.n{background:var(--ne);color:var(--pa);border-color:var(--pa)}
+.vb{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 .ia{position:relative;width:84px;aspect-ratio:1;flex:none;--v:#cfc8b2;--l:var(--ro);background-image:radial-gradient(circle,var(--v) 0 38%,transparent 42%);background-size:10% 10%}
 .ia i{position:absolute;inset:0;background-image:radial-gradient(circle,var(--l) 0 38%,transparent 42%);background-size:10% 10%}
-.tipos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tipos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.tipos .tl{font-size:13px;font-weight:700}
 .tipos button{font-size:15px;padding:8px 12px}
 .tipos .mo{font-size:12px;opacity:.7}
 .parte{border:2px solid var(--ne);background:var(--ne);color:var(--pa);margin-bottom:18px}
@@ -150,8 +149,69 @@ button:disabled:hover{background:var(--pa);color:var(--ne)}
 .pn{font:700 30px/1 "Barlow Condensed",Impact,sans-serif;color:var(--am);white-space:nowrap}
 .pcm{font-size:12.5px;color:#bdb7a4}
 .pd{font-size:12px;color:#bdb7a4;margin-top:auto}
+.rk .rf{font:700 17px/1 "Barlow Condensed",Impact,sans-serif;white-space:nowrap}
+.gbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gb{font-size:13px;font-weight:600;padding:5px 12px 5px 6px;border:2px solid var(--ne);border-radius:99px;background:var(--am);display:inline-flex;align-items:center;gap:7px;text-align:start;line-height:1.2}
+.gb::before{content:"?";display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ne);color:var(--am);font-weight:700;flex:none}
+.masl summary{font-size:13px}
+.fino{font-size:12px;color:var(--gr)}
+.ln .vb{color:var(--ne)}
+.vermas{display:block;width:100%;border:2px solid var(--ne);border-top:0;padding:11px;font-size:14px;background:var(--pa)}
+.ev.aqui{outline:4px solid var(--ro);outline-offset:-4px}
+.sec,.caja,.parte,.que,.ev,footer{scroll-margin-top:54px}
+.guia{position:sticky;top:0;z-index:15;background:var(--ne);color:var(--pa);display:flex;gap:8px;align-items:center;padding:6px 20px;font-size:13px;border-bottom:2px solid var(--am)}
+.guia label{white-space:nowrap}
+.guia select{flex:1;min-width:0;max-width:440px;font:inherit;font-weight:600;padding:5px 8px;border:2px solid var(--am);background:var(--ne);color:var(--am);border-radius:0}
+.guia button{padding:4px 11px;border-color:var(--am);background:var(--ne);color:var(--am);margin-inline-start:auto}
+.que{border:2px solid var(--ne);background:#fbf9f1;margin-bottom:18px}
+.que>h2{font:700 18px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;background:var(--am);margin:0;padding:8px 10px;border-bottom:2px solid var(--ne)}
+.qp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.qs{padding:10px 12px;border-inline-start:1px dashed var(--li);font-size:14px}
+.qs:first-child{border-inline-start:0}
+.qs b{display:flex;align-items:center;gap:7px;font:700 18px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin-bottom:4px}
+.qn{display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--ne);color:var(--am);flex:none}
+.qe{border-top:2px solid var(--ne);padding:10px 12px;background:var(--pa)}
+.qe:empty{display:none}
+.qk{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--gr)}
+.qq{display:block;font-size:16px;line-height:1.3;margin:2px 0 6px}
+.qr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:5px}
+.qr .fr{font:700 26px/1 "Barlow Condensed",Impact,sans-serif}
+.qe .ba{height:6px;background:var(--li)}
+.qe .ba i{display:block;height:6px;background:var(--ne)}
+.qe p{margin:8px 0 0;font-size:14px}
+.qf{padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed var(--li);font-size:13.5px}
+.qf span{flex:1;min-width:220px}
+.qf button{background:var(--ne);color:var(--am)}
+.plg{margin:0 0 10px;border:2px solid var(--ne);background:#fbf9f1;font-size:inherit}
+.plg>summary{padding:8px 10px;font-size:14px}
+.plg>div,.plg>.controles{padding:0 10px}
+.plg>.controles{margin-bottom:10px}
+.plg #rank{padding-bottom:10px}
+#chip{margin-bottom:10px}
+#glosa{border:3px solid var(--ne);background:#fbf9f1;color:var(--ne);padding:0;width:min(460px,94vw);max-height:90vh;overflow:auto}
+#glosa::backdrop{background:rgba(0,0,0,.62)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--am);padding:8px 10px 8px 12px;border-bottom:2px solid var(--ne);position:sticky;top:0}
+.gh h2{font:700 24px/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}
+.gh button{padding:3px 10px}
+.gc{padding:12px;display:grid;gap:12px;justify-items:center}
+#gM{width:min(250px,70vw);text-align:center}
+#gM svg{display:block;width:100%;height:auto;border:2px solid var(--ne);border-radius:50%}
+.gtx{justify-self:stretch}
+#gD{font-size:16px;line-height:1.45;margin:0}
+#gP{font-size:13px;color:var(--gr);margin:8px 0 0}
+.gf{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0 12px 12px}
+.gf #gV{background:var(--am);margin-inline-end:auto}
+.secn{margin:0;padding:8px 12px;border:2px solid var(--ne);border-top:0;background:var(--pa);font-size:13.5px}
+.gley{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:12.5px;font-weight:600;margin-top:8px}
+.gley i{display:inline-block;width:11px;height:11px;border:1.5px solid var(--ne);margin-inline-end:5px;vertical-align:-1px}
+.gvol{display:block;margin:8px auto 0;font-size:12px;padding:3px 9px;font-weight:600}
+@media(hover:hover){.gb:hover::before{background:var(--am);color:var(--ne)}.guia button:hover{background:var(--am);color:var(--ne)}.gf #gV:hover{background:var(--ne)}}
 footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:var(--gr)}
-@media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:minmax(0,1fr)}.pc{border-inline-start:0;border-top:1px solid #333}.pc:first-child{border-top:0}}
+@media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr);padding:14px 12px;gap:18px}.pg{grid-template-columns:minmax(0,1fr)}.pc{border-inline-start:0;border-top:1px solid #333}.pc:first-child{border-top:0}
+.cab{padding:14px 14px 12px}.pozo{padding:14px}.guia{padding:6px 12px}
+.qp{grid-template-columns:minmax(0,1fr)}.qs{border-inline-start:0;border-top:1px dashed var(--li)}.qs:first-child{border-top:0}
+.gb{font-size:13px;padding:6px 10px 6px 5px;min-height:36px}.gbs{gap:5px}.ev{padding:12px 10px}.pf .ia{width:64px}.pn{font-size:26px}}
+@media(max-width:600px){#glosa{margin:auto 0 0;width:100%;max-width:100%;border-width:3px 0 0}.gc{padding:10px 12px}#gM{width:min(230px,62vw)}.pozo .p2{display:none}}
 @media(prefers-reduced-motion:reduce){.tira{white-space:normal}.tira div{animation:none;padding:7px 20px}}
 </style>
 </head>
@@ -161,6 +221,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   <p data-t="lema">Mientras unos ponen los muertos, otros hacen dinero. Esto es lo que se apuesta hoy sobre la muerte a escala industrial.</p>
   <small class="mo" id="edad"></small>
   <div class="herr">
+    <button id="bQue" data-t="q_btn">¿Qué es esto?</button>
     <button id="bAct" data-t="act">Actualizar</button>
     <details class="aj" id="aj">
       <summary data-t="ajT">Aa · Accesibilidad e idioma</summary>
@@ -178,14 +239,27 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
 <div class="tira mo" id="tira"></div>
 <div class="tira tit mo" id="titulares" aria-label="Titulares" hidden></div>
 
+<nav class="guia" id="guia" aria-label="Secciones"><label for="ir" data-t="ir_t">Estás en</label><select id="ir"></select><button id="bArriba" aria-label="Volver arriba" title="Volver arriba">↑</button></nav>
 <main class="rejilla">
   <div class="col">
+    <section class="que" id="que" hidden>
+      <h2 data-t="q_t">¿Qué estoy viendo?</h2>
+      <div class="qp">
+        <div class="qs"><b><span class="qn">1</span><span data-t="q1t">Una pregunta</span></b><span data-t="q1">Cada tarjeta es una pregunta sobre una guerra o una catástrofe. Por ejemplo: ¿invadirá China a Taiwán?</span></div>
+        <div class="qs"><b><span class="qn">2</span><span data-t="q2t">Gente apostando</span></b><span data-t="q2">En internet hay gente que apuesta dinero de verdad a que sí pasa o a que no. El sitio donde apuestan se llama Polymarket.</span></div>
+        <div class="qs"><b><span class="qn">3</span><span data-t="q3t">Un número</span></b><span data-t="q3">De esas apuestas sale un número. «1 en 10» quiere decir que lo ven poco probable. No es una predicción: es lo que cree gente con dinero para apostar.</span></div>
+      </div>
+      <div class="qe" id="queEj"></div>
+      <div class="qf"><span data-t="q_no">Aquí no se apuesta, solo se mira. Los botones amarillos con «?» explican quién es quién y dónde queda cada lugar.</span><button id="bVisto" data-t="q_ok">Entendido</button></div>
+    </section>
     <section class="parte" id="parte" hidden>
       <h2><span data-t="parteT">Parte de hoy</span><small id="parteF"></small></h2>
       <p data-t="parteP">Así lo cree quien apuesta; no es un pronóstico.</p>
       <div class="pg" id="parteIn"></div>
     </section>
     <div class="tipos" id="tipos"></div>
+    <button id="chip" hidden></button>
+    <details class="plg" id="filt"><summary data-t="filt">Buscar y filtrar</summary>
     <div class="controles">
       <input id="q" type="search" placeholder="Buscar país o tema" aria-label="Buscar">
       <select id="plazo" aria-label="Plazo">
@@ -200,15 +274,17 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
         <option value="prob" data-t="or3">Más probable</option>
         <option value="cierre" data-t="or4">Cierra antes</option>
       </select>
-      <button id="chip" hidden></button>
     </div>
+    </details>
+    <details class="plg" id="listas"><summary data-t="listas">Listas rápidas: lo que más se movió, lo más probable, lo que cierra pronto</summary>
     <div class="tabs" id="tabs"></div>
     <div id="rank"></div>
+    </details>
     <div id="sectores"></div>
   </div>
 
   <aside class="lado">
-    <section class="caja">
+    <section class="caja" id="cmapa">
       <h2 data-t="mapaT">Dónde mira el dinero</h2>
       <div class="in">
         <div id="mapa"></div>
@@ -254,16 +330,16 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
         <p style="font-size:12.5px;margin:8px 0 0" data-t="destP">Los mercados con más dinero en 24 horas. Sur: solo nombran países del Sur global. Norte: un país del Norte aparece junto a otro país. De cada mercado se muestra la opción que va arriba.</p>
       </div>
     </section>
-    <section class="caja reloj">
+    <section class="caja reloj" id="creloj">
       <h2 data-t="relojT">Reloj del Juicio Final</h2>
       <div class="in" id="reloj"></div>
     </section>
   </aside>
 </main>
 
-<footer>
+<footer id="pie">
   <details><summary data-t="leerT">Cómo leer este boletín</summary>
-    <p data-t="leer1">El momio es americano: +203 significa que $100 al «Sí» ganan $203 si ocurre; −200 significa que hay que apostar $200 para ganar $100. El porcentaje es la probabilidad que ese precio implica. «Sube» y «baja» comparan con hace 24 horas.</p>
+    <p data-t="leer1">Cada número sale de apuestas con dinero real. «1 en 12» quiere decir que, para quien apuesta, eso pasaría una de cada doce veces; el porcentaje dice lo mismo. «Subió» y «bajó» comparan con hace 24 horas. En «Reglas, dinero y fuente» viene el momio americano: +203 significa que $100 al «Sí» ganan $203 si ocurre; −200, que hay que apostar $200 para ganar $100.</p>
     <p data-t="leer2">Los números vienen de Polymarket. Los textos en español los redacta un modelo a partir de las reglas de cada mercado y pueden contener errores; la pregunta original se conserva tal cual.</p>
   </details>
   <details><summary data-t="metT">Metodología y fuentes</summary>
@@ -274,6 +350,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     <p><b>Textos en español.</b> Los títulos de los mercados los tradujo un modelo y se corrigen a mano. Lo demás lo redacta un modelo de lenguaje (<span id="mMod">openai/gpt-4.1</span>, por GitHub Models) a partir de las reglas de cada mercado. También decide si un escenario es «escalada» o «distensión». Si un texto trae una cifra que no está en el original, se descarta. Se le pide decir «gobierno» y nunca «régimen», y «Asia Occidental» en lugar de «Medio Oriente».</p>
     <p><b>Titulares.</b> Vienen de los RSS de <span id="mFu">varios medios</span> y tienen menos de <span id="mHo">48</span> horas. Solo pasan los que mencionan un país del tablero o un tema de guerra o armas nucleares; el filtro es por palabras y deja pasar cosas que no vienen al caso. No se traducen ni se editan, y cada uno enlaza a su medio. Las fotos son la imagen que cada medio publica con su nota: se muestran desde el servidor del medio, con su nombre y el enlace, y no se copian ni se guardan aquí.</p>
     <p><b>Cuotas destacadas.</b> El Norte global son las economías que la UNCTAD clasifica como desarrolladas: Norteamérica, Europa (con Rusia y Ucrania), Israel, Japón, Corea del Sur y Australia. Todo lo demás cuenta como Sur. «Política del Sur global» son los mercados que solo nombran países del Sur; «política exterior del Norte global», los que nombran a un país del Norte junto con otro país.</p>
+    <p><b>Quién es quién.</b> Las fichas que abren los botones amarillos (países, lugares, grupos y palabras) y la nota de cada sector están escritas a mano para este sitio; no las redacta un modelo en cada ciclo. Dan el contexto mínimo y tienen punto de vista. El mapa de cada ficha sale con el sur arriba, como el mapa grande, y se puede voltear.</p>
     <p><b>Lenguas.</b> Solo se traduce la interfaz. Portugués, árabe, farsi y chino los tradujo un modelo de lenguaje. Los de lenguas indígenas son borradores cortos, sin revisar por hablantes.</p>
     <p><b>Lo demás.</b> Dinero por habitante: población del Banco Mundial. Reloj del Juicio Final: Bulletin of the Atomic Scientists; se actualiza a mano cada enero. Arsenales: SIPRI. «Mientras tanto»: cada cifra lleva su fuente y su fecha, y la de Gaza se actualiza sola desde Tech for Palestine. El mapa usa la proyección Equal Earth, que respeta el área real de los países, y sale con el sur arriba.</p>
     <p><b>Cada cuánto.</b> El tablero se regenera cada 3 horas. Una vez al día se guarda una foto de las probabilidades.</p>
@@ -297,6 +374,12 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   </div>
 </dialog>
 
+<dialog id="glosa" aria-labelledby="gT">
+  <div class="gh"><h2 id="gT"></h2><button id="gX" aria-label="Cerrar">✕</button></div>
+  <div class="gc"><div id="gM"></div><div class="gtx"><p id="gD"></p><p id="gP" class="mo"></p></div></div>
+  <div class="gf"><button id="gV" hidden></button><button id="gC" data-t="cerrar">Cerrar</button></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
@@ -311,9 +394,9 @@ const t = (k, es, v) => pon2(esc(L[k] != null ? L[k] : es), v);    // para HTML:
 const ISO2 = {};
 'IRN:IR,ISR:IL,PSE:PS,LBN:LB,SYR:SY,YEM:YE,IRQ:IQ,SAU:SA,QAT:QA,ARE:AE,TUR:TR,JOR:JO,KWT:KW,OMN:OM,ARM:AM,AZE:AZ,RUS:RU,UKR:UA,BLR:BY,POL:PL,DEU:DE,FRA:FR,GBR:GB,HUN:HU,MDA:MD,SRB:RS,EST:EE,LVA:LV,LTU:LT,FIN:FI,DNK:DK,CHN:CN,TWN:TW,PRK:KP,KOR:KR,JPN:JP,PHL:PH,MMR:MM,VNM:VN,THA:TH,KHM:KH,IDN:ID,IND:IN,PAK:PK,AFG:AF,BGD:BD,LKA:LK,NPL:NP,SDN:SD,SSD:SS,ETH:ET,ERI:ER,SOM:SO,COD:CD,RWA:RW,UGA:UG,BDI:BI,MLI:ML,NER:NE,BFA:BF,TCD:TD,NGA:NG,LBY:LY,EGY:EG,TUN:TN,DZA:DZ,MAR:MA,ESH:EH,ZAF:ZA,KEN:KE,MOZ:MZ,ZWE:ZW,CMR:CM,MEX:MX,VEN:VE,CUB:CU,COL:CO,BRA:BR,ARG:AR,HTI:HT,ECU:EC,PER:PE,CHL:CL,BOL:BO,NIC:NI,HND:HN,GTM:GT,SLV:SV,PAN:PA,GUY:GY,USA:US,CAN:CA,GRL:GL,AUS:AU'
   .split(',').forEach(p => { ISO2[p.slice(0, 3)] = p.slice(4); });
-const ST = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov', tipo: 'catastrofe' };
+const ST = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov', tipo: 'catastrofe', abiertos: new Set() };
 const PARA = [];
-let GEN = 0, MUNDO = null, SUR = true, HAY = false;
+let GEN = 0, MUNDO = null, SUR = true, HAY = false, IR = null, FEAT = null, SURG = null;
 
 async function arranca() {
   const yo = ++GEN;
@@ -357,11 +440,10 @@ async function arranca() {
     if (p <= 0.85) return tx('f_de10', '{x} de cada 10', { x: Math.round(p * 10) });
     return tx('f_de100', '{x} de cada 100', { x: Math.round(p * 100) });
   };
-  const verbo = p => {
-    const v = p < 0.03 ? ['v1', 'Casi imposible', ''] : p < 0.15 ? ['v2', 'Muy improbable', ''] : p < 0.4 ? ['v3', 'Improbable', ''] :
-      p <= 0.6 ? ['v4', 'Un volado', ' a'] : p < 0.85 ? ['v5', 'Probable', ' a'] : p < 0.97 ? ['v6', 'Muy probable', ' n'] : ['v7', 'Casi seguro', ' n'];
-    return '<span class="vb' + v[2] + '">' + t(v[0], v[1]) + '</span>';
-  };
+  const VB = p => p < 0.03 ? ['v1', 'Casi imposible', ''] : p < 0.15 ? ['v2', 'Muy improbable', ''] : p < 0.4 ? ['v3', 'Improbable', ''] :
+    p <= 0.6 ? ['v4', 'Un volado', ' a'] : p < 0.85 ? ['v5', 'Probable', ' a'] : p < 0.97 ? ['v6', 'Muy probable', ' n'] : ['v7', 'Casi seguro', ' n'];
+  const verbo = p => { const v = VB(p); return '<span class="vb' + v[2] + '">' + t(v[0], v[1]) + '</span>'; };
+  const verboTx = p => { const v = VB(p); return tx(v[0], v[1]); };
   const iconos = p => {
     const n = Math.max(0, Math.min(100, Math.round(p * 100))), f = Math.floor(n / 10) * 10, r = (n % 10) * 10;
     return '<span class="ia" role="img" aria-label="' + n + ' / 100"><i style="clip-path:polygon(0 0,100% 0,100% ' + f + '%,' + r + '% ' + f + '%,' + r + '% ' + (f + 10) + '%,0 ' + (f + 10) + '%)"></i></span>';
@@ -389,7 +471,7 @@ async function arranca() {
   const pz = D.pozo || {};
   $('#pozo').innerHTML = '<div class="gr">' + dinero(pz.total) + '</div>' +
     '<p>' + tx('pozo', 'apostados sobre <b>{n}</b> escenarios de guerra y catástrofe. <b>{d}</b> solo en las últimas 24 horas.', { n: pz.eventos || 0, d: esc(dinero(pz.d24)) }) + '</p>' +
-    (pz.poder && pz.fuera ? '<p style="font-size:13px;color:#bdb7a4">' + tx('pozo2', 'Aparte hay <b>{d}</b> apostados sobre quién manda, en <b>{n}</b> mercados. Quedan fuera <b>{m}</b> mercados de bancos centrales, tecnología y política local.', { d: esc(dinero(pz.poder.total)), n: pz.poder.eventos, m: pz.fuera.eventos }) + '</p>' : '') +
+    (pz.poder && pz.fuera ? '<p class="p2" style="font-size:13px;color:#bdb7a4">' + tx('pozo2', 'Aparte hay <b>{d}</b> apostados sobre quién manda, en <b>{n}</b> mercados. Quedan fuera <b>{m}</b> mercados de bancos centrales, tecnología y política local.', { d: esc(dinero(pz.poder.total)), n: pz.poder.eventos, m: pz.fuera.eventos }) + '</p>' : '') +
     '<p class="mo" style="font-size:13px;color:#F2C200">' + t('taxi', 'Desde que abriste esta página: ≈ {x} más (estimación)', { x: '<span id="taxi">$0</span>' }) + '</p>';
   const dl = n => dinero(n).replace('.0 ', ' ');
   $('#le1').textContent = tx('le1', 'menos de {x}', { x: dl(1e4) });
@@ -412,30 +494,44 @@ async function arranca() {
     tiraT.firstChild.style.animationDuration = Math.max(60, Math.round(tiraT.firstChild.scrollWidth / 90)) + 's';
   }
 
-  // --- tarjetas ---
+  // --- tarjetas: la pregunta, quién es quién, y el número dicho en frase ---
+  const GL = D.glosario || {}, TOPE = 3;
   function lineaHTML(e, l) {
-    const d = l.d1 || 0, ad = Math.abs(d);
-    const sello = ad >= 2 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? t('sube', 'SUBE {n} PTS', { n: ad.toFixed(0) }) : t('baja', 'BAJA {n} PTS', { n: ad.toFixed(0) })) + '</span>' : '';
-    const sem = Math.abs(l.d7 || 0) >= 2 ? '<span>' + t('d7', '7 días: {n} pts', { n: '\u200e' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) }) + '</span>' : '';
-    return '<div class="ln"><div class="lt" dir="auto">' + esc(etq(e, l) || tx('si', 'Sí')) + '</div><div class="fr">' + esc(frec(l.p)) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
+    const d = l.d1 || 0, ad = Math.abs(d), sola = e.lineas.length === 1;
+    const mov = ad >= 5 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? '▲ ' + t('sube', 'subió {n} puntos hoy', { n: ad.toFixed(0) }) : '▼ ' + t('baja', 'bajó {n} puntos hoy', { n: ad.toFixed(0) })) + '</span>' : '';
+    const pie = (sola ? '' : verbo(l.p)) + mov;
+    return '<div class="ln"><div class="lt" dir="auto">' + (sola ? verbo(l.p) : esc(etq(e, l))) + '</div><div class="fr">' + esc(frec(l.p)) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
       '<div class="ba"><i style="width:' + Math.max(1, Math.round(l.p * 100)) + '%"></i></div>' +
-      '<div class="pie">' + verbo(l.p) + sello + sem + '<span class="mo">' + t('momio', 'momio {m}', { m: esc('\u200e' + l.momio) }) + '</span><span>' + t('gana', '$100 al «Sí» ganan ${x}', { x: gana(l.p) }) + '</span>' + (l.delgado ? '<span>' + t('delgado', 'mercado delgado') + '</span>' : '') + (l.cierre ? '<span>' + t('cierra', 'cierra {f}', { f: esc(fecha(l.cierre)) }) + '</span>' : '') + '</div></div>';
+      (pie ? '<div class="pie">' + pie + '</div>' : '') + '</div>';
+  }
+  function finoHTML(e, l) {
+    const d = l.d1 || 0, x = [t('momio', 'momio {m}', { m: esc('\u200e' + l.momio) }), t('gana', '$100 al «Sí» ganan ${x}', { x: gana(l.p) })];
+    if (Math.abs(d) >= 1) x.push(t('d1', '24 h: {n} pts', { n: '\u200e' + (d > 0 ? '+' : '') + d.toFixed(0) }));
+    if (Math.abs(l.d7 || 0) >= 2) x.push(t('d7', '7 días: {n} pts', { n: '\u200e' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) }));
+    if (l.delgado) x.push(t('delgado', 'mercado delgado'));
+    if (l.cierre) x.push(t('cierra', 'cierra {f}', { f: esc(fecha(l.cierre)) }));
+    return '<p class="fino mo">' + (etq(e, l) ? '<b dir="auto">' + esc(etq(e, l)) + ':</b> ' : '') + x.join(' · ') + '</p>';
   }
   function tarjeta(e) {
-    const chips = e.paises.map(n => '<span class="chip">' + esc(pais(n)) + '</span>').join('') +
-      (e.subregion ? '<span class="chip">' + esc(e.subregion) + '</span>' : '') +
-      (e.polaridad === 'escalada' ? '<span class="chip esc">' + t('esc', 'Escalada') + '</span>' : e.polaridad === 'distension' ? '<span class="chip dis">' + t('dis', 'Distensión') + '</span>' : '') +
-      (e.nuevo ? '<span class="chip nv">' + t('nuevo', 'Nuevo') + '</span>' : '');
+    const donde = e.paises.length ? e.paises.map(pais).join(' · ') : (e.subregion || '');
+    const chips = (donde ? '<span class="chip" dir="auto">' + esc(donde) + '</span>' : '') +
+      (e.polaridad === 'escalada' ? '<span class="chip esc">' + t('esc', 'Si pasa, sube la tensión') + '</span>' : e.polaridad === 'distension' ? '<span class="chip dis">' + t('dis', 'Si pasa, baja la tensión') + '</span>' : '') +
+      (e.nuevo ? '<span class="chip nv">● ' + t('nuevo', 'Nuevo') + '</span>' : '');
+    const gb = (e.glosa || []).filter(k => GL[k]).map(k => '<button class="gb" data-g="' + esc(k) + '">' + esc(GL[k].q) + '</button>').join('');
+    const resto = e.lineas.length > TOPE + 1 ? e.lineas.slice(TOPE) : [], arriba = resto.length ? e.lineas.slice(0, TOPE) : e.lineas;
     let hab = '';
     if (e.paises.length === 1 && PA[e.paises[0]] && PA[e.paises[0]].pob) hab = ' · ' + t('hab', '{x} por habitante', { x: esc(porHab(e.vol / PA[e.paises[0]].pob)) });
-    return '<article class="ev" id="e-' + esc(e.id) + '"><div class="chips">' + chips + '</div>' +
+    return '<article class="ev" id="e-' + esc(e.id) + '">' + (chips ? '<div class="chips">' + chips + '</div>' : '') +
       '<h3 dir="auto">' + esc(tit(e)) + '</h3>' +
+      (gb ? '<div class="gbs">' + gb + '</div>' : '') +
+      arriba.map(l => lineaHTML(e, l)).join('') +
+      (resto.length ? '<details class="masl"><summary>' + t('masop', 'Ver {n} opciones más', { n: resto.length }) + '</summary>' + resto.map(l => lineaHTML(e, l)).join('') + '</details>' : '') +
+      '<details><summary>' + t('letra', 'Reglas, dinero y fuente') + '</summary>' +
       (e.titulo && e.titulo !== e.titulo_en ? '<p class="boleta mo">' + t('boleta', 'Boleta original: “{t}”', { t: esc(e.titulo_en) }) + '</p>' : '') +
-      e.lineas.map(l => lineaHTML(e, l)).join('') +
-      (e.mas ? '<p class="en">' + t('mas', '+{n} líneas más en la fuente', { n: e.mas }) + '</p>' : '') +
-      '<details><summary>' + t('letra', 'Letra chica y dinero') + '</summary>' +
       (e.cuenta_si ? '<p><b>' + t('cuenta', 'Qué cuenta como «Sí»:') + '</b> ' + esc(e.cuenta_si) + '</p>' : '') +
       (e.importa ? '<p><b>' + t('importa', 'Por qué importa:') + '</b> ' + esc(e.importa) + '</p>' : '') +
+      e.lineas.map(l => finoHTML(e, l)).join('') +
+      (e.mas ? '<p class="en">' + t('mas', '+{n} líneas más en la fuente', { n: e.mas }) + '</p>' : '') +
       (e.letra ? '<p class="en mo">' + esc(e.letra) + (e.letra.length >= 900 ? '…' : '') + '</p>' : '') +
       '<p><b>' + t('apostado', 'Apostado:') + '</b> ' + esc(dinero(e.vol)) + ' · 24 h: ' + esc(dinero(e.vol24)) + hab + '</p>' +
       '<p><a href="https://polymarket.com/event/' + encodeURIComponent(e.slug) + '" target="_blank" rel="noopener">' + t('fuente', 'Ver la fuente ↗') + '</a></p></details></article>';
@@ -465,15 +561,106 @@ async function arranca() {
     SE.forEach((s, i) => {
       const g = vis.filter(e => e.sector === s.id).sort(ORD[st.orden]);
       if (!g.length && filtrando) return;
-      h += '<section class="sec"><div class="sech"><h2>' + t('sector', 'Sector {n}', { n: i + 1 }) + ' · ' + esc(sec(s)) + '</h2><span class="mo">' + g.length + ' · ' + dinero(g.reduce((a, e) => a + e.vol, 0)) + '</span></div>' +
-        (g.length ? g.map(tarjeta).join('') : '<p class="vacio">' + t('vacioS', 'Sin mercados abiertos en este ciclo. Ese silencio también es un dato.') + '</p>') + '</section>';
+      const todo = filtrando || st.abiertos.has(s.id) || g.length <= TOPE + 1;
+      h += '<section class="sec" id="s-' + esc(s.id) + '" data-nom="' + esc((i + 1) + '. ' + sec(s)) + '"><div class="sech"><h2>' + t('sector', 'Sector {n}', { n: i + 1 }) + ' · ' + esc(sec(s)) + '</h2><span class="mo">' + t('sech', '{n} preguntas · {d}', { n: g.length, d: esc(dinero(g.reduce((a, e) => a + e.vol, 0))) }) + '</span></div>' +
+        (s.nota ? '<p class="secn">' + t('secn_' + s.id, s.nota) + '</p>' : '') +
+        (g.length ? (todo ? g : g.slice(0, TOPE)).map(tarjeta).join('') + (todo ? '' : '<button class="vermas" data-s="' + esc(s.id) + '">' + t('vermas', 'Ver las otras {n} preguntas de este sector ▾', { n: g.length - TOPE }) + '</button>')
+          : '<p class="vacio">' + t('vacioS', 'Sin mercados abiertos en este ciclo. Ese silencio también es un dato.') + '</p>') + '</section>';
     });
     $('#sectores').innerHTML = h || '<p class="vacio">' + t('nada', 'Nada coincide con el filtro.') + '</p>';
     const c = $('#chip');
     c.hidden = !st.pais;
     if (st.pais) c.textContent = tx('filtrando', 'Filtrando: {x} ✕', { x: st.pais === 'mundo' ? tx('sinp', 'sin país') : pais(st.pais) });
     if (marcaMapa) marcaMapa();
+    pintaIr();
   }
+  // --- guía: en qué parte de la página estás, y a dónde ir ---
+  function pintaIr() {
+    const op = [['top', tx('ir_top', 'Inicio')], ['que', tx('q_t', '¿Qué estoy viendo?')], ['parte', tx('parteT', 'Parte de hoy')]];
+    document.querySelectorAll('#sectores .sec').forEach(el => op.push([el.id, el.dataset.nom]));
+    op.push(['cmapa', tx('mapaT', 'Dónde mira el dinero')], ['fotos', tx('fotosT', 'Fotos de hoy')], ['carrusel', tx('ir_mat', 'Datos y gráficas')],
+      ['destacadas', tx('destT', 'Cuotas destacadas')], ['creloj', tx('relojT', 'Reloj del Juicio Final')], ['pie', tx('ir_pie', 'Cómo leer y metodología')]);
+    $('#ir').innerHTML = op.filter(o => { const el = document.getElementById(o[0]); return o[0] === 'top' || o[0] === 'que' || (el && !el.hidden); })
+      .map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+    espia();
+  }
+  // --- quién es quién: la ficha que abren los botones amarillos, con su mapa ---
+  function globo(g) {
+    if (!MUNDO || !window.d3 || !window.topojson) return '';
+    FEAT = FEAT || topojson.feature(MUNDO, MUNDO.objects.countries).features;
+    const f = g.iso ? FEAT.find(d => String(d.id == null ? '' : d.id).padStart(3, '0') === g.iso) : null;
+    const c = g.pt || g.c || (f ? d3.geoCentroid(f) : null);
+    if (!c) return '';
+    let z = 2.2, chico = !!g.pt;
+    if (f && !g.pt) {
+      const b = d3.geoBounds(f);
+      let dx = b[1][0] - b[0][0];
+      if (dx < 0) dx += 360;
+      const tam = Math.max(dx * Math.cos(c[1] * Math.PI / 180), b[1][1] - b[0][1]);
+      z = Math.max(1, Math.min(1.9, 50 / tam));
+      chico = tam < 7;
+    }
+    const idf = d => String(d.id == null ? '' : d.id).padStart(3, '0');
+    const sur = SURG == null ? SUR : SURG;
+    const S = 220, pr = d3.geoOrthographic().rotate([-c[0], -c[1], sur ? 180 : 0]).translate([S / 2, S / 2]).scale((S / 2 - 1) * z).clipAngle(90).precision(0.5);
+    const ca = d3.geoPath(pr), xy = pr(c);
+    // hasta cinco vecinos grandes con nombre, para que el mapa diga algo a quien no ubica la zona
+    const radio = Math.asin(Math.min(1, 1 / z)) * 180 / Math.PI, puestos = [[xy[0], xy[1] + 4]];
+    let rot = '';
+    FEAT.filter(d => d !== f && PA[idf(d)]).map(d => ({ d, c: d3.geoCentroid(d), a: d3.geoArea(d) }))
+      .filter(o => d3.geoDistance(o.c, c) * 180 / Math.PI < radio * 0.82).sort((a, b) => b.a - a.a).slice(0, 8).forEach(o => {
+        const q = pr(o.c);
+        if (!q || puestos.length > 5 || puestos.some(u => Math.abs(u[0] - q[0]) < 46 && Math.abs(u[1] - q[1]) < 13)) return;
+        puestos.push(q);
+        rot += '<text x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#111" stroke="#fbf9f1" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">' + esc(pais(idf(o.d)).toUpperCase()) + '</text>';
+      });
+    return '<svg viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="' + esc(g.t) + '" style="direction:ltr">' +
+      '<path d="' + ca({ type: 'Sphere' }) + '" fill="#fbf9f1"/>' +
+      '<path d="' + ca(d3.geoGraticule10()) + '" fill="none" stroke="#e6e0cc" stroke-width=".6"/>' +
+      '<path d="' + ca({ type: 'FeatureCollection', features: FEAT }) + '" fill="#cfc8b2" stroke="#fbf9f1" stroke-width=".6"/>' +
+      (f ? '<path d="' + (ca(f) || '') + '" fill="#C8102E" stroke="#111" stroke-width=".8"/>' : '') + rot +
+      (chico ? '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="18" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 3"/>' : '') +
+      (g.pt ? '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="5.5" fill="#F2C200" stroke="#111" stroke-width="2"/>' : '') + '</svg>' +
+      '<div class="gley">' + (f ? '<span><i style="background:#C8102E"></i>' + esc(pais(g.iso)) + '</span>' : '') + (g.pt ? '<span><i style="background:#F2C200;border-radius:50%"></i>' + esc(g.ptn || g.t) + '</span>' : '') + '</div>' +
+      '<button class="gvol">' + (sur ? t('g_nor', 'El sur va arriba. Voltear ⟳') : t('g_sur2', 'El norte va arriba. Voltear ⟳')) + '</button>';
+  }
+  function abreGlosa(k) {
+    const g = GL[k];
+    if (!g) return;
+    $('#gT').textContent = g.t;
+    $('#gD').textContent = g.d;
+    const hab = g.tipo === 'pais' && PA[g.iso] && PA[g.iso].pob;
+    $('#gP').hidden = !hab;
+    if (hab) $('#gP').textContent = hab >= 1e6 ? tx('g_mill', '{n} millones de habitantes', { n: (hab >= 1e7 ? Math.round(hab / 1e6) : Math.round(hab / 1e5) / 10).toLocaleString(LOC) }) : tx('g_mil', '{n} mil habitantes', { n: Math.round(hab / 1e3).toLocaleString(LOC) });
+    const mapa = () => { const m = globo(g); $('#gM').hidden = !m; $('#gM').innerHTML = m; };
+    mapa();
+    $('#gM').onclick = ev => { if (ev.target.closest('.gvol')) { SURG = !(SURG == null ? SUR : SURG); mapa(); } };
+    const n = g.iso ? EV.filter(e => e.paises.includes(g.iso)).length : 0, b = $('#gV');
+    b.hidden = n < 2;
+    if (n >= 2) {
+      b.textContent = tx('g_ver', 'Ver las {n} preguntas sobre {x}', { n, x: pais(g.iso) });
+      b.onclick = () => { st.pais = g.iso; st.q = ''; st.plazo = 0; $('#q').value = ''; $('#plazo').value = '0'; pinta(); $('#glosa').close(); $('#sectores').scrollIntoView(); };
+    }
+    $('#glosa').showModal();
+    $('#glosa').scrollTop = 0;
+  }
+  $('#sectores').onclick = ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.s) { st.abiertos.add(b.dataset.s); pinta(); }
+    else if (b.dataset.g) abreGlosa(b.dataset.g);
+  };
+  // Un enlace a un mercado abre su sector (y su pestaña) antes de saltar, para no caer en el vacío.
+  IR = id => {
+    const e = TODOS.find(x => String(x.id) === id);
+    if (!e) return;
+    const otra = ST.tipo !== 'todo' && tipoDe(e) !== ST.tipo;
+    st.q = ''; st.plazo = 0; st.pais = null;
+    $('#q').value = ''; $('#plazo').value = '0';
+    st.abiertos.add(e.sector);
+    const ve = () => { const el = document.getElementById('e-' + id); if (el) { el.scrollIntoView(); el.classList.add('aqui'); setTimeout(() => el.classList.remove('aqui'), 2600); } };
+    if (otra) { ST.tipo = tipoDe(e); arranca().then(ve); } else { pinta(); ve(); }
+  };
   $('#q').oninput = e => { st.q = e.target.value; pinta(); };
   $('#plazo').onchange = e => { st.plazo = +e.target.value; pinta(); };
   $('#orden').onchange = e => { st.orden = e.target.value; pinta(); };
@@ -494,7 +681,7 @@ async function arranca() {
   function pintaRank() {
     $('#tabs').innerHTML = Object.keys(RANK).map(k => '<button data-k="' + k + '"' + (k === st.rank ? ' class="on"' : '') + '>' + esc(RANK[k][0]) + '</button>').join('');
     const filas = RANK[st.rank][1]().slice(0, 6);
-    $('#rank').innerHTML = filas.length ? filas.map(x => '<div class="rk"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a><span class="mo">' + esc('\u200e' + x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span><span class="mo">' + esc(RANK[st.rank][2](x)) + '</span></div>').join('') : '<p class="vacio">' + t('rkvacio', 'Nada en esta lista por ahora.') + '</p>';
+    $('#rank').innerHTML = filas.length ? filas.map(x => '<div class="rk"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a><span class="rf">' + esc(frec(x.l.p)) + '</span><span class="mo">' + pct(x.l.p) + '</span><span class="mo">' + esc(RANK[st.rank][2](x)) + '</span></div>').join('') : '<p class="vacio">' + t('rkvacio', 'Nada en esta lista por ahora.') + '</p>';
   }
   $('#tabs').onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (k) { st.rank = k; pintaRank(); } };
 
@@ -591,7 +778,7 @@ async function arranca() {
 
   // --- tipos de mercado ---
   const TIPOS = [['catastrofe', tx('t_cat', 'Guerra y catástrofe')], ['poder', tx('t_pod', 'Quién manda')], ['todo', tx('t_todo', 'Todo')]];
-  $('#tipos').innerHTML = TIPOS.map(x => '<button data-k="' + x[0] + '"' + (x[0] === ST.tipo ? ' class="on"' : '') + '>' + esc(x[1]) +
+  $('#tipos').innerHTML = '<span class="tl">' + t('mostrar', 'Mostrar:') + '</span>' + TIPOS.map(x => '<button data-k="' + x[0] + '"' + (x[0] === ST.tipo ? ' class="on"' : '') + '>' + esc(x[1]) +
     ' <span class="mo">' + TODOS.filter(e => x[0] === 'todo' || tipoDe(e) === x[0]).length + '</span></button>').join('');
   $('#tipos').onclick = ev => { const b = ev.target.closest('button'); if (b && b.dataset.k !== ST.tipo) { ST.tipo = b.dataset.k; arranca(); } };
 
@@ -612,20 +799,15 @@ async function arranca() {
     return '<a class="pc" href="#e-' + esc(x.e.id) + '"><span class="pk">' + t(k, es) + '</span><b class="pq" dir="auto">' + esc(tit(x.e)) + '</b>' +
       (etq(x.e, x.l) ? '<span class="pl" dir="auto">' + esc(etq(x.e, x.l)) + '</span>' : '') +
       '<span class="pf">' + iconos(x.l.p) + '<span class="pt"><span class="pn">' + esc(frec(x.l.p)) + '</span>' + verbo(x.l.p) +
-      '<span class="mo">' + pct(x.l.p) + (Math.abs(d) >= 2 ? ' · ' + (d > 0 ? t('sube', 'SUBE {n} PTS', { n: ad }) : t('baja', 'BAJA {n} PTS', { n: ad })).toLowerCase() : '') + '</span>' +
+      '<span class="mo">' + pct(x.l.p) + (Math.abs(d) >= 2 ? ' · ' + (d > 0 ? '▲ ' + t('sube', 'subió {n} puntos hoy', { n: ad }) : '▼ ' + t('baja', 'bajó {n} puntos hoy', { n: ad })).toLowerCase() : '') + '</span>' +
       (cmp ? '<span class="pcm">' + esc(cmp) + '</span>' : '') + '</span></span>' +
       '<span class="pd mo">' + t('p_hoy', '{d} apostados hoy', { d: esc(dinero(x.l.vol24)) }) + '</span></a>';
   }).join('');
-  $('#parteIn').onclick = ev => {
-    const a = ev.target.closest('a');
-    if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    if (document.getElementById(id)) return;
-    ev.preventDefault();
-    ST.tipo = 'catastrofe'; ST.q = ''; ST.plazo = 0; ST.pais = null;
-    $('#q').value = ''; $('#plazo').value = '0';
-    arranca().then(() => { const el = document.getElementById(id); if (el) el.scrollIntoView(); });
-  };
+  const ej = porDinero[0];
+  $('#queEj').innerHTML = ej ? '<span class="qk">' + t('q_ej', 'Ejemplo de hoy') + '</span><b class="qq" dir="auto">' + esc(nombre(ej)) + '</b>' +
+    '<div class="qr"><span class="fr">' + esc(frec(ej.l.p)) + '</span><span class="mo">' + pct(ej.l.p) + '</span>' + verbo(ej.l.p) + '</div>' +
+    '<div class="ba"><i style="width:' + Math.max(1, Math.round(ej.l.p * 100)) + '%"></i></div>' +
+    '<p>' + t('q_lee', 'Se lee así: «{f}» quiere decir que, para quienes apuestan, esto es {v} ({p}). Hoy se movieron {d} en esta pregunta.', { f: esc(frec(ej.l.p)), v: '<b>' + esc(verboTx(ej.l.p).toLowerCase()) + '</b>', p: pct(ej.l.p), d: esc(dinero(ej.l.vol24)) }) + '</p>' : '';
 
   // --- cuotas destacadas: política del Sur global y política exterior del Norte ---
   const DS = D.destacadas || {}, NOR = new Set(DS.norte || []), cuantas = DS.por_grupo || 4;
@@ -637,7 +819,7 @@ async function arranca() {
   ].filter(g => g[1].length);
   $('#destacadas').hidden = !grupos.length;
   $('#dest').innerHTML = grupos.map(g => '<h3 class="dqg">' + g[0] + '</h3>' + g[1].map(x => '<div class="dq"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a>' +
-    '<div class="dqf"><span class="se">' + esc(x.e.paises.map(pais).join(' · ')) + '</span><span class="od">' + esc(x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span></div>' +
+    '<div class="dqf"><span class="se">' + esc(x.e.paises.map(pais).join(' · ')) + '</span><span class="od">' + esc(frec(x.l.p)) + '</span><span class="mo">' + pct(x.l.p) + '</span></div>' +
     '<div class="ba"><i style="width:' + Math.max(1, Math.round(x.l.p * 100)) + '%"></i></div></div>').join('')).join('');
 
   // --- metodología y lista de lectura ---
@@ -698,6 +880,45 @@ async function arranca() {
   $('#bSur').onclick = () => { sur = SUR = !sur; gira(); rotulo(); };
   return true;
 }
+
+// --- guía que se queda arriba al bajar ---
+function espia() {
+  const s = $('#ir');
+  if (!s.options.length) return;
+  const ancho = matchMedia('(min-width:921px)').matches;
+  let cual = 'top', mx = -Infinity;
+  for (const o of s.options) {
+    const el = document.getElementById(o.value);
+    if (!el || el.hidden || (ancho && el.closest('.lado'))) continue;
+    const y = el.getBoundingClientRect().top;
+    if (y <= 130 && y > mx) { mx = y; cual = o.value; }
+  }
+  if (s.value !== cual) s.value = cual;
+}
+let rafIr = 0;
+addEventListener('scroll', () => { if (!rafIr) rafIr = requestAnimationFrame(() => { rafIr = 0; espia(); }); }, { passive: true });
+$('#ir').onchange = e => {
+  const v = e.target.value;
+  if (v === 'top') { scrollTo(0, 0); return; }
+  if (v === 'que') $('#que').hidden = false;
+  const el = document.getElementById(v);
+  if (el) el.scrollIntoView();
+};
+$('#bArriba').onclick = () => scrollTo(0, 0);
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#e-"]');
+  if (a && IR) { e.preventDefault(); IR(a.getAttribute('href').slice(3)); }
+});
+
+// --- "¿Qué estoy viendo?": abierto la primera vez; después, con el botón de arriba ---
+let VISTO = false;
+try { VISTO = localStorage.getItem('fdm-visto') === '1'; } catch (e) {}
+$('#que').hidden = VISTO;
+$('#bVisto').onclick = () => { $('#que').hidden = true; try { localStorage.setItem('fdm-visto', '1'); } catch (e) {} espia(); };
+$('#bQue').onclick = () => { $('#que').hidden = false; $('#que').scrollIntoView(); };
+if (matchMedia('(min-width:921px)').matches) { $('#filt').open = true; $('#listas').open = true; }
+$('#gX').onclick = $('#gC').onclick = () => $('#glosa').close();
+$('#glosa').onclick = e => { if (e.target === $('#glosa')) $('#glosa').close(); };
 
 // --- tamaño de letra ---
 const TAM = [0.9, 1, 1.15, 1.3, 1.45];

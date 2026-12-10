@@ -5,6 +5,7 @@ Boletín de lo que los mercados de predicción apuestan sobre guerras, armas nuc
 - `scripts/config.py`: tus listas (sectores, países, fijados, vetados, reloj, "Mientras tanto", fuentes de titulares, lista de lectura).
 - `scripts/build.py`: descarga, filtra y escribe `site/data.json`.
 - `site/index.html`: la página.
+- `data/glosario.json`: las explicaciones de los botones amarillos (quién es quién, dónde queda cada lugar, qué significa cada palabra). Es texto editorial: se corrige ahí. Las notas de cada sector están en `SECTOR_NOTAS`, en `scripts/config.py`.
 - `data/titulos.json`: títulos en español escritos a mano. Mandan sobre los del modelo; ahí se corrige una mala traducción.
 - `site/lenguas.json`: traducciones de la interfaz. El español va en `index.html`; lo que falte en una lengua sale en español.
 - `.github/workflows/publicar.yml`: corre cada 3 horas y publica en GitHub Pages.

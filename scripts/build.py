@@ -196,6 +196,20 @@ def fecha_es(etiqueta):
     return ''
 
 
+def con_plazo(titulo, fecha):
+    # 'Houthis enter Aden by...?' + '31 de diciembre' -> 'antes del 31 de diciembre'.
+    # '...ceasefire continues through...?' -> 'hasta el 31 de diciembre'.
+    if not fecha:
+        return fecha
+    t = titulo.lower()
+    dia = fecha[0].isdigit()
+    if re.search(r'\bthrough\b', t):
+        return ('hasta el ' if dia else 'hasta ') + fecha
+    if re.search(r'\b(by|before)\b', t):
+        return ('antes del ' if dia else 'antes de ') + fecha
+    return fecha
+
+
 def sector_de(texto, paises):
     t = texto.lower()
     for sid, claves in C.TEMAS_ALTOS:
@@ -289,6 +303,8 @@ def evento_de(e):
     lineas = lineas[:C.MAX_LINEAS_POR_EVENTO]
     lineas.sort(key=lambda l: (l['cierre'] or '9999', -l['p']))
     titulo = (e.get('title') or lineas[0]['pregunta']).strip()
+    for l in lineas:
+        l['etiqueta_es'] = con_plazo(titulo, l['etiqueta_es'])
     texto = titulo + ' ' + ' '.join(l['pregunta'] for l in lineas)
     paises = paises_de(texto)
     sector = C.REUBICADOS.get(slug) or sector_de(texto, paises)
@@ -611,6 +627,34 @@ def aplica_textos(eventos, cache):
     return usado
 
 
+# ---------- glosario: quién es quién y dónde queda cada lugar ----------
+def glosa_de(ev, G):
+    # Hasta N botones por tarjeta: actores y lugares, países poco conocidos, palabras, países sabidos.
+    t = ev['titulo_en'].lower()
+    omitir = set(G.get('omitir_paises') or [])
+    ent = G.get('entradas') or []
+    da = lambda x: bool(x.get('claves')) and re.search(x['claves'], t) is not None
+    propios = [x['id'] for x in ent if x.get('tipo') in ('actor', 'lugar') and da(x)]
+    porpais = {x['iso']: x for x in ent if x.get('tipo') == 'pais'}
+    paises = [porpais[n] for n in ev['paises']
+              if n in porpais and n not in omitir and not (porpais[n].get('no') and re.search(porpais[n]['no'], t))]
+    ideas = [x['id'] for x in ent if x.get('tipo') == 'idea' and da(x)]
+    orden = (propios + [p['id'] for p in paises if not p.get('sabido')] + ideas +
+             [p['id'] for p in paises if p.get('sabido')])
+    return orden[:int(G.get('max_por_tarjeta') or 3)]
+
+
+def pon_glosario(eventos):
+    # Liga cada evento con sus explicaciones (data/glosario.json) y devuelve solo las usadas.
+    G = carga(DATOS / 'glosario.json')
+    usadas = set()
+    for ev in eventos:
+        ev['glosa'] = glosa_de(ev, G) if G else []
+        usadas.update(ev['glosa'])
+    campos = ('t', 'q', 'd', 'tipo', 'iso', 'pt', 'ptn', 'c')
+    return {x['id']: {k: x[k] for k in campos if k in x} for x in (G.get('entradas') or []) if x['id'] in usadas}
+
+
 # ---------- principal ----------
 def sitio_url():
     if os.environ.get('SITIO_URL'):
@@ -656,6 +700,7 @@ def main():
     cache.update(intenta(previo + '/textos.json') or {})
     textos(eventos, cache)
     usado = aplica_textos(eventos, cache)
+    glosario = pon_glosario(eventos)
 
     pob = poblacion()
     paises = {n: dict(es=p['es'], iso3=p['iso3'], pob=pob.get(p['iso3']), vol=0, vol24=0, n=0)
@@ -680,7 +725,7 @@ def main():
                   poder=dict(total=sum(e['vol'] for e in pod), d24=sum(e['vol24'] for e in pod),
                              eventos=len(pod)),
                   fuera=dict(eventos=len(ruido), total=sum(e['vol'] for e in ruido))),
-        sectores=[dict(id=s, nombre=n) for s, n in C.SECTORES],
+        sectores=[dict(id=s, nombre=n, nota=C.SECTOR_NOTAS.get(s, '')) for s, n in C.SECTORES],
         eventos=eventos, paises=paises, reloj=C.RELOJ, arsenales=C.ARSENALES,
         mientras_tanto=mientras_tanto(), sin_mercado=C.SIN_MERCADO, titulares=noticias,
         lecturas=[dict(grupo=g, obras=[dict(autor=a, titulo=t, anio=y, nota=n)
@@ -690,6 +735,7 @@ def main():
                     modelo=C.MODELO, horas_titulares=C.TITULARES_HORAS,
                     fuentes_titulares=[f for f, _ in C.FUENTES_TITULARES]),
         destacadas=dict(norte=C.NORTE_GLOBAL, por_grupo=C.DESTACADAS_POR_GRUPO),
+        glosario=glosario,
         avisos=AVISOS,
     )
     escribe(SITIO / 'data.json', salida)

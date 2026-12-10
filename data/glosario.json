@@ -1,0 +1,628 @@
+{
+ "_como": "Explicaciones de los botones amarillos. \"claves\" es una expresión regular que se busca en el título en inglés de cada mercado; los países se ligan por \"iso\" (y \"no\" evita el botón cuando el título coincide). Cada tarjeta muestra hasta 3 botones: primero actores y lugares, luego países poco conocidos, luego palabras, y al final países \"sabidos\". \"pt\" es [longitud, latitud] del punto amarillo del mapa y \"ptn\" su nombre. Edita \"d\" con tus propias palabras: es la línea editorial del sitio.",
+ "omitir_paises": [
+  "840",
+  "484"
+ ],
+ "max_por_tarjeta": 3,
+ "entradas": [
+  {
+   "id": "huties",
+   "tipo": "actor",
+   "t": "Hutíes",
+   "q": "¿Quiénes son los hutíes?",
+   "d": "Movimiento político y armado de Yemen; ellos se llaman Ansar Alá. Desde 2014 gobiernan la capital, Saná, y el norte del país, donde vive la mayoría de la gente. Aguantaron años de bombardeos de una coalición encabezada por Arabia Saudita con armas de EE.UU. y Reino Unido. Dicen que atacan barcos en el mar Rojo para presionar por Gaza. EE.UU. los tiene en su lista de terroristas; el gobierno que reconoce la ONU, con sede en Adén, los combate.",
+   "claves": "houthi",
+   "iso": "887",
+   "pt": [
+    44.2,
+    15.35
+   ],
+   "ptn": "Saná, la capital"
+  },
+  {
+   "id": "aden",
+   "tipo": "lugar",
+   "t": "Adén",
+   "q": "¿Qué es Adén?",
+   "d": "Ciudad puerto del sur de Yemen. Ahí está la sede del gobierno que reconoce la ONU desde que los hutíes tomaron la capital, Saná, en 2014.",
+   "claves": "\\baden\\b",
+   "iso": "887",
+   "pt": [
+    45.03,
+    12.79
+   ]
+  },
+  {
+   "id": "babelmandeb",
+   "tipo": "lugar",
+   "t": "Estrecho de Bab el-Mandeb",
+   "q": "¿Qué es Bab el-Mandeb?",
+   "d": "Paso de mar de unos 30 km de ancho entre Yemen y África, a la entrada del mar Rojo. Por ahí cruzan los barcos que van de Asia a Europa por el canal de Suez.",
+   "claves": "bab[ -]?(el|al)[ -]?mandeb",
+   "pt": [
+    43.33,
+    12.58
+   ]
+  },
+  {
+   "id": "ormuz",
+   "tipo": "lugar",
+   "t": "Estrecho de Ormuz",
+   "q": "¿Qué es el estrecho de Ormuz?",
+   "d": "Paso de mar entre Irán y Omán, a la salida del golfo Pérsico. Por ahí sale cerca de una quinta parte del petróleo que consume el mundo.",
+   "claves": "hormuz",
+   "pt": [
+    56.4,
+    26.6
+   ]
+  },
+  {
+   "id": "kharg",
+   "tipo": "lugar",
+   "t": "Isla de Kharg",
+   "q": "¿Qué es la isla de Kharg?",
+   "d": "Isla de Irán en el golfo Pérsico. De ahí sale la mayor parte del petróleo que exporta el país.",
+   "claves": "kharg",
+   "iso": "364",
+   "pt": [
+    50.32,
+    29.24
+   ]
+  },
+  {
+   "id": "plantas",
+   "tipo": "lugar",
+   "t": "Isfahán, Fordow y Natanz",
+   "q": "¿Qué son Isfahán, Fordow y Natanz?",
+   "d": "Tres instalaciones nucleares de Irán donde se procesa o enriquece uranio. EE.UU. e Israel las bombardearon en junio de 2025.",
+   "claves": "isfahan|fordow|natanz",
+   "iso": "364",
+   "pt": [
+    51.7,
+    33.0
+   ],
+   "ptn": "Zona de las plantas"
+  },
+  {
+   "id": "frente",
+   "tipo": "lugar",
+   "t": "Ciudades del frente en Ucrania",
+   "q": "¿Qué ciudad es esa?",
+   "d": "Krasnopillia, Oríjiv, Kostiantínivka y Vovchansk son ciudades y pueblos de Ucrania sobre la línea de combate. Se apuesta a si el ejército ruso logra entrar o tomarlos.",
+   "claves": "krasnopill|orikhiv|kostyantynivka|vovchansk",
+   "iso": "804"
+  },
+  {
+   "id": "oiea",
+   "tipo": "actor",
+   "t": "OIEA",
+   "q": "¿Qué es el OIEA?",
+   "d": "Organismo Internacional de Energía Atómica: la agencia de la ONU que inspecciona instalaciones nucleares para comprobar que no se usen para hacer bombas.",
+   "claves": "\\biaea\\b"
+  },
+  {
+   "id": "otan",
+   "tipo": "actor",
+   "t": "OTAN",
+   "q": "¿Qué es la OTAN?",
+   "d": "Alianza militar de EE.UU., Canadá y casi toda Europa, creada en 1949 contra la Unión Soviética. Si atacan a un miembro, los demás se comprometen a defenderlo.",
+   "claves": "\\bnato\\b"
+  },
+  {
+   "id": "ue",
+   "tipo": "actor",
+   "t": "Unión Europea",
+   "q": "¿Qué es la Unión Europea?",
+   "d": "Bloque político y económico de 27 países de Europa. No incluye a Rusia, Ucrania ni Reino Unido.",
+   "claves": "\\beu\\b|european union"
+  },
+  {
+   "id": "knesset",
+   "tipo": "actor",
+   "t": "Knéset",
+   "q": "¿Qué es la Knéset?",
+   "d": "El parlamento de Israel.",
+   "claves": "knesset"
+  },
+  {
+   "id": "fed",
+   "tipo": "actor",
+   "t": "Reserva Federal",
+   "q": "¿Qué es la Reserva Federal?",
+   "d": "El banco central de EE.UU. Decide cuánto cuesta pedir prestado en dólares, y eso mueve la economía de medio mundo.",
+   "claves": "fed chair|federal reserve"
+  },
+  {
+   "id": "pcch",
+   "tipo": "actor",
+   "t": "Partido Comunista de China",
+   "q": "¿Quién manda en China?",
+   "d": "Partido único que gobierna China desde 1949. Su secretario general es, en los hechos, quien manda en el país.",
+   "claves": "chinese communist party"
+  },
+  {
+   "id": "ppvox",
+   "tipo": "actor",
+   "t": "PP y Vox",
+   "q": "¿Qué son PP y Vox?",
+   "d": "El PP es el principal partido de derecha de España; Vox, uno de extrema derecha.",
+   "claves": "\\bvox\\b"
+  },
+  {
+   "id": "netanyahu",
+   "tipo": "actor",
+   "t": "Benjamín Netanyahu",
+   "q": "¿Quién es Netanyahu?",
+   "d": "Primer ministro de Israel. En 2024 la Corte Penal Internacional ordenó arrestarlo por crímenes de guerra y de lesa humanidad en Gaza.",
+   "claves": "netanyahu",
+   "iso": "376"
+  },
+  {
+   "id": "xi",
+   "tipo": "actor",
+   "t": "Xi Jinping",
+   "q": "¿Quién es Xi Jinping?",
+   "d": "Jefe del Partido Comunista y presidente de China desde 2012-2013.",
+   "claves": "xi jinping",
+   "iso": "156"
+  },
+  {
+   "id": "modi",
+   "tipo": "actor",
+   "t": "Narendra Modi",
+   "q": "¿Quién es Modi?",
+   "d": "Primer ministro de India desde 2014.",
+   "claves": "\\bmodi\\b",
+   "iso": "356"
+  },
+  {
+   "id": "hasina",
+   "tipo": "actor",
+   "t": "Sheikh Hasina",
+   "q": "¿Quién es Sheikh Hasina?",
+   "d": "Gobernó Bangladés 15 años seguidos, hasta que una revuelta estudiantil la tumbó en agosto de 2024. Huyó a India.",
+   "claves": "hasina",
+   "iso": "050"
+  },
+  {
+   "id": "maduro",
+   "tipo": "actor",
+   "t": "Nicolás Maduro",
+   "q": "¿Qué pasó con Maduro?",
+   "d": "Presidente de Venezuela desde 2013. Fuerzas de EE.UU. lo capturaron en Caracas en enero de 2026 y lo llevaron preso a Nueva York.",
+   "claves": "maduro",
+   "iso": "862"
+  },
+  {
+   "id": "machado",
+   "tipo": "actor",
+   "t": "María Corina Machado",
+   "q": "¿Quién es Machado?",
+   "d": "Dirigente de la oposición venezolana. Recibió el Nobel de la Paz en 2025.",
+   "claves": "machado",
+   "iso": "862"
+  },
+  {
+   "id": "zhang",
+   "tipo": "actor",
+   "t": "Zhang Youxia",
+   "q": "¿Quién es Zhang Youxia?",
+   "d": "General chino; era el militar de mayor rango después de Xi Jinping. En enero de 2026 el gobierno anunció que lo investigaba.",
+   "claves": "zhang youxia",
+   "iso": "156"
+  },
+  {
+   "id": "p-887",
+   "tipo": "pais",
+   "t": "Yemen",
+   "q": "¿Dónde queda Yemen?",
+   "d": "País árabe en la punta sur de la península arábiga, debajo de Arabia Saudita y frente a África. Está en guerra desde 2014 y es de los más pobres de la región.",
+   "iso": "887"
+  },
+  {
+   "id": "p-364",
+   "tipo": "pais",
+   "t": "Irán",
+   "q": "¿Dónde queda Irán?",
+   "d": "País de Asia Occidental, entre Irak y Afganistán, con costa en el golfo Pérsico. Es una república islámica y gran productor de petróleo. EE.UU. e Israel lo bombardearon en 2025 y 2026.",
+   "iso": "364"
+  },
+  {
+   "id": "p-376",
+   "tipo": "pais",
+   "t": "Israel",
+   "q": "¿Dónde queda Israel?",
+   "d": "Estado en la costa oriental del Mediterráneo, fundado en 1948. Ocupa territorios palestinos desde 1967 y tiene armas nucleares que nunca ha declarado. La Corte Internacional de Justicia lleva un caso en su contra por genocidio en Gaza.",
+   "iso": "376"
+  },
+  {
+   "id": "p-760",
+   "tipo": "pais",
+   "t": "Siria",
+   "q": "¿Dónde queda Siria?",
+   "d": "País de Asia Occidental, vecino de Turquía, Irak, Líbano e Israel. Vivió una guerra civil desde 2011; el gobierno de Bashar al-Asad cayó en diciembre de 2024.",
+   "iso": "760"
+  },
+  {
+   "id": "p-682",
+   "tipo": "pais",
+   "t": "Arabia Saudita",
+   "q": "¿Dónde queda Arabia Saudita?",
+   "d": "Monarquía que ocupa casi toda la península arábiga. Es el mayor exportador de petróleo del mundo y aliado de EE.UU.",
+   "iso": "682"
+  },
+  {
+   "id": "p-634",
+   "tipo": "pais",
+   "t": "Qatar",
+   "q": "¿Dónde queda Qatar?",
+   "d": "Península pequeña y muy rica en gas, en el golfo Pérsico. Suele hacer de mediador entre gobiernos enemigos y aloja una gran base militar de EE.UU.",
+   "iso": "634"
+  },
+  {
+   "id": "p-784",
+   "tipo": "pais",
+   "t": "Emiratos Árabes Unidos",
+   "q": "¿Dónde quedan los Emiratos?",
+   "d": "Federación de siete emiratos en el golfo Pérsico; los más conocidos son Dubái y Abu Dabi. Rica en petróleo.",
+   "iso": "784"
+  },
+  {
+   "id": "p-818",
+   "tipo": "pais",
+   "t": "Egipto",
+   "q": "¿Dónde queda Egipto?",
+   "d": "País del noreste de África, el más poblado del mundo árabe. Controla el canal de Suez y tiene frontera con Gaza.",
+   "iso": "818"
+  },
+  {
+   "id": "p-792",
+   "tipo": "pais",
+   "t": "Turquía",
+   "q": "¿Dónde queda Turquía?",
+   "d": "País entre Europa y Asia, miembro de la OTAN. Controla el paso entre el mar Negro y el Mediterráneo.",
+   "iso": "792"
+  },
+  {
+   "id": "p-804",
+   "tipo": "pais",
+   "t": "Ucrania",
+   "q": "¿Dónde queda Ucrania?",
+   "d": "País de Europa del Este, vecino de Rusia. Rusia le quitó Crimea en 2014 y lo invadió por completo en febrero de 2022; la guerra sigue.",
+   "iso": "804"
+  },
+  {
+   "id": "p-643",
+   "tipo": "pais",
+   "t": "Rusia",
+   "q": "Rusia en dos líneas",
+   "d": "El país más grande del mundo: va de Europa del Este hasta el Pacífico. Tiene el mayor arsenal nuclear del planeta e invadió Ucrania en 2022.",
+   "iso": "643",
+   "sabido": true
+  },
+  {
+   "id": "p-156",
+   "tipo": "pais",
+   "t": "China",
+   "q": "China en dos líneas",
+   "d": "La segunda economía del mundo y el segundo país más poblado. Lo gobierna el Partido Comunista y considera que Taiwán es parte de su territorio.",
+   "iso": "156",
+   "sabido": true
+  },
+  {
+   "id": "p-158",
+   "tipo": "pais",
+   "t": "Taiwán",
+   "q": "¿Dónde queda Taiwán?",
+   "d": "Isla frente a la costa de China, con gobierno propio desde 1949. China la reclama como suya; casi ningún país la reconoce como Estado, pero EE.UU. le vende armas. Ahí se fabrica la mayoría de los chips más avanzados del mundo.",
+   "iso": "158"
+  },
+  {
+   "id": "p-408",
+   "tipo": "pais",
+   "t": "Corea del Norte",
+   "q": "¿Dónde queda Corea del Norte?",
+   "d": "La mitad norte de la península de Corea, entre China y Corea del Sur. La gobierna la familia Kim desde 1948 y tiene armas nucleares.",
+   "iso": "408"
+  },
+  {
+   "id": "p-410",
+   "tipo": "pais",
+   "t": "Corea del Sur",
+   "q": "¿Dónde queda Corea del Sur?",
+   "d": "La mitad sur de la península de Corea. Nunca firmó la paz con Corea del Norte tras la guerra de 1950-1953 y tiene bases militares de EE.UU.",
+   "iso": "410"
+  },
+  {
+   "id": "p-392",
+   "tipo": "pais",
+   "t": "Japón",
+   "q": "Japón en dos líneas",
+   "d": "Archipiélago del este de Asia, frente a China y las Coreas. Es aliado de EE.UU., que tiene ahí decenas de miles de soldados.",
+   "iso": "392",
+   "sabido": true
+  },
+  {
+   "id": "p-608",
+   "tipo": "pais",
+   "t": "Filipinas",
+   "q": "¿Dónde quedan las Filipinas?",
+   "d": "Archipiélago del sudeste de Asia. Disputa con China islas y arrecifes del mar de China Meridional y es aliado militar de EE.UU.",
+   "iso": "608"
+  },
+  {
+   "id": "p-356",
+   "tipo": "pais",
+   "t": "India",
+   "q": "India en dos líneas",
+   "d": "El país más poblado del mundo, en el sur de Asia. Tiene armas nucleares y una disputa de décadas con Pakistán por la región de Cachemira.",
+   "iso": "356",
+   "sabido": true
+  },
+  {
+   "id": "p-586",
+   "tipo": "pais",
+   "t": "Pakistán",
+   "q": "¿Dónde queda Pakistán?",
+   "d": "País del sur de Asia, vecino de India, Afganistán e Irán. Tiene armas nucleares y ha peleado varias guerras con India.",
+   "iso": "586"
+  },
+  {
+   "id": "p-050",
+   "tipo": "pais",
+   "t": "Bangladés",
+   "q": "¿Dónde queda Bangladés?",
+   "d": "País del sur de Asia, rodeado casi por completo por India. Es de los más densamente poblados del mundo.",
+   "iso": "050"
+  },
+  {
+   "id": "p-729",
+   "tipo": "pais",
+   "t": "Sudán",
+   "q": "¿Dónde queda Sudán?",
+   "d": "País del noreste de África, al sur de Egipto. Desde abril de 2023 el ejército y un grupo paramilitar, las Fuerzas de Apoyo Rápido, pelean una guerra civil que ha sacado de sus casas a millones de personas.",
+   "iso": "729"
+  },
+  {
+   "id": "p-231",
+   "tipo": "pais",
+   "t": "Etiopía",
+   "q": "¿Dónde queda Etiopía?",
+   "d": "País del Cuerno de África, sin salida al mar. En 2022 salió de una guerra civil en la región de Tigray.",
+   "iso": "231"
+  },
+  {
+   "id": "p-232",
+   "tipo": "pais",
+   "t": "Eritrea",
+   "q": "¿Dónde queda Eritrea?",
+   "d": "País pequeño del Cuerno de África, sobre el mar Rojo. Se independizó de Etiopía en 1993 y los dos ya han estado en guerra.",
+   "iso": "232"
+  },
+  {
+   "id": "p-180",
+   "tipo": "pais",
+   "t": "República Democrática del Congo",
+   "q": "¿Dónde queda la RD Congo?",
+   "d": "País enorme en el centro de África. De su suelo sale gran parte del cobalto y el coltán de los celulares; el este del país lleva décadas en guerra.",
+   "iso": "180",
+   "no": "(?<!democratic )republic of the congo"
+  },
+  {
+   "id": "p-566",
+   "tipo": "pais",
+   "t": "Nigeria",
+   "q": "¿Dónde queda Nigeria?",
+   "d": "El país más poblado de África, en la costa occidental. Gran productor de petróleo.",
+   "iso": "566"
+  },
+  {
+   "id": "p-192",
+   "tipo": "pais",
+   "t": "Cuba",
+   "q": "¿Dónde queda Cuba?",
+   "d": "Isla del Caribe, a unos 150 km de Florida. La gobierna el Partido Comunista desde la revolución de 1959 y EE.UU. le aplica un bloqueo económico desde 1962.",
+   "iso": "192"
+  },
+  {
+   "id": "p-862",
+   "tipo": "pais",
+   "t": "Venezuela",
+   "q": "¿Dónde queda Venezuela?",
+   "d": "País de Sudamérica con las mayores reservas de petróleo del mundo. En enero de 2026 EE.UU. lo bombardeó y se llevó preso al presidente Nicolás Maduro.",
+   "iso": "862"
+  },
+  {
+   "id": "p-591",
+   "tipo": "pais",
+   "t": "Panamá",
+   "q": "¿Dónde queda Panamá?",
+   "d": "País de Centroamérica partido por el canal que une el Atlántico con el Pacífico. EE.UU. controló el canal hasta 1999.",
+   "iso": "591"
+  },
+  {
+   "id": "p-032",
+   "tipo": "pais",
+   "t": "Argentina",
+   "q": "Argentina en dos líneas",
+   "d": "País del sur de Sudamérica, con crisis de deuda e inflación que se repiten desde hace décadas.",
+   "iso": "032",
+   "sabido": true
+  },
+  {
+   "id": "p-304",
+   "tipo": "pais",
+   "t": "Groenlandia",
+   "q": "¿Dónde queda Groenlandia?",
+   "d": "La isla más grande del mundo, en el Ártico. Es territorio autónomo de Dinamarca y la mayoría de su gente es inuit. Trump ha dicho que quiere que sea de EE.UU.",
+   "iso": "304"
+  },
+  {
+   "id": "p-250",
+   "tipo": "pais",
+   "t": "Francia",
+   "q": "Francia en dos líneas",
+   "d": "País de Europa occidental. Tiene armas nucleares y un asiento permanente en el Consejo de Seguridad de la ONU.",
+   "iso": "250",
+   "sabido": true,
+   "c": [
+    2.5,
+    46.5
+   ]
+  },
+  {
+   "id": "p-276",
+   "tipo": "pais",
+   "t": "Alemania",
+   "q": "Alemania en dos líneas",
+   "d": "La mayor economía de Europa, en el centro del continente. Es miembro de la OTAN y de la Unión Europea.",
+   "iso": "276",
+   "sabido": true
+  },
+  {
+   "id": "altoelfuego",
+   "tipo": "idea",
+   "t": "Alto el fuego",
+   "q": "¿Qué es un alto el fuego?",
+   "d": "Un acuerdo para dejar de disparar. No es la paz: nadie se retira ni se resuelve el conflicto, y muchos se rompen a los pocos días.",
+   "claves": "ceasefire"
+  },
+  {
+   "id": "bloqueo",
+   "tipo": "idea",
+   "t": "Bloqueo",
+   "q": "¿Qué es un bloqueo?",
+   "d": "Cercar un país por mar o por aire para que no entren ni salgan barcos, mercancías o petróleo. Se considera un acto de guerra.",
+   "claves": "blockade"
+  },
+  {
+   "id": "caida",
+   "tipo": "idea",
+   "t": "Caída de un gobierno",
+   "q": "¿Qué cuenta como «caer»?",
+   "d": "Que el gobierno pierda el poder por una revuelta, un golpe o una intervención extranjera, y no por elecciones.",
+   "claves": "regime falls?"
+  },
+  {
+   "id": "invadir",
+   "tipo": "idea",
+   "t": "Invasión",
+   "q": "¿Qué es invadir?",
+   "d": "Meter tropas en el territorio de otro país para ocuparlo.",
+   "claves": "\\binvades?\\b"
+  },
+  {
+   "id": "choque",
+   "tipo": "idea",
+   "t": "Choque militar",
+   "q": "¿Qué es un choque militar?",
+   "d": "Un enfrentamiento armado entre los ejércitos de dos países, aunque sea breve y no llegue a guerra abierta.",
+   "claves": "military clash"
+  },
+  {
+   "id": "ataque",
+   "tipo": "idea",
+   "t": "Acción militar",
+   "q": "¿Qué cuenta como ataque?",
+   "d": "Un golpe con aviones, misiles, drones o tropas contra el territorio de otro país.",
+   "claves": "military action|\\bstrikes?\\b"
+  },
+  {
+   "id": "armanuclear",
+   "tipo": "idea",
+   "t": "Arma nuclear",
+   "q": "¿Qué es un arma nuclear?",
+   "d": "Una bomba capaz de destruir una ciudad entera de un solo golpe. Nueve países las tienen: EE.UU., Rusia, China, Francia, Reino Unido, India, Pakistán, Israel y Corea del Norte.",
+   "claves": "\\bnukes?\\b|nuclear weapon"
+  },
+  {
+   "id": "pruebanuclear",
+   "tipo": "idea",
+   "t": "Prueba nuclear",
+   "q": "¿Qué es una prueba nuclear?",
+   "d": "Hacer estallar una bomba atómica para probarla. Salvo Corea del Norte, ningún país lo hace desde 1998.",
+   "claves": "nuclear test"
+  },
+  {
+   "id": "acuerdonuclear",
+   "tipo": "idea",
+   "t": "Acuerdo nuclear",
+   "q": "¿Qué es un acuerdo nuclear?",
+   "d": "Un trato en el que un país acepta límites a su programa nuclear a cambio de algo, casi siempre que le quiten sanciones.",
+   "claves": "nuclear deal"
+  },
+  {
+   "id": "misil",
+   "tipo": "idea",
+   "t": "Misil balístico",
+   "q": "¿Qué es un misil balístico?",
+   "d": "Un cohete que sube casi hasta el espacio y cae sobre su blanco a cientos o miles de kilómetros. Los más grandes pueden cargar bombas nucleares.",
+   "claves": "ballistic missile"
+  },
+  {
+   "id": "golpe",
+   "tipo": "idea",
+   "t": "Golpe de Estado",
+   "q": "¿Qué es un golpe de Estado?",
+   "d": "Cuando militares u otro grupo tumban al gobierno por la fuerza, sin elecciones.",
+   "claves": "\\bcoup\\b"
+  },
+  {
+   "id": "anexar",
+   "tipo": "idea",
+   "t": "Anexión",
+   "q": "¿Qué es anexarse un territorio?",
+   "d": "Cuando un país declara que un territorio ajeno ahora es suyo.",
+   "claves": "\\bannex"
+  },
+  {
+   "id": "leva",
+   "tipo": "idea",
+   "t": "Reclutamiento obligatorio",
+   "q": "¿Qué es el reclutamiento obligatorio?",
+   "d": "Obligar por ley a la gente a entrar al ejército. EE.UU. no lo hace desde 1973.",
+   "claves": "military draft"
+  },
+  {
+   "id": "recesion",
+   "tipo": "idea",
+   "t": "Recesión",
+   "q": "¿Qué es una recesión?",
+   "d": "Cuando la economía de un país se achica varios meses seguidos: cierran empresas y se pierden empleos. Una recesión en EE.UU. pega en México y en buena parte del mundo.",
+   "claves": "recession"
+  },
+  {
+   "id": "impago",
+   "tipo": "idea",
+   "t": "Impago de deuda",
+   "q": "¿Qué es dejar de pagar la deuda?",
+   "d": "Cuando un gobierno o una empresa no paga lo que debe. Si lo hiciera EE.UU., temblaría todo el sistema financiero, porque su deuda se considera la más segura del mundo.",
+   "claves": "\\bdefaults?\\b"
+  },
+  {
+   "id": "crudo",
+   "tipo": "idea",
+   "t": "Petróleo crudo",
+   "q": "¿Por qué importa el petróleo?",
+   "d": "Es el petróleo sin refinar. Su precio mueve el de la gasolina, el transporte y la comida en todo el mundo, y las guerras en zonas petroleras lo disparan.",
+   "claves": "crude oil"
+  },
+  {
+   "id": "pandemia",
+   "tipo": "idea",
+   "t": "Pandemia",
+   "q": "¿Qué es una pandemia?",
+   "d": "Una enfermedad contagiosa que se extiende por muchos países a la vez, como el covid-19 en 2020.",
+   "claves": "pandemic"
+  },
+  {
+   "id": "embajador",
+   "tipo": "idea",
+   "t": "Expulsar a un embajador",
+   "q": "¿Qué significa expulsar a un embajador?",
+   "d": "Es de los gestos más fuertes entre dos gobiernos antes de romper relaciones.",
+   "claves": "ambassador"
+  }
+ ]
+}
