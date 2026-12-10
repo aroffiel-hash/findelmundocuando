@@ -94,6 +94,14 @@ class Titulares(unittest.TestCase):
                 ).encode('utf-8')
         self.assertEqual(B.leer_rss(atom)[0][:2], ('Tres', 'https://ejemplo.org/b'))
 
+    def test_foto(self):
+        self.assertEqual(B.foto_en('<meta property="og:image" content="https://m.org/a.jpg?w=1200&amp;h=630">'),
+                         'https://m.org/a.jpg?w=1200&h=630')
+        self.assertEqual(B.foto_en("<meta content='//m.org/b.jpg' property='og:image'>"), 'https://m.org/b.jpg')
+        self.assertEqual(B.foto_en('<meta name="twitter:image" content="http://m.org/c.png">'), 'https://m.org/c.png')
+        self.assertEqual(B.foto_en('<meta property="og:image" content="javascript:alert(1)">'), '')
+        self.assertEqual(B.foto_en('<p>sin imagen</p>'), '')
+
 
 if __name__ == '__main__':
     unittest.main()

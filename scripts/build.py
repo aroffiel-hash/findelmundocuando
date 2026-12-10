@@ -418,6 +418,51 @@ def leer_rss(crudo):
     return salida
 
 
+_RX_FOTO = [
+    re.compile(r'''<meta[^>]+(?:property|name)=["']og:image(?::secure_url)?["'][^>]*?content=["']([^"']+)''', re.I),
+    re.compile(r'''<meta[^>]+content=["']([^"']+)["'][^>]*?(?:property|name)=["']og:image["']''', re.I),
+    re.compile(r'''<meta[^>]+(?:property|name)=["']twitter:image(?::src)?["'][^>]*?content=["']([^"']+)''', re.I),
+]
+
+
+def foto_en(pagina):
+    # La imagen que una nota declara para compartirse (og:image), solo si va por https.
+    for rx in _RX_FOTO:
+        m = rx.search(pagina)
+        if not m:
+            continue
+        u = html.unescape(m.group(1)).strip()
+        if u.startswith('//'):
+            u = 'https:' + u
+        if u.startswith('http://'):
+            u = 'https://' + u[7:]
+        if u.startswith('https://') and not re.search(r'[\s"<>]', u):
+            return u
+    return ''
+
+
+def pon_fotos(noticias):
+    # Agrega 'foto' a cada titular. La imagen no se copia: el sitio la muestra desde el medio.
+    limite = time.time() + C.FOTOS_SEGUNDOS
+    for n in noticias:
+        n['foto'] = ''
+        if time.time() > limite:
+            continue
+        try:
+            n['foto'] = foto_en(bajar(n['u'], espera=10)[:600000].decode('utf-8', 'replace'))
+        except Exception:
+            pass
+    # Una misma imagen en varias notas del mismo medio es su logotipo, no una foto.
+    veces = {}
+    for n in noticias:
+        if n['foto']:
+            veces[(n['f'], n['foto'])] = veces.get((n['f'], n['foto']), 0) + 1
+    for n in noticias:
+        if veces.get((n['f'], n['foto']), 0) > 1:
+            n['foto'] = ''
+    print('  fotos: %d de %d titulares' % (sum(bool(n['foto']) for n in noticias), len(noticias)))
+
+
 def titulares(con_mercado):
     """Titulares recientes que tocan al tablero, alternando fuentes."""
     ahora = datetime.now(timezone.utc)
@@ -623,6 +668,8 @@ def main():
 
     print('Titulares:')
     noticias = titulares({n for n, p in paises.items() if p['n']})
+    if C.FOTOS:
+        pon_fotos(noticias)
 
     cat = [e for e in eventos if e['tipo'] == 'catastrofe']
     pod = [e for e in eventos if e['tipo'] == 'poder']

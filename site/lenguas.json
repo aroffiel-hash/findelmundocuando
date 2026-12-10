@@ -131,7 +131,12 @@
   "p_mov": "O que mais se moveu em 24 horas",
   "p_vol": "O cara ou coroa do dia",
   "p_tam": "Também se aposta forte",
-  "p_hoy": "{d} apostados hoje"
+  "p_hoy": "{d} apostados hoje",
+  "ajT": "Aa · Acessibilidade e idioma",
+  "ajL": "Tamanho da letra",
+  "ajI": "Idioma",
+  "fotosT": "Fotos de hoje",
+  "cerrar": "Fechar"
  },
  "ar": {
   "_nombre": "العربية",
@@ -266,7 +271,12 @@
   "p_mov": "الأكثر تحركاً في 24 ساعة",
   "p_vol": "مناصفة اليوم",
   "p_tam": "رهانات كبيرة أيضاً",
-  "p_hoy": "{d} مراهَن بها اليوم"
+  "p_hoy": "{d} مراهَن بها اليوم",
+  "ajT": "Aa · إمكانية الوصول واللغة",
+  "ajL": "حجم الخط",
+  "ajI": "اللغة",
+  "fotosT": "صور اليوم",
+  "cerrar": "إغلاق"
  },
  "fa": {
   "_nombre": "فارسی",
@@ -401,7 +411,12 @@
   "p_mov": "بیشترین تغییر در ۲۴ ساعت",
   "p_vol": "پنجاه‌پنجاهِ روز",
   "p_tam": "این‌جا هم شرط سنگین است",
-  "p_hoy": "{d} شرط‌بندی امروز"
+  "p_hoy": "{d} شرط‌بندی امروز",
+  "ajT": "Aa · دسترس‌پذیری و زبان",
+  "ajL": "اندازهٔ قلم",
+  "ajI": "زبان",
+  "fotosT": "عکس‌های امروز",
+  "cerrar": "بستن"
  },
  "zh": {
   "_nombre": "中文",
@@ -535,7 +550,12 @@
   "p_mov": "24 小时内变化最大",
   "p_vol": "今日五五开",
   "p_tam": "同样押注很重",
-  "p_hoy": "今日押注 {d}"
+  "p_hoy": "今日押注 {d}",
+  "ajT": "Aa · 无障碍与语言",
+  "ajL": "字体大小",
+  "ajI": "语言",
+  "fotosT": "今日图片",
+  "cerrar": "关闭"
  },
  "nah": {
   "_nombre": "Nāhuatl",

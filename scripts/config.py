@@ -261,6 +261,8 @@ FUENTES_TITULARES = [
 TITULARES_HORAS = 48        # antigüedad máxima de un titular
 TITULARES_POR_FUENTE = 3
 TITULARES_MAX = 18
+FOTOS = True                # busca la foto que cada medio publica con su nota
+FOTOS_SEGUNDOS = 60         # tiempo máximo por ciclo para buscarlas
 
 # Un titular entra si menciona un país del tablero (que no sea solo EE.UU.) o uno de estos temas.
 TITULARES_TEMAS = ['nuclear', 'nucleares', 'atomic', 'atómica', 'atómico', 'atómicas', 'missile', 'missiles', 'misil',

@@ -96,6 +96,19 @@ button:disabled:hover{background:var(--pa);color:var(--ne)}
 .herr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .herr button,.herr select{font:inherit;font-size:13px;padding:4px 10px}
 .herr select{border:2px solid var(--ne);background:var(--pa);color:var(--ne);border-radius:0}
+.aj{position:relative;margin:0;font-size:13px}
+.aj summary{list-style:none;font-weight:600;padding:4px 10px;border:2px solid var(--ne);background:var(--pa);color:var(--ne)}
+.aj summary::-webkit-details-marker{display:none}
+.aj summary:hover,.aj[open] summary{background:var(--ne);color:var(--am)}
+.ajp{position:absolute;z-index:20;top:calc(100% + 4px);inset-inline-start:0;min-width:250px;background:#fbf9f1;border:2px solid var(--ne);box-shadow:4px 4px 0 var(--ne);padding:10px;display:grid;gap:10px;font-weight:600}
+.ajf{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#fotoI{display:block;width:100%;height:auto;min-height:60px;cursor:zoom-in;background:#111}
+#fotoP{font-size:13px;margin:8px 0 0}
+#visor{border:2px solid var(--am);background:#111;color:var(--pa);padding:12px;max-width:96vw;max-height:96vh}
+#visor::backdrop{background:rgba(0,0,0,.86)}
+#visor img{display:block;max-width:100%;max-height:74vh;margin:0 auto}
+#visor p{font-size:14px;margin:10px 0 0}
+#visor a{color:var(--am)}
 .nota{background:#fbf9f1;border-bottom:2px solid var(--ne);padding:8px 20px;font-size:13px}
 .dqg{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--ne)}
 .dqg:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -148,10 +161,14 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   <p data-t="lema">Mientras unos ponen los muertos, otros hacen dinero. Esto es lo que se apuesta hoy sobre la muerte a escala industrial.</p>
   <small class="mo" id="edad"></small>
   <div class="herr">
-    <button id="bMenos" aria-label="Letra más chica">A−</button>
-    <button id="bMas" aria-label="Letra más grande">A+</button>
     <button id="bAct" data-t="act">Actualizar</button>
-    <select id="lengua" aria-label="Lengua / Language"><option value="es">Español</option></select>
+    <details class="aj" id="aj">
+      <summary data-t="ajT">Aa · Accesibilidad e idioma</summary>
+      <div class="ajp">
+        <div class="ajf"><span data-t="ajL">Tamaño de letra</span><span><button id="bMenos" aria-label="Letra más chica">A−</button> <button id="bMas" aria-label="Letra más grande">A+</button></span></div>
+        <label class="ajf"><span data-t="ajI">Idioma</span><select id="lengua" aria-label="Lengua / Language"><option value="es">Español</option></select></label>
+      </div>
+    </details>
   </div>
 </header>
 <div class="raya"></div>
@@ -207,6 +224,18 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
         <div class="fila"><button id="bSur">Sur arriba</button><button id="bMundo"></button></div>
       </div>
     </section>
+    <section class="caja" id="fotos" hidden>
+      <h2 data-t="fotosT">Fotos de hoy</h2>
+      <div class="in">
+        <img id="fotoI" alt="" referrerpolicy="no-referrer">
+        <p id="fotoP"></p>
+        <div class="fila" style="justify-content:space-between;align-items:center">
+          <button id="fAnt" aria-label="Foto anterior">◀</button>
+          <span class="mo" id="fN" style="font-size:12px"></span>
+          <button id="fSig" aria-label="Foto siguiente">▶</button>
+        </div>
+      </div>
+    </section>
     <section class="caja" id="carrusel">
       <h2 id="lamT">Material</h2>
       <div class="in">
@@ -243,7 +272,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     <p><b>Probabilidad y momio.</b> La probabilidad es el punto medio entre la mejor oferta de compra y la mejor de venta. Si entre las dos hay más de 10 centavos, se usa el precio de la última operación. El momio sale de esa probabilidad. La frase «1 en 12» es esa misma probabilidad redondeada, y la etiqueta (improbable, un volado, probable) sale de rangos fijos. Nada de esto es un pronóstico: es lo que cree quien apuesta. «Mercado delgado» quiere decir que esa diferencia pasa de 10 centavos o que hay menos de $1,000 de liquidez: ese número vale poco.</p>
     <p><b>Sectores y países.</b> Se asignan por palabras clave en el título y las preguntas. Lo nuclear manda sobre el país; después decide el primer país mencionado que no sea Estados Unidos. Es un método burdo y a veces se equivoca.</p>
     <p><b>Textos en español.</b> Los títulos de los mercados los tradujo un modelo y se corrigen a mano. Lo demás lo redacta un modelo de lenguaje (<span id="mMod">openai/gpt-4.1</span>, por GitHub Models) a partir de las reglas de cada mercado. También decide si un escenario es «escalada» o «distensión». Si un texto trae una cifra que no está en el original, se descarta. Se le pide decir «gobierno» y nunca «régimen», y «Asia Occidental» en lugar de «Medio Oriente».</p>
-    <p><b>Titulares.</b> Vienen de los RSS de <span id="mFu">varios medios</span> y tienen menos de <span id="mHo">48</span> horas. Solo pasan los que mencionan un país del tablero o un tema de guerra o armas nucleares; el filtro es por palabras y deja pasar cosas que no vienen al caso. No se traducen ni se editan, y cada uno enlaza a su medio.</p>
+    <p><b>Titulares.</b> Vienen de los RSS de <span id="mFu">varios medios</span> y tienen menos de <span id="mHo">48</span> horas. Solo pasan los que mencionan un país del tablero o un tema de guerra o armas nucleares; el filtro es por palabras y deja pasar cosas que no vienen al caso. No se traducen ni se editan, y cada uno enlaza a su medio. Las fotos son la imagen que cada medio publica con su nota: se muestran desde el servidor del medio, con su nombre y el enlace, y no se copian ni se guardan aquí.</p>
     <p><b>Cuotas destacadas.</b> El Norte global son las economías que la UNCTAD clasifica como desarrolladas: Norteamérica, Europa (con Rusia y Ucrania), Israel, Japón, Corea del Sur y Australia. Todo lo demás cuenta como Sur. «Política del Sur global» son los mercados que solo nombran países del Sur; «política exterior del Norte global», los que nombran a un país del Norte junto con otro país.</p>
     <p><b>Lenguas.</b> Solo se traduce la interfaz. Portugués, árabe, farsi y chino los tradujo un modelo de lenguaje. Los de lenguas indígenas son borradores cortos, sin revisar por hablantes.</p>
     <p><b>Lo demás.</b> Dinero por habitante: población del Banco Mundial. Reloj del Juicio Final: Bulletin of the Atomic Scientists; se actualiza a mano cada enero. Arsenales: SIPRI. «Mientras tanto»: cada cifra lleva su fuente y su fecha, y la de Gaza se actualiza sola desde Tech for Palestine. El mapa usa la proyección Equal Earth, que respeta el área real de los países, y sale con el sur arriba.</p>
@@ -257,6 +286,16 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   <p id="avisos"></p>
   <p data-t="aviso">Esto no es una invitación a apostar ni asesoría de ningún tipo. Creado por Adrián Roffiel · México.</p>
 </footer>
+
+<dialog id="visor">
+  <img id="visorI" alt="" referrerpolicy="no-referrer">
+  <p id="visorP"></p>
+  <div class="fila" style="justify-content:space-between;align-items:center">
+    <button id="vAnt" aria-label="Foto anterior">◀</button>
+    <button id="vCierra" data-t="cerrar">Cerrar</button>
+    <button id="vSig" aria-label="Foto siguiente">▶</button>
+  </div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -520,6 +559,36 @@ async function arranca() {
       '<p style="font-size:12.5px;margin:8px 0 0">' + t('r_fij', 'Fijado el {f} por el {s}.', { f: esc(fecha(R.fecha + 'T12:00:00Z')), s: '<a href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.fuente) + '</a>' }) + (Date.now() > prox ? ' <b>Revisar: ya debería haber un anuncio nuevo.</b>' : '') + '</p>';
   }
 
+  // --- fotos de hoy: la imagen que cada medio publica con su nota ---
+  const FO = (D.titulares || []).filter(x => /^https:\/\//.test(x.foto || '') && /^https?:\/\//.test(x.u));
+  let fi = 0, ft = null;
+  PARA.push(() => clearInterval(ft));
+  const pieFoto = x => '<b>' + esc(x.f) + '.</b> <a href="' + esc(x.u) + '" target="_blank" rel="noopener" dir="auto">' + esc(x.t) + ' ↗</a>';
+  const verFoto = n => {
+    if (!FO.length) { $('#fotos').hidden = true; if ($('#visor').open) $('#visor').close(); return; }
+    fi = (n + FO.length) % FO.length;
+    const x = FO[fi];
+    $('#fotoI').src = x.foto; $('#fotoI').alt = x.t;
+    $('#fotoP').innerHTML = pieFoto(x);
+    $('#fN').textContent = (fi + 1) + ' / ' + FO.length;
+    if ($('#visor').open) { $('#visorI').src = x.foto; $('#visorI').alt = x.t; $('#visorP').innerHTML = pieFoto(x); }
+  };
+  const andaFotos = () => { clearInterval(ft); if (!quieto && FO.length > 1) ft = setInterval(() => { if (!$('#visor').open) verFoto(fi + 1); }, 12000); };
+  $('#fotos').hidden = !FO.length;
+  if (FO.length) {
+    $('#fotoI').onerror = () => { FO.splice(fi, 1); verFoto(fi); };   // si el medio no deja mostrarla, se salta
+    $('#fAnt').onclick = () => { verFoto(fi - 1); andaFotos(); };
+    $('#fSig').onclick = () => { verFoto(fi + 1); andaFotos(); };
+    $('#vAnt').onclick = () => verFoto(fi - 1);
+    $('#vSig').onclick = () => verFoto(fi + 1);
+    $('#vCierra').onclick = () => $('#visor').close();
+    $('#visor').onclick = ev => { if (ev.target === $('#visor')) $('#visor').close(); };
+    $('#fotoI').onclick = () => { $('#visor').showModal(); verFoto(fi); };
+    $('#fotos').onmouseenter = () => clearInterval(ft);
+    $('#fotos').onmouseleave = andaFotos;
+    verFoto(0); andaFotos();
+  }
+
   // --- tipos de mercado ---
   const TIPOS = [['catastrofe', tx('t_cat', 'Guerra y catástrofe')], ['poder', tx('t_pod', 'Quién manda')], ['todo', tx('t_todo', 'Todo')]];
   $('#tipos').innerHTML = TIPOS.map(x => '<button data-k="' + x[0] + '"' + (x[0] === ST.tipo ? ' class="on"' : '') + '>' + esc(x[1]) +
@@ -643,6 +712,10 @@ function letra() {
 $('#bMenos').onclick = () => { if (ti > 0) { ti--; letra(); } };
 $('#bMas').onclick = () => { if (ti < TAM.length - 1) { ti++; letra(); } };
 letra();
+
+// --- el menú de accesibilidad e idioma se cierra al tocar fuera o con Escape ---
+document.addEventListener('click', e => { const a = $('#aj'); if (a.open && !a.contains(e.target)) a.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#aj').open = false; });
 
 // --- actualizar sin recargar la página ---
 $('#bAct').onclick = async () => {
