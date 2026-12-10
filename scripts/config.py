@@ -242,7 +242,7 @@ SIN_MERCADO = []
 # Modelo de GitHub Models para los textos. Si falla, el tablero sale con el texto original.
 MODELO = 'openai/gpt-4.1'
 # Respaldo si GitHub Models falla: Groq, con el secreto GROQ_API_KEY del repositorio.
-MODELO_GROQ = 'llama-3.3-70b-versatile'
+MODELO_GROQ = 'openai/gpt-oss-120b'   # Groq retiró llama-3.3-70b-versatile el 16 de agosto de 2026
 LOTE = 6
 MAX_LLAMADAS = 4
 
