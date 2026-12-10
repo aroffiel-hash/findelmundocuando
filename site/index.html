@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Fin del Mundo Cuándo? — Lo que el mercado apuesta sobre catástrofes</title>
+<meta name="description" content="Boletín de lo que los mercados de predicción apuestan sobre guerras, armas nucleares y otras catástrofes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--am:#F2C200;--ne:#111;--pa:#F4F1E6;--gr:#5c574c;--ro:#C8102E;--li:#d5cfbb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pa);color:var(--ne);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.cd{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.mo{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.cab{background:var(--am);padding:18px 20px 14px}
+.cab h1{font:700 clamp(36px,7vw,68px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}
+.cab p{margin:6px 0 0;max-width:62ch;font-weight:600}
+.cab small{display:block;margin-top:6px}
+.raya{height:10px;background:repeating-linear-gradient(-45deg,var(--ne) 0 14px,var(--am) 14px 28px)}
+.viejo{background:var(--ro);color:#fff;padding:8px 20px;font-weight:600}
+.pozo{background:var(--ne);color:var(--pa);padding:18px 20px}
+.pozo .gr{font:700 clamp(44px,10vw,92px)/1 "Barlow Condensed",Impact,sans-serif;color:var(--am)}
+.pozo p{margin:4px 0}
+.tira{background:var(--ne);color:var(--am);border-top:1px solid #333;overflow:hidden;white-space:nowrap;font-size:13px}
+.tira div{display:inline-block;padding:7px 0 7px 100%;animation:corre 70s linear infinite}
+.tira span{margin-right:42px}
+@keyframes corre{to{transform:translateX(-100%)}}
+.rejilla{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;max-width:1280px;margin:0 auto;padding:20px}
+.controles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.controles input,.controles select,button{font:inherit;padding:7px 10px;border:2px solid var(--ne);background:var(--pa);color:var(--ne);border-radius:0}
+.controles input{flex:1;min-width:160px}
+button{cursor:pointer;font-weight:600}
+button:hover,button.on{background:var(--ne);color:var(--am)}
+#chip{background:var(--ro);color:#fff;border-color:var(--ro)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tabs button{font-size:13px;padding:5px 8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--li);font-size:14px;align-items:baseline}
+.rk a{text-decoration:none}.rk a:hover{text-decoration:underline}
+.sec{margin-top:26px}
+.sech{background:var(--ne);color:var(--am);padding:8px 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sech h2{font:700 22px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}
+.sech span{font-size:12px;color:var(--pa)}
+.ev{border:2px solid var(--ne);border-top:0;padding:12px;background:#fbf9f1}
+.ev h3{font-size:17px;line-height:1.3;margin:6px 0 2px}
+.boleta{font-size:12px;color:var(--gr);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11px;font-weight:700;border:1.5px solid var(--ne);padding:1px 6px;text-transform:uppercase}
+.chip.esc{background:var(--ro);border-color:var(--ro);color:#fff}
+.chip.dis{background:var(--ne);color:var(--pa)}
+.chip.nv{background:var(--am)}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--li)}
+.ln .lt{font-size:14px}
+.ln .od{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;text-align:right}
+.ln .pr{font-weight:600;text-align:right}
+.ln .ba{grid-column:1/-1;height:6px;background:var(--li)}
+.ln .ba i{display:block;height:6px;background:var(--ne)}
+.ln .pie{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--gr);align-items:center}
+.mv{font-weight:700;border:2px solid var(--ne);padding:0 6px;color:var(--ne);font-size:11px}
+.mv.al{background:var(--ro);border-color:var(--ro);color:#fff}
+details{margin-top:8px;font-size:13.5px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:6px 0}
+.en{color:var(--gr);font-size:12px}
+.vacio{border:2px dashed var(--ne);padding:12px;margin:0;font-size:14px}
+.caja{border:2px solid var(--ne);background:#fbf9f1;margin-bottom:18px}
+.caja>h2{font:700 18px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;background:var(--am);margin:0;padding:8px 10px;border-bottom:2px solid var(--ne)}
+.caja .in{padding:10px}
+#mapa svg{display:block;width:100%;height:auto}
+.ley{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-top:6px;align-items:center}
+.ley i{display:inline-block;width:12px;height:12px;border:1px solid var(--ne);vertical-align:-2px;margin-right:3px}
+.fila{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fila button{font-size:12px;padding:4px 8px}
+#lam{min-height:210px}
+.b{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:6px;align-items:center;font-size:12.5px;margin:4px 0}
+.b .bb{height:12px;background:var(--li)}
+.b .bb i{display:block;height:12px;background:var(--ne)}
+.b .bb i.sube{background:var(--ro)}
+.b .bv{text-align:right}
+.gra{font:700 46px/1 "Barlow Condensed",Impact,sans-serif}
+.caso{border-top:2px solid var(--ne);padding:8px 0}
+.caso:first-child{border-top:0;padding-top:0}
+.caso p{margin:3px 0;font-size:12.5px}
+.reloj{background:var(--ne);color:var(--pa)}
+.reloj>h2{background:var(--ne);color:var(--am);border-bottom:1px solid #333}
+.reloj .gra{color:var(--am)}
+.reloj a{color:var(--am)}
+footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:var(--gr)}
+@media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr)}.lado{order:-1}}
+@media(prefers-reduced-motion:reduce){.tira{white-space:normal}.tira div{animation:none;padding:7px 20px}}
+</style>
+</head>
+<body>
+<header class="cab">
+  <h1>¿Fin del mundo cuándo?</h1>
+  <p>Aviso a la población: esto es lo que el mercado apuesta hoy sobre guerras, armas nucleares y otras catástrofes. Se puede apostar sobre esto, y se hace.</p>
+  <small class="mo" id="edad"></small>
+</header>
+<div class="raya"></div>
+<div class="viejo" id="viejo" hidden></div>
+<section class="pozo" id="pozo"></section>
+<div class="tira mo" id="tira"></div>
+
+<main class="rejilla">
+  <div class="col">
+    <div class="controles">
+      <input id="q" type="search" placeholder="Buscar país o tema" aria-label="Buscar">
+      <select id="plazo" aria-label="Plazo">
+        <option value="0">Cualquier plazo</option>
+        <option value="30">Cierra en 30 días</option>
+        <option value="90">Cierra en 90 días</option>
+        <option value="365">Cierra en un año</option>
+      </select>
+      <select id="orden" aria-label="Orden">
+        <option value="vol24">Más dinero hoy</option>
+        <option value="mov">Mayor movimiento</option>
+        <option value="prob">Más probable</option>
+        <option value="cierre">Cierra antes</option>
+      </select>
+      <button id="chip" hidden></button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="rank"></div>
+    <div id="sectores"></div>
+  </div>
+
+  <aside class="lado">
+    <section class="caja">
+      <h2>Dónde mira el dinero</h2>
+      <div class="in">
+        <div id="mapa"></div>
+        <div class="ley">
+          <span><i style="background:#F6E7A1"></i>menos de $10 mil</span>
+          <span><i style="background:#F2C200"></i>$10 mil</span>
+          <span><i style="background:#C99700"></i>$100 mil</span>
+          <span><i style="background:#7A5C00"></i>$1 M</span>
+          <span><i style="background:#111"></i>$10 M o más</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#ece6d2 0 3px,#b9b199 3px 5px)"></i>sin mercados</span>
+        </div>
+        <p id="mapaInfo" style="font-size:13px;margin:8px 0 0">Toca un país con mercados para filtrar el tablero.</p>
+        <div class="fila"><button id="bSur">Sur arriba</button><button id="bMundo"></button></div>
+      </div>
+    </section>
+    <section class="caja" id="carrusel">
+      <h2 id="lamT">Material</h2>
+      <div class="in">
+        <div id="lam"></div>
+        <div class="fila" style="justify-content:space-between;align-items:center">
+          <button id="ant" aria-label="Lámina anterior">◀</button>
+          <span class="mo" id="lamN" style="font-size:12px"></span>
+          <button id="sig" aria-label="Lámina siguiente">▶</button>
+        </div>
+      </div>
+    </section>
+    <section class="caja reloj">
+      <h2>Reloj del Juicio Final</h2>
+      <div class="in" id="reloj"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <details><summary>Cómo leer este boletín</summary>
+    <p>El momio es americano: +203 significa que $100 al «Sí» ganan $203 si ocurre; −200 significa que hay que apostar $200 para ganar $100. El porcentaje es la probabilidad que ese precio implica. «Sube» y «baja» comparan con hace 24 horas.</p>
+    <p>Los números vienen de Polymarket. Los textos en español los redacta un modelo a partir de las reglas de cada mercado y pueden contener errores; la pregunta original se conserva tal cual.</p>
+  </details>
+  <p id="avisos"></p>
+  <p>Esto no es una invitación a apostar ni asesoría de ningún tipo. Creado por Adrián Roffiel · México.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+(async function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dinero = n => { n = +n || 0; if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + ' mil M'; if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + ' M'; if (n >= 1e3) return '$' + Math.round(n / 1e3) + ' mil'; return '$' + Math.round(n); };
+  const pct = p => p < 0.01 ? '<1%' : p > 0.99 ? '>99%' : Math.round(p * 100) + '%';
+  const gana = p => Math.round(100 * (1 - p) / p).toLocaleString('es-MX');
+  const fecha = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const porHab = v => v < 0.01 ? 'menos de 1 centavo' : '$' + v.toFixed(2);
+
+  let D;
+  try {
+    const r = await fetch('data.json?t=' + Date.now());
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    D = await r.json();
+  } catch (err) {
+    $('#sectores').innerHTML = '<p class="vacio">No se pudieron cargar los datos (' + esc(err.message) + '). Genera los datos con <code>python scripts/build.py</code>.</p>';
+    return;
+  }
+  const EV = D.eventos || [], PA = D.paises || {}, SE = D.sectores || [];
+  const LN = [];
+  EV.forEach(e => (e.lineas || []).forEach(l => LN.push({ e, l })));
+  const st = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov' };
+  const tit = e => e.titulo || e.titulo_en;
+  const etq = (e, l) => e.lineas.length > 1 ? (l.etiqueta_es || l.etiqueta || l.pregunta) : '';
+  const nombre = x => tit(x.e) + (etq(x.e, x.l) ? ' · ' + etq(x.e, x.l) : '');
+
+  // --- cabecera, pozo, tira ---
+  const horas = (Date.now() - new Date(D.generado).getTime()) / 36e5;
+  $('#edad').textContent = 'Datos de hace ' + (horas < 1 ? 'menos de una hora' : Math.round(horas) + ' h') + ' · fuente: Polymarket';
+  if (horas > 12) { const v = $('#viejo'); v.hidden = false; v.textContent = 'Atención: los datos tienen más de 12 horas. La actualización automática puede estar detenida.'; }
+  const pz = D.pozo || {};
+  $('#pozo').innerHTML = '<div class="gr">' + dinero(pz.total) + '</div>' +
+    '<p>apostados sobre <b>' + (pz.eventos || 0) + '</b> escenarios de catástrofe. <b>' + dinero(pz.d24) + '</b> solo en las últimas 24 horas.</p>' +
+    '<p class="mo" style="font-size:13px;color:#F2C200">Desde que abriste esta página: ≈ <span id="taxi">$0</span> más (estimación)</p>';
+  const t0 = Date.now(), ritmo = (pz.d24 || 0) / 86400;
+  setInterval(() => { $('#taxi').textContent = '$' + Math.round((Date.now() - t0) / 1000 * ritmo).toLocaleString('es-MX'); }, 1000);
+  const movs = LN.filter(x => Math.abs(x.l.d1) >= 1).sort((a, b) => Math.abs(b.l.d1) - Math.abs(a.l.d1));
+  $('#tira').innerHTML = '<div>' + (movs.length ? movs.slice(0, 10).map(x => '<span>' + esc(nombre(x)) + ' ' + (x.l.d1 > 0 ? '▲' : '▼') + ' ' + Math.abs(x.l.d1).toFixed(0) + ' pts</span>').join('') : '<span>Sin movimientos fuertes en las últimas 24 horas</span>') + '</div>';
+  if (D.avisos && D.avisos.length) $('#avisos').textContent = 'Avisos de este ciclo: ' + D.avisos.join(' · ');
+
+  // --- tarjetas ---
+  function lineaHTML(e, l) {
+    const d = l.d1 || 0, ad = Math.abs(d);
+    const sello = ad >= 2 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? 'SUBE ' : 'BAJA ') + ad.toFixed(0) + ' PTS</span>' : '';
+    const sem = Math.abs(l.d7 || 0) >= 2 ? '<span>7 días: ' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) + ' pts</span>' : '';
+    return '<div class="ln"><div class="lt">' + esc(etq(e, l) || 'Sí') + '</div><div class="od">' + esc(l.momio) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
+      '<div class="ba"><i style="width:' + Math.max(1, Math.round(l.p * 100)) + '%"></i></div>' +
+      '<div class="pie">' + sello + sem + '<span>$100 al «Sí» ganan $' + gana(l.p) + '</span>' + (l.delgado ? '<span>mercado delgado</span>' : '') + (l.cierre ? '<span>cierra ' + fecha(l.cierre) + '</span>' : '') + '</div></div>';
+  }
+  function tarjeta(e) {
+    const chips = e.paises.map(n => '<span class="chip">' + esc(PA[n] ? PA[n].es : n) + '</span>').join('') +
+      (e.subregion ? '<span class="chip">' + esc(e.subregion) + '</span>' : '') +
+      (e.polaridad === 'escalada' ? '<span class="chip esc">Escalada</span>' : e.polaridad === 'distension' ? '<span class="chip dis">Distensión</span>' : '') +
+      (e.nuevo ? '<span class="chip nv">Nuevo</span>' : '');
+    let hab = '';
+    if (e.paises.length === 1 && PA[e.paises[0]] && PA[e.paises[0]].pob) hab = ' · ' + porHab(e.vol / PA[e.paises[0]].pob) + ' por habitante';
+    return '<article class="ev" id="e-' + esc(e.id) + '"><div class="chips">' + chips + '</div>' +
+      '<h3>' + esc(tit(e)) + '</h3>' +
+      (e.titulo && e.titulo !== e.titulo_en ? '<p class="boleta mo">Boleta original: “' + esc(e.titulo_en) + '”</p>' : '') +
+      e.lineas.map(l => lineaHTML(e, l)).join('') +
+      (e.mas ? '<p class="en">+' + e.mas + ' líneas más en la fuente</p>' : '') +
+      '<details><summary>Letra chica y dinero</summary>' +
+      (e.cuenta_si ? '<p><b>Qué cuenta como «Sí»:</b> ' + esc(e.cuenta_si) + '</p>' : '') +
+      (e.importa ? '<p><b>Por qué importa:</b> ' + esc(e.importa) + '</p>' : '') +
+      (e.letra ? '<p class="en mo">' + esc(e.letra) + (e.letra.length >= 900 ? '…' : '') + '</p>' : '') +
+      '<p><b>Apostado:</b> ' + dinero(e.vol) + ' · 24 h: ' + dinero(e.vol24) + hab + '</p>' +
+      '<p><a href="https://polymarket.com/event/' + encodeURIComponent(e.slug) + '" target="_blank" rel="noopener">Ver la fuente ↗</a></p></details></article>';
+  }
+
+  // --- filtros y sectores ---
+  function visibles() {
+    const q = st.q.trim().toLowerCase(), ahora = Date.now();
+    return EV.filter(e => {
+      if (st.pais === 'mundo' ? e.paises.length : (st.pais && !e.paises.includes(st.pais))) return false;
+      if (q) {
+        const h = (tit(e) + ' ' + e.titulo_en + ' ' + e.paises.map(n => PA[n] ? PA[n].es : '').join(' ') + ' ' + e.lineas.map(l => l.pregunta).join(' ')).toLowerCase();
+        if (!h.includes(q)) return false;
+      }
+      if (st.plazo && !e.lineas.some(l => l.cierre && new Date(l.cierre) - ahora >= 0 && new Date(l.cierre) - ahora <= st.plazo * 864e5)) return false;
+      return true;
+    });
+  }
+  const mxMov = e => Math.max(...e.lineas.map(l => Math.abs(l.d1 || 0)));
+  const mxP = e => Math.max(...e.lineas.map(l => l.p));
+  const prCierre = e => Math.min(...e.lineas.map(l => l.cierre ? new Date(l.cierre).getTime() : Infinity));
+  const ORD = { vol24: (a, b) => b.vol24 - a.vol24, mov: (a, b) => mxMov(b) - mxMov(a), prob: (a, b) => mxP(b) - mxP(a), cierre: (a, b) => prCierre(a) - prCierre(b) };
+  let marcaMapa = null;
+  function pinta() {
+    const vis = visibles(), filtrando = st.q || st.plazo || st.pais;
+    let h = '';
+    SE.forEach((s, i) => {
+      const g = vis.filter(e => e.sector === s.id).sort(ORD[st.orden]);
+      if (!g.length && filtrando) return;
+      h += '<section class="sec"><div class="sech"><h2>Sector ' + (i + 1) + ' · ' + esc(s.nombre) + '</h2><span class="mo">' + g.length + ' · ' + dinero(g.reduce((a, e) => a + e.vol, 0)) + '</span></div>' +
+        (g.length ? g.map(tarjeta).join('') : '<p class="vacio">Sin mercados abiertos en este ciclo. Ese silencio también es un dato.</p>') + '</section>';
+    });
+    $('#sectores').innerHTML = h || '<p class="vacio">Nada coincide con el filtro.</p>';
+    const c = $('#chip');
+    c.hidden = !st.pais;
+    if (st.pais) c.textContent = 'Filtrando: ' + (st.pais === 'mundo' ? 'sin país' : (PA[st.pais] ? PA[st.pais].es : st.pais)) + ' ✕';
+    if (marcaMapa) marcaMapa();
+  }
+  $('#q').oninput = e => { st.q = e.target.value; pinta(); };
+  $('#plazo').onchange = e => { st.plazo = +e.target.value; pinta(); };
+  $('#orden').onchange = e => { st.orden = e.target.value; pinta(); };
+  $('#chip').onclick = () => { st.pais = null; pinta(); };
+  const sinPais = EV.filter(e => !e.paises.length).length;
+  $('#bMundo').textContent = 'Sin país: ' + sinPais;
+  $('#bMundo').onclick = () => { st.pais = st.pais === 'mundo' ? null : 'mundo'; pinta(); };
+
+  // --- rankings ---
+  const RANK = {
+    mov: ['Movimientos 24 h', () => movs, x => (x.l.d1 > 0 ? '+' : '') + x.l.d1.toFixed(0) + ' pts'],
+    prob: ['Más probables', () => [...LN].sort((a, b) => b.l.p - a.l.p), () => ''],
+    imp: ['Improbables', () => LN.filter(x => !x.l.delgado).sort((a, b) => a.l.p - b.l.p), () => ''],
+    cie: ['Cierran pronto', () => LN.filter(x => x.l.cierre && new Date(x.l.cierre) > Date.now()).sort((a, b) => new Date(a.l.cierre) - new Date(b.l.cierre)), x => fecha(x.l.cierre)],
+    din: ['Más dinero 24 h', () => [...LN].sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)],
+    nue: ['Nuevos', () => LN.filter(x => x.e.nuevo).sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)]
+  };
+  function pintaRank() {
+    $('#tabs').innerHTML = Object.keys(RANK).map(k => '<button data-k="' + k + '"' + (k === st.rank ? ' class="on"' : '') + '>' + RANK[k][0] + '</button>').join('');
+    const filas = RANK[st.rank][1]().slice(0, 6);
+    $('#rank').innerHTML = filas.length ? filas.map(x => '<div class="rk"><a href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a><span class="mo">' + esc(x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span><span class="mo">' + esc(RANK[st.rank][2](x)) + '</span></div>').join('') : '<p class="vacio">Nada en esta lista por ahora.</p>';
+  }
+  $('#tabs').onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (k) { st.rank = k; pintaRank(); } };
+
+  // --- carrusel ---
+  const LAM = [];
+  function barras(filas, fmt) {
+    const mx = Math.max(1e-9, ...filas.map(f => Math.abs(f.v)));
+    return filas.map(f => '<div class="b"><span>' + esc(f.t) + '</span><span class="bb"><i' + (f.c ? ' class="' + f.c + '"' : '') + ' style="width:' + Math.max(1, Math.abs(f.v) / mx * 100).toFixed(1) + '%"></i></span><span class="bv mo">' + esc(fmt(f.v)) + '</span></div>').join('');
+  }
+  const R = D.reloj || {}, HI = R.historia || [];
+  if (HI.length > 1) {
+    const W = 340, H = 170, x0 = HI[0][0], x1 = HI[HI.length - 1][0], mx = Math.max(...HI.map(h => h[1]));
+    const X = a => 12 + (a - x0) / (x1 - x0) * (W - 24), Y = s => 22 + s / mx * (H - 44);
+    let d = '';
+    HI.forEach((h, i) => { d += i ? ' H' + X(h[0]).toFixed(1) + ' V' + Y(h[1]).toFixed(1) : 'M' + X(h[0]).toFixed(1) + ' ' + Y(h[1]).toFixed(1); });
+    const lejos = HI.reduce((a, h) => h[1] > a[1] ? h : a), ult = HI[HI.length - 1];
+    LAM.push({ t: 'El reloj, ' + x0 + '–' + x1, h: '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:#111" role="img" aria-label="Historia del Reloj del Juicio Final"><line x1="12" y1="22" x2="' + (W - 12) + '" y2="22" stroke="#C8102E" stroke-width="2"/><text x="12" y="15" fill="#C8102E" font-size="10" font-family="monospace">MEDIANOCHE</text><path d="' + d + '" fill="none" stroke="#F2C200" stroke-width="2"/><circle cx="' + X(lejos[0]) + '" cy="' + Y(lejos[1]) + '" r="3.5" fill="#F4F1E6"/><text x="' + X(lejos[0]) + '" y="' + (Y(lejos[1]) + 14) + '" fill="#F4F1E6" font-size="10" text-anchor="middle" font-family="monospace">' + lejos[0] + ': ' + Math.round(lejos[1] / 60) + ' min</text><circle cx="' + X(ult[0]) + '" cy="' + Y(ult[1]) + '" r="3.5" fill="#C8102E"/><text x="' + (X(ult[0]) - 6) + '" y="' + (Y(ult[1]) + 16) + '" fill="#F2C200" font-size="10" text-anchor="end" font-family="monospace">' + ult[0] + ': ' + ult[1] + ' s</text></svg><p style="font-size:12.5px;margin:6px 0 0">Distancia a la medianoche según el Bulletin of the Atomic Scientists. Más cerca de la línea roja es peor.</p>' });
+  }
+  if ((D.mientras_tanto || []).length) {
+    LAM.push({ t: 'Mientras tanto', h: D.mientras_tanto.map(c => {
+      const p = PA[c.pais];
+      return '<div class="caso"><b>' + esc(c.lugar) + '</b><div class="gra">' + (+c.cifra).toLocaleString('es-MX') + '</div>' +
+        '<p>' + esc(c.etiqueta) + ', al ' + fecha(c.fecha + 'T12:00:00Z') + '. Fuente: <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.fuente) + '</a>.</p>' +
+        '<p><b>Lo califican como genocidio:</b> ' + esc(c.califican) + ' ' + esc(c.estado) + '</p>' +
+        (c.nota ? '<p>' + esc(c.nota) + '</p>' : '') +
+        '<p class="mo"><b>El mercado:</b> ' + (p && p.n ? dinero(p.vol) + ' apostados en ' + p.n + ' escenario' + (p.n > 1 ? 's' : '') + ' sobre este lugar' : 'sin mercados abiertos sobre este lugar') + '.</p></div>';
+    }).join('') });
+  }
+  const escalera = EV.filter(e => new Set(e.lineas.map(l => (l.cierre || '').slice(0, 10)).filter(Boolean)).size >= 3).sort((a, b) => b.vol - a.vol)[0];
+  if (escalera) LAM.push({ t: '¿Cuándo? Escalera de plazos', h: '<p style="margin:0 0 8px"><b>' + esc(tit(escalera)) + '</b></p>' + barras(escalera.lineas.map(l => ({ t: 'antes del ' + fecha(l.cierre), v: l.p * 100 })), v => Math.round(v) + '%') + '<p style="font-size:12.5px">Probabilidad que el mercado asigna a cada fecha límite.</p>' });
+  const porSector = SE.map(s => ({ t: s.nombre.split(':')[0].slice(0, 22), v: EV.filter(e => e.sector === s.id).reduce((a, e) => a + e.vol, 0) })).filter(f => f.v > 0).sort((a, b) => b.v - a.v);
+  if (porSector.length) LAM.push({ t: 'Dinero por sector', h: barras(porSector, dinero) });
+  if (movs.length) LAM.push({ t: 'Mayores movimientos, 24 h', h: barras(movs.slice(0, 6).map(x => ({ t: nombre(x).slice(0, 26), v: x.l.d1, c: x.l.d1 > 0 ? 'sube' : '' })), v => (v > 0 ? '+' : '') + v.toFixed(0) + ' pts') + '<p style="font-size:12.5px">Rojo: la probabilidad subió. Negro: bajó.</p>' });
+  const AR = D.arsenales || {};
+  if ((AR.paises || []).length) LAM.push({ t: 'Arsenales nucleares', h: '<div class="gra">' + (+AR.total).toLocaleString('es-MX') + '</div><p style="margin:0 0 8px;font-size:12.5px">ojivas en el mundo, ' + esc(AR.fecha) + '. Fuente: <a href="' + esc(AR.url) + '" target="_blank" rel="noopener">' + esc(AR.fuente) + '</a>.</p>' + barras(AR.paises.map(p => ({ t: p[0], v: p[1] })), v => v.toLocaleString('es-MX')) });
+  const mudos = SE.filter(s => !EV.some(e => e.sector === s.id)).map(s => s.nombre);
+  const silencio = (D.sin_mercado || []).map(x => '<p><b>' + esc(x.lugar) + '.</b> ' + esc(x.nota || '') + '</p>').join('') + (mudos.length ? '<p><b>Sectores sin un solo mercado hoy:</b> ' + esc(mudos.join(' · ')) + '.</p>' : '');
+  if (silencio) LAM.push({ t: 'Lo que el mercado no mira', h: silencio + '<p style="font-size:12.5px">Que no haya apuestas no significa que no pase nada.</p>' });
+  let li = 0, lt = null;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ver = n => { li = (n + LAM.length) % LAM.length; $('#lamT').textContent = LAM[li].t; $('#lam').innerHTML = LAM[li].h; $('#lamN').textContent = (li + 1) + ' / ' + LAM.length; };
+  const anda = () => { clearInterval(lt); if (!quieto && LAM.length > 1) lt = setInterval(() => ver(li + 1), 9000); };
+  if (LAM.length) {
+    $('#ant').onclick = () => { ver(li - 1); anda(); };
+    $('#sig').onclick = () => { ver(li + 1); anda(); };
+    const cj = $('#carrusel');
+    cj.onmouseenter = () => clearInterval(lt);
+    cj.onmouseleave = anda;
+    ver(0); anda();
+  } else { $('#carrusel').hidden = true; }
+
+  // --- reloj ---
+  if (R.segundos != null) {
+    const a = -(R.segundos / 3600) * 2 * Math.PI, cx = 60, cy = 60;
+    const px = (r, ang) => (cx + r * Math.sin(ang)).toFixed(1) + ',' + (cy - r * Math.cos(ang)).toFixed(1);
+    const puntos = [0, -Math.PI / 6, -Math.PI / 3, -Math.PI / 2].map(g => '<circle cx="' + px(46, g).split(',')[0] + '" cy="' + px(46, g).split(',')[1] + '" r="3" fill="#F4F1E6"/>').join('');
+    const prox = new Date((+R.fecha.slice(0, 4) + 1) + '-02-01T00:00:00Z');
+    $('#reloj').innerHTML = '<div style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="Reloj a ' + R.segundos + ' segundos de la medianoche"><circle cx="60" cy="60" r="54" fill="none" stroke="#F4F1E6" stroke-width="2"/>' + puntos + '<line x1="60" y1="60" x2="' + px(30, 0).replace(',', '" y2="') + '" stroke="#F4F1E6" stroke-width="5"/><line x1="60" y1="60" x2="' + px(46, a).replace(',', '" y2="') + '" stroke="#F2C200" stroke-width="3"/><circle cx="60" cy="60" r="4" fill="#F2C200"/></svg>' +
+      '<div><div class="gra">' + R.segundos + ' s</div><p style="margin:2px 0">para la medianoche</p></div></div>' +
+      '<p style="font-size:12.5px;margin:8px 0 0">Fijado el ' + fecha(R.fecha + 'T12:00:00Z') + ' por el <a href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.fuente) + '</a>.' + (Date.now() > prox ? ' <b>Revisar: ya debería haber un anuncio nuevo.</b>' : '') + '</p>';
+  }
+
+  pintaRank();
+  pinta();
+
+  // --- mapa ---
+  const caja = $('#mapa');
+  if (!window.d3 || !window.topojson) { caja.innerHTML = '<p class="vacio">El mapa no pudo cargarse.</p>'; return; }
+  let mundo;
+  try { mundo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'); }
+  catch (e) { caja.innerHTML = '<p class="vacio">El mapa no pudo cargarse.</p>'; return; }
+  const W = 760, H = 390;
+  const svg = d3.select(caja).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Mapa del dinero apostado por país');
+  svg.append('defs').html('<pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ece6d2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9b199" stroke-width="2"/></pattern>');
+  const g = svg.append('g');
+  const camino = d3.geoPath(d3.geoEqualEarth().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'Sphere' }));
+  g.append('path').attr('d', camino({ type: 'Sphere' })).attr('fill', 'none').attr('stroke', '#111');
+  const idp = d => String(d.id == null ? '' : d.id).padStart(3, '0');
+  const con = d => PA[idp(d)] && PA[idp(d)].n > 0;
+  const tono = v => v >= 1e7 ? '#111' : v >= 1e6 ? '#7A5C00' : v >= 1e5 ? '#C99700' : v >= 1e4 ? '#F2C200' : '#F6E7A1';
+  const formas = g.selectAll('path.p').data(topojson.feature(mundo, mundo.objects.countries).features).join('path')
+    .attr('class', 'p').attr('d', camino)
+    .attr('fill', d => con(d) ? tono(PA[idp(d)].vol) : 'url(#rayado)')
+    .attr('stroke', '#111').attr('stroke-width', 0.4)
+    .style('cursor', d => con(d) ? 'pointer' : 'default')
+    .on('mouseenter', (ev, d) => {
+      const p = PA[idp(d)];
+      let t = '<b>' + esc(p ? p.es : d.properties.name) + '</b> · ';
+      if (con(d)) { t += dinero(p.vol) + ' apostados en ' + p.n + ' escenario' + (p.n > 1 ? 's' : ''); if (p.pob) t += ' · ' + porHab(p.vol / p.pob) + ' por habitante'; }
+      else t += 'sin mercados abiertos';
+      $('#mapaInfo').innerHTML = t;
+    })
+    .on('click', (ev, d) => { if (!con(d)) return; const k = idp(d); st.pais = st.pais === k ? null : k; pinta(); });
+  marcaMapa = () => formas.attr('stroke', d => idp(d) === st.pais ? '#C8102E' : '#111').attr('stroke-width', d => idp(d) === st.pais ? 2.5 : 0.4);
+  let sur = true;
+  const gira = () => g.attr('transform', sur ? 'rotate(180 ' + W / 2 + ' ' + H / 2 + ')' : null);
+  gira();
+  $('#bSur').onclick = () => { sur = !sur; gira(); $('#bSur').textContent = sur ? 'Sur arriba' : 'Norte arriba'; };
+})();
+</script>
+</body>
+</html>

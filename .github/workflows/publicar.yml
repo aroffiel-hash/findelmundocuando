@@ -1,0 +1,54 @@
+name: Publicar boletín
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', '.github/workflows/publicar.yml']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  models: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Generar datos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build.py
+      - name: Foto diaria (un commit al día mantiene vivo el cron)
+        run: |
+          hoy=$(date -u +%F)
+          if [ ! -f "data/historial/$hoy.json" ] && [ -f site/foto.json ]; then
+            mkdir -p data/historial
+            cp site/foto.json "data/historial/$hoy.json"
+            git config user.name "boletin-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "Foto diaria $hoy" && git push || echo "Nada que subir"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""Genera site/data.json desde Polymarket. Solo biblioteca estándar de Python."""
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import config as C  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+SITIO = RAIZ / 'site'
+DATOS = RAIZ / 'data'
+GAMMA = 'https://gamma-api.polymarket.com'
+UA = 'findelmundocuando/2.0'
+AVISOS = []
+
+
+# ---------- utilidades ----------
+def pedir(url, cuerpo=None, cabeceras=None, espera=30):
+    h = {'User-Agent': UA, 'Accept': 'application/json'}
+    h.update(cabeceras or {})
+    req = urllib.request.Request(url, data=cuerpo, headers=h)
+    with urllib.request.urlopen(req, timeout=espera) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def intenta(url):
+    if not url.startswith('http'):
+        return None
+    try:
+        return pedir(url)
+    except Exception:
+        return None
+
+
+def carga(ruta):
+    try:
+        return json.loads(Path(ruta).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def escribe(ruta, obj):
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
+def num(x, d=0.0):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return d
+
+
+def lista(x):
+    if isinstance(x, list):
+        return x
+    if isinstance(x, str):
+        try:
+            v = json.loads(x)
+            return v if isinstance(v, list) else []
+        except ValueError:
+            return []
+    return []
+
+
+def reciente(iso, dias=7):
+    try:
+        d = datetime.fromisoformat(str(iso).replace('Z', '+00:00'))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return datetime.now(timezone.utc) - d < timedelta(days=dias)
+    except (ValueError, TypeError):
+        return False
+
+
+# ---------- números ----------
+def precio(m):
+    """Regla de Polymarket: punto medio; si el diferencial pasa de 0.10, última operación."""
+    bid, ask = m.get('bestBid'), m.get('bestAsk')
+    if bid is not None and ask is not None:
+        b, a = num(bid, -1), num(ask, -1)
+        if 0 <= b <= a <= 1 and a > 0 and (a - b) <= 0.10:
+            return (a + b) / 2
+    ltp = num(m.get('lastTradePrice'), -1)
+    if 0 < ltp < 1:
+        return ltp
+    op = lista(m.get('outcomePrices'))
+    if op and 0 < num(op[0], -1) < 1:
+        return num(op[0])
+    return None
+
+
+def momio(p):
+    if p is None or p <= 0 or p >= 1:
+        return ''
+    if p > 0.5:
+        return '-' + str(int(round(100 * p / (1 - p))))
+    return '+' + str(int(round(100 * (1 - p) / p)))
+
+
+# ---------- listas ----------
+_PAT = {}
+_FRASES = None
+BORDE_A, BORDE_B = r'(?<![a-z0-9])', r'(?![a-z0-9])'
+
+
+def tiene(texto, claves):
+    k = tuple(claves)
+    if k not in _PAT:
+        alt = '|'.join(re.escape(c) for c in sorted(k, key=len, reverse=True))
+        _PAT[k] = re.compile(BORDE_A + '(?:' + alt + ')' + BORDE_B)
+    return bool(_PAT[k].search(texto))
+
+
+def _frases():
+    global _FRASES
+    if _FRASES is None:
+        fr = [(c, n) for n, p in C.PAISES.items() for c in p['claves']]
+        fr += [(c, None) for c in C.IGNORAR]
+        fr.sort(key=lambda t: -len(t[0]))
+        _FRASES = [(re.compile(BORDE_A + re.escape(c) + BORDE_B), n) for c, n in fr]
+    return _FRASES
+
+
+def paises_de(texto):
+    """Países mencionados, en orden de aparición. Las frases largas tapan a las cortas."""
+    t = texto.lower()
+    hallados = {}
+    for rx, n in _frases():
+        hits = list(rx.finditer(t))
+        if not hits:
+            continue
+        if n is not None and n not in hallados:
+            hallados[n] = hits[0].start()
+        t = rx.sub(lambda m: ' ' * (m.end() - m.start()), t)
+    return [n for n, _ in sorted(hallados.items(), key=lambda kv: kv[1])]
+
+
+def sector_de(texto, paises):
+    t = texto.lower()
+    for sid, claves in C.TEMAS_ALTOS:
+        if tiene(t, claves):
+            return sid
+    fuera = [n for n in paises if n != '840']
+    if fuera:
+        return C.PAISES[fuera[0]]['sector']
+    for sid, claves in C.TEMAS:
+        if tiene(t, claves):
+            return sid
+    return 'eeuu' if '840' in paises else 'otros'
+
+
+# ---------- Polymarket ----------
+def eventos_de(slug):
+    base = {'tag_slug': slug, 'closed': 'false', 'limit': '100'}
+    orden = {'order': 'volume24hr', 'ascending': 'false'}
+    intentos = [('keyset', dict(base, **orden)), ('keyset', base),
+                ('clasico', dict(base, **orden)), ('clasico', base)]
+    ultimo = ''
+    for modo, q in intentos:
+        try:
+            salida, cursor = [], None
+            for pagina in range(C.MAX_PAGINAS):
+                p = dict(q)
+                if modo == 'keyset':
+                    if cursor:
+                        p['after_cursor'] = cursor
+                    d = pedir(GAMMA + '/events/keyset?' + urllib.parse.urlencode(p))
+                    lote = d.get('events') or []
+                    cursor = d.get('next_cursor')
+                    salida += lote
+                    if not cursor or not lote:
+                        break
+                else:
+                    p['offset'] = str(pagina * 100)
+                    d = pedir(GAMMA + '/events?' + urllib.parse.urlencode(p))
+                    lote = d if isinstance(d, list) else (d.get('events') or d.get('data') or [])
+                    salida += lote
+                    if len(lote) < 100:
+                        break
+            print('  %-14s %4d eventos (%s)' % (slug, len(salida), modo))
+            return salida
+        except Exception as err:
+            ultimo = str(err)
+    AVISOS.append('Etiqueta %s sin respuesta: %s' % (slug, ultimo))
+    return []
+
+
+def linea_de(m, minimo):
+    if not isinstance(m, dict) or m.get('closed') or m.get('archived') or m.get('active') is False:
+        return None
+    if [str(o).lower() for o in lista(m.get('outcomes'))] != ['yes', 'no']:
+        return None
+    vol = num(m.get('volumeNum'), num(m.get('volume')))
+    if vol < minimo:
+        return None
+    p = precio(m)
+    if p is None:
+        return None
+    return dict(
+        id=str(m.get('id')), pregunta=(m.get('question') or '').strip(),
+        etiqueta=(m.get('groupItemTitle') or '').strip(), etiqueta_es='',
+        p=round(p, 4), momio=momio(p),
+        d1=round(num(m.get('oneDayPriceChange')) * 100, 1),
+        d7=round(num(m.get('oneWeekPriceChange')) * 100, 1),
+        vol=round(vol), vol24=round(num(m.get('volume24hr'))),
+        cierre=m.get('endDate') or '',
+        delgado=bool(num(m.get('spread')) > 0.10 or num(m.get('liquidityNum'), 1e9) < 1000),
+    )
+
+
+def evento_de(e):
+    slug = e.get('slug') or ''
+    if not slug or slug in C.VETADOS:
+        return None
+    if e.get('closed') or e.get('archived') or e.get('active') is False:
+        return None
+    etiquetas = {(t.get('slug') or '').lower() for t in (e.get('tags') or []) if isinstance(t, dict)}
+    if etiquetas & C.ETIQUETAS_VETADAS:
+        return None
+    fijado = slug in C.FIJADOS
+    minimo = 0 if fijado else C.MIN_VOLUMEN
+    lineas = [l for l in (linea_de(m, minimo) for m in (e.get('markets') or [])) if l]
+    if not lineas:
+        return None
+    lineas.sort(key=lambda l: -l['vol'])
+    mas = max(0, len(lineas) - C.MAX_LINEAS_POR_EVENTO)
+    lineas = lineas[:C.MAX_LINEAS_POR_EVENTO]
+    lineas.sort(key=lambda l: (l['cierre'] or '9999', -l['p']))
+    titulo = (e.get('title') or lineas[0]['pregunta']).strip()
+    texto = titulo + ' ' + ' '.join(l['pregunta'] for l in lineas)
+    paises = paises_de(texto)
+    sector = C.REUBICADOS.get(slug) or sector_de(texto, paises)
+    sub = next((C.PAISES[n]['sub'] for n in paises if C.PAISES[n]['sub']), '')
+    letra = (e.get('description') or '').strip()
+    if not letra:
+        letra = next(((m.get('description') or '').strip() for m in (e.get('markets') or [])
+                      if isinstance(m, dict) and m.get('description')), '')
+    return dict(
+        id=str(e.get('id')), slug=slug, titulo_en=titulo, titulo='', sector=sector,
+        paises=paises, subregion=sub,
+        vol=round(num(e.get('volume')) or sum(l['vol'] for l in lineas)),
+        vol24=round(num(e.get('volume24hr')) or sum(l['vol24'] for l in lineas)),
+        cierre=e.get('endDate') or '', nuevo=reciente(e.get('creationDate') or e.get('createdAt')),
+        polaridad='', cuenta_si='', importa='', letra=letra[:900], fijado=fijado,
+        lineas=lineas, mas=mas,
+    )
+
+
+# ---------- datos de apoyo ----------
+def poblacion():
+    ruta = DATOS / 'poblacion.json'
+    guardado = carga(ruta)
+    if guardado.get('pob') and reciente(guardado.get('fecha'), 30):
+        return guardado['pob']
+    try:
+        d = pedir('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL'
+                  '?format=json&mrnev=1&per_page=400')
+        pob = {f['countryiso3code']: int(f['value']) for f in d[1]
+               if f.get('value') and f.get('countryiso3code')}
+        if len(pob) > 100:
+            escribe(ruta, dict(fecha=datetime.now(timezone.utc).isoformat(), pob=pob))
+            return pob
+    except Exception as err:
+        AVISOS.append('Población sin actualizar: %s' % err)
+    return guardado.get('pob') or {}
+
+
+def mientras_tanto():
+    casos = [dict(c) for c in C.MIENTRAS_TANTO]
+    for c in casos:
+        if c.get('auto') != 'techforpalestine':
+            continue
+        try:
+            d = pedir('https://data.techforpalestine.org/api/v3/summary.json')
+            g = d.get('gaza') if isinstance(d.get('gaza'), dict) else d
+            k = g.get('killed')
+            total = k.get('total') if isinstance(k, dict) else k
+            if isinstance(total, (int, float)) and total >= c['cifra']:
+                c['cifra'] = int(total)
+                c['fecha'] = str(g.get('last_update') or g.get('lastDailyUpdate') or c['fecha'])[:10]
+        except Exception as err:
+            AVISOS.append('Cifra de Gaza sin actualizar: %s' % err)
+    return casos
+
+
+# ---------- textos ----------
+SISTEMA = (
+    'Eres editor de un boletín en español de México que muestra, con mirada crítica, lo que los '
+    'mercados de predicción apuestan sobre catástrofes. Recibes una lista JSON de eventos de '
+    'Polymarket con título, reglas de resolución y líneas. Devuelve SOLO un objeto JSON con esta '
+    'forma: {"eventos":[{"id":"...","titulo":"...","lineas":{"<id de línea>":"..."},'
+    '"cuenta_si":"...","importa":"...","polaridad":"escalada|distension|neutro"}]}. '
+    'titulo: la pregunta en español claro, máximo 90 caracteres. lineas: una etiqueta corta '
+    '(máximo 40 caracteres) por cada línea recibida. cuenta_si: en una o dos frases, qué tiene que '
+    'pasar exactamente para que se resuelva como Sí, según las reglas. importa: una frase sobre a '
+    'quién afectaría y cómo. polaridad: escalada si que ocurra implica más violencia o daño, '
+    'distension si implica menos, neutro en otro caso. Reglas de lenguaje: usa "gobierno" para '
+    'todos los países y nunca "régimen"; di "Asia Occidental", no "Medio Oriente"; nombra países, '
+    'no continentes; sin adjetivos sensacionalistas. No inventes hechos, fechas ni números: usa '
+    'solo lo que viene en el texto recibido.'
+)
+
+
+def clave_de(ev):
+    huella = hashlib.md5((ev['titulo_en'] + ev['letra']).encode('utf-8')).hexdigest()[:8]
+    return ev['id'] + ':' + huella
+
+
+def limpio(texto, fuente, tope=320):
+    t = ' '.join(str(texto or '').split())[:tope]
+    for n in re.findall(r'\d[\d.,]*', t):
+        if n.strip('.,') not in fuente:
+            return ''
+    return t
+
+
+def textos(eventos, cache):
+    token = os.environ.get('GITHUB_TOKEN')
+    pendientes = [e for e in eventos if clave_de(e) not in cache]
+    if not token or not pendientes:
+        return
+    pendientes = pendientes[:C.LOTE * C.MAX_LLAMADAS]
+    for i in range(0, len(pendientes), C.LOTE):
+        lote = pendientes[i:i + C.LOTE]
+        entrada = [dict(id=e['id'], titulo=e['titulo_en'], reglas=e['letra'][:700],
+                        lineas=[dict(id=l['id'], texto=l['etiqueta'] or l['pregunta'])
+                                for l in e['lineas']]) for e in lote]
+        cuerpo = json.dumps(dict(model=C.MODELO, temperature=0.2, messages=[
+            dict(role='system', content=SISTEMA),
+            dict(role='user', content=json.dumps(entrada, ensure_ascii=False))])).encode('utf-8')
+        try:
+            d = pedir('https://models.github.ai/inference/chat/completions', cuerpo,
+                      {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}, 120)
+            crudo = d['choices'][0]['message']['content']
+            obj = json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
+        except Exception as err:
+            AVISOS.append('Textos sin generar: %s' % err)
+            return
+        por_id = {e['id']: e for e in lote}
+        for item in obj.get('eventos') or []:
+            ev = por_id.get(str(item.get('id')))
+            if not ev:
+                continue
+            fuente = ev['titulo_en'] + ' ' + ev['letra'] + ' ' + ' '.join(
+                l['pregunta'] + ' ' + l['etiqueta'] for l in ev['lineas'])
+            pol = item.get('polaridad')
+            lin = item.get('lineas') if isinstance(item.get('lineas'), dict) else {}
+            cache[clave_de(ev)] = dict(
+                titulo=limpio(item.get('titulo'), fuente, 110),
+                cuenta_si=limpio(item.get('cuenta_si'), fuente),
+                importa=limpio(item.get('importa'), fuente),
+                polaridad=pol if pol in ('escalada', 'distension', 'neutro') else 'neutro',
+                lineas={str(k): limpio(v, fuente, 60) for k, v in lin.items()},
+            )
+        time.sleep(1)
+
+
+def aplica_textos(eventos, cache):
+    usado = {}
+    for ev in eventos:
+        t = cache.get(clave_de(ev))
+        if not t:
+            continue
+        usado[clave_de(ev)] = t
+        ev['titulo'] = t.get('titulo') or ''
+        ev['cuenta_si'] = t.get('cuenta_si') or ''
+        ev['importa'] = t.get('importa') or ''
+        ev['polaridad'] = t.get('polaridad') or ''
+        for l in ev['lineas']:
+            l['etiqueta_es'] = (t.get('lineas') or {}).get(l['id'], '')
+    return usado
+
+
+# ---------- principal ----------
+def sitio_url():
+    if os.environ.get('SITIO_URL'):
+        return os.environ['SITIO_URL'].rstrip('/')
+    repo = os.environ.get('GITHUB_REPOSITORY', '')
+    if '/' in repo:
+        dueno, nombre = repo.split('/', 1)
+        return 'https://%s.github.io/%s' % (dueno.lower(), nombre)
+    return ''
+
+
+def main():
+    print('Polymarket:')
+    crudos = {}
+    for slug in C.ETIQUETAS:
+        for e in eventos_de(slug):
+            if isinstance(e, dict) and e.get('id') is not None:
+                crudos.setdefault(str(e['id']), e)
+    todos = [x for x in (evento_de(e) for e in crudos.values()) if x]
+    por_sector = {}
+    for ev in todos:
+        por_sector.setdefault(ev['sector'], []).append(ev)
+    eventos = []
+    for sid, _ in C.SECTORES:
+        grupo = sorted(por_sector.get(sid, []), key=lambda v: (not v['fijado'], -v['vol24'], -v['vol']))
+        eventos += grupo[:C.MAX_EVENTOS_POR_SECTOR]
+    print('Eventos: %d crudos, %d válidos, %d publicados' % (len(crudos), len(todos), len(eventos)))
+
+    previo = sitio_url()
+    if len(eventos) < C.MIN_EVENTOS_PARA_PUBLICAR:
+        viejo = intenta(previo + '/data.json')
+        if viejo and viejo.get('eventos'):
+            escribe(SITIO / 'data.json', viejo)
+            print('Pocos eventos: se conserva el último dato bueno.')
+            return 0
+        AVISOS.append('Pocos eventos en este ciclo; puede haber un problema con la fuente.')
+
+    cache = carga(DATOS / 'textos.json')
+    cache.update(intenta(previo + '/textos.json') or {})
+    textos(eventos, cache)
+    usado = aplica_textos(eventos, cache)
+
+    pob = poblacion()
+    paises = {n: dict(es=p['es'], pob=pob.get(p['iso3']), vol=0, vol24=0, n=0)
+              for n, p in C.PAISES.items()}
+    for ev in eventos:
+        for n in ev['paises']:
+            paises[n]['vol'] += ev['vol']
+            paises[n]['vol24'] += ev['vol24']
+            paises[n]['n'] += 1
+
+    salida = dict(
+        version=2, generado=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        pozo=dict(total=sum(e['vol'] for e in eventos), d24=sum(e['vol24'] for e in eventos),
+                  eventos=len(eventos), lineas=sum(len(e['lineas']) for e in eventos)),
+        sectores=[dict(id=s, nombre=n) for s, n in C.SECTORES],
+        eventos=eventos, paises=paises, reloj=C.RELOJ, arsenales=C.ARSENALES,
+        mientras_tanto=mientras_tanto(), sin_mercado=C.SIN_MERCADO, avisos=AVISOS,
+    )
+    escribe(SITIO / 'data.json', salida)
+    escribe(SITIO / 'textos.json', usado)
+    escribe(DATOS / 'textos.json', usado)
+    escribe(SITIO / 'foto.json', dict(fecha=salida['generado'],
+                                       lineas={l['id']: l['p'] for e in eventos for l in e['lineas']}))
+    for a in AVISOS:
+        print('AVISO:', a)
+    print('Listo: site/data.json')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
