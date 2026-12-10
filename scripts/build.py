@@ -40,7 +40,13 @@ def bajar(url, cuerpo=None, cabeceras=None, espera=30):
 
 
 def pedir(url, cuerpo=None, cabeceras=None, espera=30):
-    return json.loads(bajar(url, cuerpo, cabeceras, espera).decode('utf-8'))
+    h = {'Accept': 'application/json'}
+    h.update(cabeceras or {})
+    crudo = bajar(url, cuerpo, h, espera)
+    try:
+        return json.loads(crudo.decode('utf-8'))
+    except ValueError:
+        raise ValueError('la respuesta no es JSON: %r' % crudo[:120])
 
 
 def intenta(url):
