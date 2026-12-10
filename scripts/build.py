@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Genera site/data.json desde Polymarket. Solo biblioteca estándar de Python."""
+import gzip
 import hashlib
+import html
 import json
 import os
 import re
@@ -8,7 +10,9 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,17 +22,25 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITIO = RAIZ / 'site'
 DATOS = RAIZ / 'data'
 GAMMA = 'https://gamma-api.polymarket.com'
-UA = 'findelmundocuando/2.0'
+UA = 'Mozilla/5.0'
 AVISOS = []
 
 
 # ---------- utilidades ----------
-def pedir(url, cuerpo=None, cabeceras=None, espera=30):
-    h = {'User-Agent': UA, 'Accept': 'application/json'}
+def bajar(url, cuerpo=None, cabeceras=None, espera=30):
+    # Polymarket exige gzip en páginas de más de 50 eventos (si no, responde 406).
+    h = {'User-Agent': UA, 'Accept': '*/*', 'Accept-Encoding': 'gzip'}
     h.update(cabeceras or {})
     req = urllib.request.Request(url, data=cuerpo, headers=h)
     with urllib.request.urlopen(req, timeout=espera) as r:
-        return json.loads(r.read().decode('utf-8'))
+        crudo = r.read()
+        if r.headers.get('Content-Encoding') == 'gzip':
+            crudo = gzip.decompress(crudo)
+        return crudo
+
+
+def pedir(url, cuerpo=None, cabeceras=None, espera=30):
+    return json.loads(bajar(url, cuerpo, cabeceras, espera).decode('utf-8'))
 
 
 def intenta(url):
@@ -190,7 +202,7 @@ def eventos_de(slug):
             print('  %-14s %4d eventos (%s)' % (slug, len(salida), modo))
             return salida
         except Exception as err:
-            ultimo = str(err)
+            ultimo += '%s: %s | ' % (modo, err)
     AVISOS.append('Etiqueta %s sin respuesta: %s' % (slug, ultimo))
     return []
 
@@ -291,6 +303,108 @@ def mientras_tanto():
         except Exception as err:
             AVISOS.append('Cifra de Gaza sin actualizar: %s' % err)
     return casos
+
+
+# ---------- titulares ----------
+_CLAVES_TIT = None
+
+
+def paises_titular(texto):
+    """Países del tablero que menciona un titular, en inglés o en español."""
+    global _CLAVES_TIT
+    if _CLAVES_TIT is None:
+        _CLAVES_TIT = {n: p['claves'] + [p['es'].lower()] +
+                       [k for k in C.CLAVES_ES.get(n, '').split('|') if k]
+                       for n, p in C.PAISES.items()}
+    t = texto.lower()
+    for frase in C.IGNORAR + C.IGNORAR_ES:
+        t = t.replace(frase, ' ')
+    return [n for n, claves in _CLAVES_TIT.items() if tiene(t, claves)]
+
+
+def relevante(titulo):
+    """Países del titular si toca al tablero; None si no entra."""
+    t = titulo.lower()
+    if tiene(t, C.TITULARES_VETO):
+        return None
+    paises = paises_titular(titulo)
+    if [n for n in paises if n != '840'] or tiene(t, C.TITULARES_TEMAS):
+        return paises
+    return None
+
+
+def _local(etiqueta):
+    return etiqueta.rsplit('}', 1)[-1].lower() if isinstance(etiqueta, str) else ''
+
+
+def _fecha(texto):
+    t = (texto or '').strip()
+    if not t:
+        return None
+    try:
+        d = parsedate_to_datetime(t)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(t.replace('Z', '+00:00'))
+        except ValueError:
+            return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def leer_rss(crudo):
+    """Lista de (título, enlace, fecha) de un RSS o Atom."""
+    if len(crudo) > 5000000 or b'<!ENTITY' in crudo:
+        raise ValueError('RSS no aceptado')
+    salida = []
+    for it in ET.fromstring(crudo).iter():
+        if _local(it.tag) not in ('item', 'entry'):
+            continue
+        titulo, enlace, fecha = '', '', None
+        for h in it:
+            nombre = _local(h.tag)
+            if nombre == 'title' and not titulo:
+                titulo = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', ''.join(h.itertext()))).split())
+            elif nombre == 'link' and not enlace:
+                cand = (h.text or h.get('href') or '').strip()
+                if cand.startswith(('http://', 'https://')):
+                    enlace = cand
+            elif nombre in ('pubdate', 'published', 'updated', 'date') and fecha is None:
+                fecha = _fecha(h.text)
+        if titulo and enlace:
+            salida.append((titulo, enlace, fecha))
+    return salida
+
+
+def titulares(con_mercado):
+    """Titulares recientes que tocan al tablero, alternando fuentes."""
+    ahora = datetime.now(timezone.utc)
+    limite = ahora - timedelta(hours=C.TITULARES_HORAS)
+    por_fuente, vistos = [], set()
+    for fuente, url in C.FUENTES_TITULARES:
+        try:
+            filas = leer_rss(bajar(url, espera=20))
+        except Exception as err:
+            AVISOS.append('Titulares de %s sin respuesta: %s' % (fuente, err))
+            continue
+        buenos = []
+        for titulo, enlace, fecha in filas:
+            if fecha and not (limite <= fecha <= ahora + timedelta(hours=1)):
+                continue
+            paises = relevante(titulo)
+            huella = re.sub(r'\W+', ' ', titulo.lower()).strip()
+            if paises is None or huella in vistos:
+                continue
+            vistos.add(huella)
+            buenos.append((any(n in con_mercado for n in paises), fecha or limite,
+                           dict(t=titulo[:220], u=enlace, f=fuente, paises=paises,
+                                fecha=fecha.strftime('%Y-%m-%dT%H:%M:%SZ') if fecha else '')))
+        buenos.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        por_fuente.append([x[2] for x in buenos[:C.TITULARES_POR_FUENTE]])
+        print('  %-16s %3d titulares, %d relevantes' % (fuente, len(filas), len(buenos)))
+    salida = []
+    for i in range(C.TITULARES_POR_FUENTE):
+        salida += [g[i] for g in por_fuente if len(g) > i]
+    return salida[:C.TITULARES_MAX]
 
 
 # ---------- textos ----------
@@ -424,7 +538,7 @@ def main():
     usado = aplica_textos(eventos, cache)
 
     pob = poblacion()
-    paises = {n: dict(es=p['es'], pob=pob.get(p['iso3']), vol=0, vol24=0, n=0)
+    paises = {n: dict(es=p['es'], iso3=p['iso3'], pob=pob.get(p['iso3']), vol=0, vol24=0, n=0)
               for n, p in C.PAISES.items()}
     for ev in eventos:
         for n in ev['paises']:
@@ -432,13 +546,24 @@ def main():
             paises[n]['vol24'] += ev['vol24']
             paises[n]['n'] += 1
 
+    print('Titulares:')
+    noticias = titulares({n for n, p in paises.items() if p['n']})
+
     salida = dict(
         version=2, generado=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         pozo=dict(total=sum(e['vol'] for e in eventos), d24=sum(e['vol24'] for e in eventos),
                   eventos=len(eventos), lineas=sum(len(e['lineas']) for e in eventos)),
         sectores=[dict(id=s, nombre=n) for s, n in C.SECTORES],
         eventos=eventos, paises=paises, reloj=C.RELOJ, arsenales=C.ARSENALES,
-        mientras_tanto=mientras_tanto(), sin_mercado=C.SIN_MERCADO, avisos=AVISOS,
+        mientras_tanto=mientras_tanto(), sin_mercado=C.SIN_MERCADO, titulares=noticias,
+        lecturas=[dict(grupo=g, obras=[dict(autor=a, titulo=t, anio=y, nota=n)
+                                       for a, t, y, n in obras]) for g, obras in C.LECTURAS],
+        metodo=dict(etiquetas=C.ETIQUETAS, min_volumen=C.MIN_VOLUMEN,
+                    max_lineas=C.MAX_LINEAS_POR_EVENTO, max_eventos=C.MAX_EVENTOS_POR_SECTOR,
+                    modelo=C.MODELO, horas_titulares=C.TITULARES_HORAS,
+                    fuentes_titulares=[f for f, _ in C.FUENTES_TITULARES]),
+        destacadas=dict(norte=C.NORTE_GLOBAL, por_grupo=C.DESTACADAS_POR_GRUPO),
+        avisos=AVISOS,
     )
     escribe(SITIO / 'data.json', salida)
     escribe(SITIO / 'textos.json', usado)

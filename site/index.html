@@ -23,7 +23,7 @@ a{color:inherit}
 .pozo{background:var(--ne);color:var(--pa);padding:18px 20px}
 .pozo .gr{font:700 clamp(44px,10vw,92px)/1 "Barlow Condensed",Impact,sans-serif;color:var(--am)}
 .pozo p{margin:4px 0}
-.tira{background:var(--ne);color:var(--am);border-top:1px solid #333;overflow:hidden;white-space:nowrap;font-size:13px}
+.tira{background:var(--ne);color:var(--am);border-top:1px solid #333;overflow:hidden;white-space:nowrap;font-size:13px;direction:ltr}
 .tira div{display:inline-block;padding:7px 0 7px 100%;animation:corre 70s linear infinite}
 .tira span{margin-right:42px}
 @keyframes corre{to{transform:translateX(-100%)}}
@@ -52,8 +52,8 @@ button:hover,button.on{background:var(--ne);color:var(--am)}
 .chip.nv{background:var(--am)}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--li)}
 .ln .lt{font-size:14px}
-.ln .od{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;text-align:right}
-.ln .pr{font-weight:600;text-align:right}
+.ln .od{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;text-align:end}
+.ln .pr{font-weight:600;text-align:end}
 .ln .ba{grid-column:1/-1;height:6px;background:var(--li)}
 .ln .ba i{display:block;height:6px;background:var(--ne)}
 .ln .pie{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--gr);align-items:center}
@@ -77,7 +77,7 @@ details p{margin:6px 0}
 .b .bb{height:12px;background:var(--li)}
 .b .bb i{display:block;height:12px;background:var(--ne)}
 .b .bb i.sube{background:var(--ro)}
-.b .bv{text-align:right}
+.b .bv{text-align:end}
 .gra{font:700 46px/1 "Barlow Condensed",Impact,sans-serif}
 .caso{border-top:2px solid var(--ne);padding:8px 0}
 .caso:first-child{border-top:0;padding-top:0}
@@ -86,6 +86,31 @@ details p{margin:6px 0}
 .reloj>h2{background:var(--ne);color:var(--am);border-bottom:1px solid #333}
 .reloj .gra{color:var(--am)}
 .reloj a{color:var(--am)}
+.tira.tit{color:var(--pa)}
+.tira.tit b{color:var(--am);font-weight:600}
+.tira.tit a{text-decoration:none}
+.tira.tit a:hover{text-decoration:underline}
+.tira:hover div{animation-play-state:paused}
+button:disabled{opacity:.45;cursor:default}
+button:disabled:hover{background:var(--pa);color:var(--ne)}
+.herr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.herr button,.herr select{font:inherit;font-size:13px;padding:4px 10px}
+.herr select{border:2px solid var(--ne);background:var(--pa);color:var(--ne);border-radius:0}
+.nota{background:#fbf9f1;border-bottom:2px solid var(--ne);padding:8px 20px;font-size:13px}
+.dqg{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--ne)}
+.dqg:first-child{margin-top:0;padding-top:0;border-top:0}
+.dqg+.dq{border-top:0;padding-top:0}
+.ln .od,.dqf .od{direction:ltr;unicode-bidi:isolate}
+.dq{padding:8px 0;border-top:1px dashed var(--li);font-size:13.5px}
+.dq:first-child{border-top:0;padding-top:0}
+.dq a{text-decoration:none;font-weight:600}
+.dq a:hover{text-decoration:underline}
+.dqf{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:3px 0}
+.dqf .se{font-size:11px;color:var(--gr);text-transform:uppercase;flex:1}
+.dqf .od{font:700 20px/1 "Barlow Condensed",Impact,sans-serif}
+.dq .ba{height:5px;background:var(--li)}
+.dq .ba i{display:block;height:5px;background:var(--ne)}
+.lect h4{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 2px;color:var(--ne)}
 footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:var(--gr)}
 @media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr)}.lado{order:-1}}
 @media(prefers-reduced-motion:reduce){.tira{white-space:normal}.tira div{animation:none;padding:7px 20px}}
@@ -93,30 +118,38 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
 </head>
 <body>
 <header class="cab">
-  <h1>¿Fin del mundo cuándo?</h1>
-  <p>Aviso a la población: esto es lo que el mercado apuesta hoy sobre guerras, armas nucleares y otras catástrofes. Se puede apostar sobre esto, y se hace.</p>
+  <h1 data-t="h1">¿Fin del mundo cuándo?</h1>
+  <p data-t="lema">Aviso a la población: esto es lo que el mercado apuesta hoy sobre guerras, armas nucleares y otras catástrofes. Se puede apostar sobre esto, y se hace.</p>
   <small class="mo" id="edad"></small>
+  <div class="herr">
+    <button id="bMenos" aria-label="Letra más chica">A−</button>
+    <button id="bMas" aria-label="Letra más grande">A+</button>
+    <button id="bAct" data-t="act">Actualizar</button>
+    <select id="lengua" aria-label="Lengua / Language"><option value="es">Español</option></select>
+  </div>
 </header>
 <div class="raya"></div>
+<div class="nota" id="notaL" hidden></div>
 <div class="viejo" id="viejo" hidden></div>
 <section class="pozo" id="pozo"></section>
 <div class="tira mo" id="tira"></div>
+<div class="tira tit mo" id="titulares" aria-label="Titulares" hidden></div>
 
 <main class="rejilla">
   <div class="col">
     <div class="controles">
       <input id="q" type="search" placeholder="Buscar país o tema" aria-label="Buscar">
       <select id="plazo" aria-label="Plazo">
-        <option value="0">Cualquier plazo</option>
-        <option value="30">Cierra en 30 días</option>
-        <option value="90">Cierra en 90 días</option>
-        <option value="365">Cierra en un año</option>
+        <option value="0" data-t="pl0">Cualquier plazo</option>
+        <option value="30" data-t="pl30">Cierra en 30 días</option>
+        <option value="90" data-t="pl90">Cierra en 90 días</option>
+        <option value="365" data-t="pl365">Cierra en un año</option>
       </select>
       <select id="orden" aria-label="Orden">
-        <option value="vol24">Más dinero hoy</option>
-        <option value="mov">Mayor movimiento</option>
-        <option value="prob">Más probable</option>
-        <option value="cierre">Cierra antes</option>
+        <option value="vol24" data-t="or1">Más dinero hoy</option>
+        <option value="mov" data-t="or2">Mayor movimiento</option>
+        <option value="prob" data-t="or3">Más probable</option>
+        <option value="cierre" data-t="or4">Cierra antes</option>
       </select>
       <button id="chip" hidden></button>
     </div>
@@ -127,18 +160,18 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
 
   <aside class="lado">
     <section class="caja">
-      <h2>Dónde mira el dinero</h2>
+      <h2 data-t="mapaT">Dónde mira el dinero</h2>
       <div class="in">
         <div id="mapa"></div>
         <div class="ley">
-          <span><i style="background:#F6E7A1"></i>menos de $10 mil</span>
-          <span><i style="background:#F2C200"></i>$10 mil</span>
-          <span><i style="background:#C99700"></i>$100 mil</span>
-          <span><i style="background:#7A5C00"></i>$1 M</span>
-          <span><i style="background:#111"></i>$10 M o más</span>
-          <span><i style="background:repeating-linear-gradient(45deg,#ece6d2 0 3px,#b9b199 3px 5px)"></i>sin mercados</span>
+          <span><i style="background:#F6E7A1"></i><span id="le1">menos de $10 mil</span></span>
+          <span><i style="background:#F2C200"></i><span id="le2">$10 mil</span></span>
+          <span><i style="background:#C99700"></i><span id="le3">$100 mil</span></span>
+          <span><i style="background:#7A5C00"></i><span id="le4">$1 M</span></span>
+          <span><i style="background:#111"></i><span id="le5">$10 M o más</span></span>
+          <span><i style="background:repeating-linear-gradient(45deg,#ece6d2 0 3px,#b9b199 3px 5px)"></i><span id="le6">sin mercados</span></span>
         </div>
-        <p id="mapaInfo" style="font-size:13px;margin:8px 0 0">Toca un país con mercados para filtrar el tablero.</p>
+        <p id="mapaInfo" data-t="mapaI" style="font-size:13px;margin:8px 0 0">Toca un país con mercados para filtrar el tablero.</p>
         <div class="fila"><button id="bSur">Sur arriba</button><button id="bMundo"></button></div>
       </div>
     </section>
@@ -153,33 +186,73 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
         </div>
       </div>
     </section>
+    <section class="caja" id="destacadas" hidden>
+      <h2 data-t="destT">Cuotas destacadas</h2>
+      <div class="in">
+        <div id="dest"></div>
+        <p style="font-size:12.5px;margin:8px 0 0" data-t="destP">Los mercados con más dinero en 24 horas. Sur: solo nombran países del Sur global. Norte: un país del Norte aparece junto a otro país. De cada mercado se muestra la opción que va arriba.</p>
+      </div>
+    </section>
     <section class="caja reloj">
-      <h2>Reloj del Juicio Final</h2>
+      <h2 data-t="relojT">Reloj del Juicio Final</h2>
       <div class="in" id="reloj"></div>
     </section>
   </aside>
 </main>
 
 <footer>
-  <details><summary>Cómo leer este boletín</summary>
-    <p>El momio es americano: +203 significa que $100 al «Sí» ganan $203 si ocurre; −200 significa que hay que apostar $200 para ganar $100. El porcentaje es la probabilidad que ese precio implica. «Sube» y «baja» comparan con hace 24 horas.</p>
-    <p>Los números vienen de Polymarket. Los textos en español los redacta un modelo a partir de las reglas de cada mercado y pueden contener errores; la pregunta original se conserva tal cual.</p>
+  <details><summary data-t="leerT">Cómo leer este boletín</summary>
+    <p data-t="leer1">El momio es americano: +203 significa que $100 al «Sí» ganan $203 si ocurre; −200 significa que hay que apostar $200 para ganar $100. El porcentaje es la probabilidad que ese precio implica. «Sube» y «baja» comparan con hace 24 horas.</p>
+    <p data-t="leer2">Los números vienen de Polymarket. Los textos en español los redacta un modelo a partir de las reglas de cada mercado y pueden contener errores; la pregunta original se conserva tal cual.</p>
+  </details>
+  <details><summary data-t="metT">Metodología y fuentes</summary>
+    <p><b>De dónde salen los números.</b> De la API pública de Polymarket, un mercado de predicción donde se apuesta con dinero real. En cada ciclo se piden los eventos abiertos con estas etiquetas: <span id="mEt">geopolitics, world, economy y otras</span>. Se descartan los que traen etiquetas de deportes, criptomonedas o espectáculos.</p>
+    <p><b>Qué entra al tablero.</b> Solo preguntas de Sí o No con al menos <span id="mVol">$10 mil</span> apostados. De cada evento se muestran hasta <span id="mLin">6</span> líneas, las de más dinero, y de cada sector hasta <span id="mEv">14</span> eventos, los que más dinero movieron en 24 horas.</p>
+    <p><b>Probabilidad y momio.</b> La probabilidad es el punto medio entre la mejor oferta de compra y la mejor de venta. Si entre las dos hay más de 10 centavos, se usa el precio de la última operación. El momio sale de esa probabilidad. «Mercado delgado» quiere decir que esa diferencia pasa de 10 centavos o que hay menos de $1,000 de liquidez: ese número vale poco.</p>
+    <p><b>Sectores y países.</b> Se asignan por palabras clave en el título y las preguntas. Lo nuclear manda sobre el país; después decide el primer país mencionado que no sea Estados Unidos. Es un método burdo y a veces se equivoca.</p>
+    <p><b>Textos en español.</b> Los redacta un modelo de lenguaje (<span id="mMod">openai/gpt-4.1</span>, por GitHub Models) a partir de las reglas de cada mercado. También decide si un escenario es «escalada» o «distensión». Si un texto trae una cifra que no está en el original, se descarta. Se le pide decir «gobierno» y nunca «régimen», y «Asia Occidental» en lugar de «Medio Oriente».</p>
+    <p><b>Titulares.</b> Vienen de los RSS de <span id="mFu">varios medios</span> y tienen menos de <span id="mHo">48</span> horas. Solo pasan los que mencionan un país del tablero o un tema de guerra o armas nucleares; el filtro es por palabras y deja pasar cosas que no vienen al caso. No se traducen ni se editan, y cada uno enlaza a su medio.</p>
+    <p><b>Cuotas destacadas.</b> El Norte global son las economías que la UNCTAD clasifica como desarrolladas: Norteamérica, Europa (con Rusia y Ucrania), Israel, Japón, Corea del Sur y Australia. Todo lo demás cuenta como Sur. «Política del Sur global» son los mercados que solo nombran países del Sur; «política exterior del Norte global», los que nombran a un país del Norte junto con otro país.</p>
+    <p><b>Lenguas.</b> Solo se traduce la interfaz. Portugués, árabe, farsi y chino los tradujo un modelo de lenguaje. Los de lenguas indígenas son borradores cortos, sin revisar por hablantes.</p>
+    <p><b>Lo demás.</b> Dinero por habitante: población del Banco Mundial. Reloj del Juicio Final: Bulletin of the Atomic Scientists; se actualiza a mano cada enero. Arsenales: SIPRI. «Mientras tanto»: cada cifra lleva su fuente y su fecha, y la de Gaza se actualiza sola desde Tech for Palestine. El mapa usa la proyección Equal Earth, que respeta el área real de los países, y sale con el sur arriba.</p>
+    <p><b>Cada cuánto.</b> El tablero se regenera cada 3 horas. Una vez al día se guarda una foto de las probabilidades.</p>
+    <p><b>Límites.</b> Un mercado de predicción no es un pronóstico neutral: muestra en qué apuesta quien tiene dinero y acceso para apostar, y sobre qué le interesa apostar. Hay países y crisis enteras sin un solo mercado. Donde hay poco dinero, una sola apuesta mueve mucho el número.</p>
+  </details>
+  <details class="lect" id="lecturas" hidden><summary data-t="lectT">Para leer: anticolonial, poscolonial y desde el Sur global</summary>
+    <div id="lectIn"></div>
+    <p data-t="lectP">El año es el de la primera edición.</p>
   </details>
   <p id="avisos"></p>
-  <p>Esto no es una invitación a apostar ni asesoría de ningún tipo. Creado por Adrián Roffiel · México.</p>
+  <p data-t="aviso">Esto no es una invitación a apostar ni asesoría de ningún tipo. Creado por Adrián Roffiel · México.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
-(async function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const dinero = n => { n = +n || 0; if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + ' mil M'; if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + ' M'; if (n >= 1e3) return '$' + Math.round(n / 1e3) + ' mil'; return '$' + Math.round(n); };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// --- lenguas: el español va escrito aquí; las demás salen de lenguas.json ---
+let LENGUAS = {}, L = {}, LENG = 'es', LOC = 'es-MX';
+const pon2 = (s, v) => { if (v) for (const n in v) s = s.split('{' + n + '}').join(v[n]); return s; };
+const tx = (k, es, v) => pon2(L[k] != null ? L[k] : es, v);        // texto plano
+const t = (k, es, v) => pon2(esc(L[k] != null ? L[k] : es), v);    // para HTML: los valores ya van escapados
+const ISO2 = {};
+'IRN:IR,ISR:IL,PSE:PS,LBN:LB,SYR:SY,YEM:YE,IRQ:IQ,SAU:SA,QAT:QA,ARE:AE,TUR:TR,JOR:JO,KWT:KW,OMN:OM,ARM:AM,AZE:AZ,RUS:RU,UKR:UA,BLR:BY,POL:PL,DEU:DE,FRA:FR,GBR:GB,HUN:HU,MDA:MD,SRB:RS,EST:EE,LVA:LV,LTU:LT,FIN:FI,DNK:DK,CHN:CN,TWN:TW,PRK:KP,KOR:KR,JPN:JP,PHL:PH,MMR:MM,VNM:VN,THA:TH,KHM:KH,IDN:ID,IND:IN,PAK:PK,AFG:AF,BGD:BD,LKA:LK,NPL:NP,SDN:SD,SSD:SS,ETH:ET,ERI:ER,SOM:SO,COD:CD,RWA:RW,UGA:UG,BDI:BI,MLI:ML,NER:NE,BFA:BF,TCD:TD,NGA:NG,LBY:LY,EGY:EG,TUN:TN,DZA:DZ,MAR:MA,ESH:EH,ZAF:ZA,KEN:KE,MOZ:MZ,ZWE:ZW,CMR:CM,MEX:MX,VEN:VE,CUB:CU,COL:CO,BRA:BR,ARG:AR,HTI:HT,ECU:EC,PER:PE,CHL:CL,BOL:BO,NIC:NI,HND:HN,GTM:GT,SLV:SV,PAN:PA,GUY:GY,USA:US,CAN:CA,GRL:GL,AUS:AU'
+  .split(',').forEach(p => { ISO2[p.slice(0, 3)] = p.slice(4); });
+const ST = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov' };
+const PARA = [];
+let GEN = 0, MUNDO = null, SUR = true, HAY = false;
+
+async function arranca() {
+  const yo = ++GEN;
+  const dineroEs = n => { n = +n || 0; if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + ' mil M'; if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + ' M'; if (n >= 1e3) return '$' + Math.round(n / 1e3) + ' mil'; return '$' + Math.round(n); };
+  const compacto = L._loc ? new Intl.NumberFormat(LOC, { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }) : null;
+  const dinero = n => compacto ? compacto.format(+n || 0) : dineroEs(n);
   const pct = p => p < 0.01 ? '<1%' : p > 0.99 ? '>99%' : Math.round(p * 100) + '%';
-  const gana = p => Math.round(100 * (1 - p) / p).toLocaleString('es-MX');
-  const fecha = iso => iso ? new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  const porHab = v => v < 0.01 ? 'menos de 1 centavo' : '$' + v.toFixed(2);
+  const gana = p => Math.round(100 * (1 - p) / p).toLocaleString(LOC);
+  const fecha = iso => iso ? new Date(iso).toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const porHab = v => v < 0.01 ? tx('centavo', 'menos de 1 centavo') : '$' + v.toFixed(2);
 
   let D;
   try {
@@ -187,58 +260,81 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     if (!r.ok) throw new Error('HTTP ' + r.status);
     D = await r.json();
   } catch (err) {
-    $('#sectores').innerHTML = '<p class="vacio">No se pudieron cargar los datos (' + esc(err.message) + '). Genera los datos con <code>python scripts/build.py</code>.</p>';
-    return;
+    if (!HAY) $('#sectores').innerHTML = '<p class="vacio">No se pudieron cargar los datos (' + esc(err.message) + '). Genera los datos con <code>python scripts/build.py</code>.</p>';
+    return false;
   }
+  if (yo !== GEN) return false;
+  HAY = true;
+  while (PARA.length) PARA.pop()();
   const EV = D.eventos || [], PA = D.paises || {}, SE = D.sectores || [];
+  let nombres = null;
+  try { if (L._loc) nombres = new Intl.DisplayNames([LOC], { type: 'region', fallback: 'none' }); } catch (e) {}
+  const pais = n => { const p = PA[n]; if (!p) return n; return (nombres && ISO2[p.iso3] && nombres.of(ISO2[p.iso3])) || p.es; };
+  const sec = s => tx('sec_' + s.id, s.nombre);
   const LN = [];
   EV.forEach(e => (e.lineas || []).forEach(l => LN.push({ e, l })));
-  const st = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov' };
+  const st = ST;
   const tit = e => e.titulo || e.titulo_en;
   const etq = (e, l) => e.lineas.length > 1 ? (l.etiqueta_es || l.etiqueta || l.pregunta) : '';
   const nombre = x => tit(x.e) + (etq(x.e, x.l) ? ' · ' + etq(x.e, x.l) : '');
 
   // --- cabecera, pozo, tira ---
   const horas = (Date.now() - new Date(D.generado).getTime()) / 36e5;
-  $('#edad').textContent = 'Datos de hace ' + (horas < 1 ? 'menos de una hora' : Math.round(horas) + ' h') + ' · fuente: Polymarket';
-  if (horas > 12) { const v = $('#viejo'); v.hidden = false; v.textContent = 'Atención: los datos tienen más de 12 horas. La actualización automática puede estar detenida.'; }
+  $('#edad').textContent = horas < 1 ? tx('edad0', 'Datos de hace menos de una hora · fuente: Polymarket') : tx('edadN', 'Datos de hace {h} h · fuente: Polymarket', { h: Math.round(horas) });
+  $('#viejo').hidden = true;
+  if (horas > 12) { const v = $('#viejo'); v.hidden = false; v.textContent = tx('viejo', 'Atención: los datos tienen más de 12 horas. La actualización automática puede estar detenida.'); }
   const pz = D.pozo || {};
   $('#pozo').innerHTML = '<div class="gr">' + dinero(pz.total) + '</div>' +
-    '<p>apostados sobre <b>' + (pz.eventos || 0) + '</b> escenarios de catástrofe. <b>' + dinero(pz.d24) + '</b> solo en las últimas 24 horas.</p>' +
-    '<p class="mo" style="font-size:13px;color:#F2C200">Desde que abriste esta página: ≈ <span id="taxi">$0</span> más (estimación)</p>';
+    '<p>' + tx('pozo', 'apostados sobre <b>{n}</b> escenarios de catástrofe. <b>{d}</b> solo en las últimas 24 horas.', { n: pz.eventos || 0, d: esc(dinero(pz.d24)) }) + '</p>' +
+    '<p class="mo" style="font-size:13px;color:#F2C200">' + t('taxi', 'Desde que abriste esta página: ≈ {x} más (estimación)', { x: '<span id="taxi">$0</span>' }) + '</p>';
+  const dl = n => dinero(n).replace('.0 ', ' ');
+  $('#le1').textContent = tx('le1', 'menos de {x}', { x: dl(1e4) });
+  $('#le2').textContent = dl(1e4);
+  $('#le3').textContent = dl(1e5);
+  $('#le4').textContent = dl(1e6);
+  $('#le5').textContent = tx('le5', '{x} o más', { x: dl(1e7) });
+  $('#le6').textContent = tx('le6', 'sin mercados');
   const t0 = Date.now(), ritmo = (pz.d24 || 0) / 86400;
-  setInterval(() => { $('#taxi').textContent = '$' + Math.round((Date.now() - t0) / 1000 * ritmo).toLocaleString('es-MX'); }, 1000);
+  const ivTaxi = setInterval(() => { $('#taxi').textContent = '$' + Math.round((Date.now() - t0) / 1000 * ritmo).toLocaleString(LOC); }, 1000);
+  PARA.push(() => clearInterval(ivTaxi));
   const movs = LN.filter(x => Math.abs(x.l.d1) >= 1).sort((a, b) => Math.abs(b.l.d1) - Math.abs(a.l.d1));
-  $('#tira').innerHTML = '<div>' + (movs.length ? movs.slice(0, 10).map(x => '<span>' + esc(nombre(x)) + ' ' + (x.l.d1 > 0 ? '▲' : '▼') + ' ' + Math.abs(x.l.d1).toFixed(0) + ' pts</span>').join('') : '<span>Sin movimientos fuertes en las últimas 24 horas</span>') + '</div>';
-  if (D.avisos && D.avisos.length) $('#avisos').textContent = 'Avisos de este ciclo: ' + D.avisos.join(' · ');
+  $('#tira').innerHTML = '<div>' + (movs.length ? movs.slice(0, 10).map(x => '<span>' + esc(nombre(x)) + ' ' + (x.l.d1 > 0 ? '▲' : '▼') + ' ' + Math.abs(x.l.d1).toFixed(0) + ' ' + t('pts', 'pts') + '</span>').join('') : '<span>' + t('sinmov', 'Sin movimientos fuertes en las últimas 24 horas') + '</span>') + '</div>';
+  $('#avisos').textContent = D.avisos && D.avisos.length ? 'Avisos de este ciclo: ' + D.avisos.join(' · ') : '';
+  const TI = (D.titulares || []).filter(x => /^https?:\/\//.test(x.u));
+  const tiraT = $('#titulares');
+  tiraT.hidden = !TI.length;
+  if (TI.length) {
+    tiraT.innerHTML = '<div><span><b>' + t('titu', 'TITULARES') + '</b></span>' + TI.map(x => '<span><b>' + esc(x.f) + '</b> <a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a></span>').join('') + '</div>';
+    tiraT.firstChild.style.animationDuration = Math.max(60, Math.round(tiraT.firstChild.scrollWidth / 90)) + 's';
+  }
 
   // --- tarjetas ---
   function lineaHTML(e, l) {
     const d = l.d1 || 0, ad = Math.abs(d);
-    const sello = ad >= 2 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? 'SUBE ' : 'BAJA ') + ad.toFixed(0) + ' PTS</span>' : '';
-    const sem = Math.abs(l.d7 || 0) >= 2 ? '<span>7 días: ' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) + ' pts</span>' : '';
-    return '<div class="ln"><div class="lt">' + esc(etq(e, l) || 'Sí') + '</div><div class="od">' + esc(l.momio) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
+    const sello = ad >= 2 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? t('sube', 'SUBE {n} PTS', { n: ad.toFixed(0) }) : t('baja', 'BAJA {n} PTS', { n: ad.toFixed(0) })) + '</span>' : '';
+    const sem = Math.abs(l.d7 || 0) >= 2 ? '<span>' + t('d7', '7 días: {n} pts', { n: '\u200e' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) }) + '</span>' : '';
+    return '<div class="ln"><div class="lt" dir="auto">' + esc(etq(e, l) || tx('si', 'Sí')) + '</div><div class="od">' + esc(l.momio) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
       '<div class="ba"><i style="width:' + Math.max(1, Math.round(l.p * 100)) + '%"></i></div>' +
-      '<div class="pie">' + sello + sem + '<span>$100 al «Sí» ganan $' + gana(l.p) + '</span>' + (l.delgado ? '<span>mercado delgado</span>' : '') + (l.cierre ? '<span>cierra ' + fecha(l.cierre) + '</span>' : '') + '</div></div>';
+      '<div class="pie">' + sello + sem + '<span>' + t('gana', '$100 al «Sí» ganan ${x}', { x: gana(l.p) }) + '</span>' + (l.delgado ? '<span>' + t('delgado', 'mercado delgado') + '</span>' : '') + (l.cierre ? '<span>' + t('cierra', 'cierra {f}', { f: esc(fecha(l.cierre)) }) + '</span>' : '') + '</div></div>';
   }
   function tarjeta(e) {
-    const chips = e.paises.map(n => '<span class="chip">' + esc(PA[n] ? PA[n].es : n) + '</span>').join('') +
+    const chips = e.paises.map(n => '<span class="chip">' + esc(pais(n)) + '</span>').join('') +
       (e.subregion ? '<span class="chip">' + esc(e.subregion) + '</span>' : '') +
-      (e.polaridad === 'escalada' ? '<span class="chip esc">Escalada</span>' : e.polaridad === 'distension' ? '<span class="chip dis">Distensión</span>' : '') +
-      (e.nuevo ? '<span class="chip nv">Nuevo</span>' : '');
+      (e.polaridad === 'escalada' ? '<span class="chip esc">' + t('esc', 'Escalada') + '</span>' : e.polaridad === 'distension' ? '<span class="chip dis">' + t('dis', 'Distensión') + '</span>' : '') +
+      (e.nuevo ? '<span class="chip nv">' + t('nuevo', 'Nuevo') + '</span>' : '');
     let hab = '';
-    if (e.paises.length === 1 && PA[e.paises[0]] && PA[e.paises[0]].pob) hab = ' · ' + porHab(e.vol / PA[e.paises[0]].pob) + ' por habitante';
+    if (e.paises.length === 1 && PA[e.paises[0]] && PA[e.paises[0]].pob) hab = ' · ' + t('hab', '{x} por habitante', { x: esc(porHab(e.vol / PA[e.paises[0]].pob)) });
     return '<article class="ev" id="e-' + esc(e.id) + '"><div class="chips">' + chips + '</div>' +
-      '<h3>' + esc(tit(e)) + '</h3>' +
-      (e.titulo && e.titulo !== e.titulo_en ? '<p class="boleta mo">Boleta original: “' + esc(e.titulo_en) + '”</p>' : '') +
+      '<h3 dir="auto">' + esc(tit(e)) + '</h3>' +
+      (e.titulo && e.titulo !== e.titulo_en ? '<p class="boleta mo">' + t('boleta', 'Boleta original: “{t}”', { t: esc(e.titulo_en) }) + '</p>' : '') +
       e.lineas.map(l => lineaHTML(e, l)).join('') +
-      (e.mas ? '<p class="en">+' + e.mas + ' líneas más en la fuente</p>' : '') +
-      '<details><summary>Letra chica y dinero</summary>' +
-      (e.cuenta_si ? '<p><b>Qué cuenta como «Sí»:</b> ' + esc(e.cuenta_si) + '</p>' : '') +
-      (e.importa ? '<p><b>Por qué importa:</b> ' + esc(e.importa) + '</p>' : '') +
+      (e.mas ? '<p class="en">' + t('mas', '+{n} líneas más en la fuente', { n: e.mas }) + '</p>' : '') +
+      '<details><summary>' + t('letra', 'Letra chica y dinero') + '</summary>' +
+      (e.cuenta_si ? '<p><b>' + t('cuenta', 'Qué cuenta como «Sí»:') + '</b> ' + esc(e.cuenta_si) + '</p>' : '') +
+      (e.importa ? '<p><b>' + t('importa', 'Por qué importa:') + '</b> ' + esc(e.importa) + '</p>' : '') +
       (e.letra ? '<p class="en mo">' + esc(e.letra) + (e.letra.length >= 900 ? '…' : '') + '</p>' : '') +
-      '<p><b>Apostado:</b> ' + dinero(e.vol) + ' · 24 h: ' + dinero(e.vol24) + hab + '</p>' +
-      '<p><a href="https://polymarket.com/event/' + encodeURIComponent(e.slug) + '" target="_blank" rel="noopener">Ver la fuente ↗</a></p></details></article>';
+      '<p><b>' + t('apostado', 'Apostado:') + '</b> ' + esc(dinero(e.vol)) + ' · 24 h: ' + esc(dinero(e.vol24)) + hab + '</p>' +
+      '<p><a href="https://polymarket.com/event/' + encodeURIComponent(e.slug) + '" target="_blank" rel="noopener">' + t('fuente', 'Ver la fuente ↗') + '</a></p></details></article>';
   }
 
   // --- filtros y sectores ---
@@ -247,7 +343,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     return EV.filter(e => {
       if (st.pais === 'mundo' ? e.paises.length : (st.pais && !e.paises.includes(st.pais))) return false;
       if (q) {
-        const h = (tit(e) + ' ' + e.titulo_en + ' ' + e.paises.map(n => PA[n] ? PA[n].es : '').join(' ') + ' ' + e.lineas.map(l => l.pregunta).join(' ')).toLowerCase();
+        const h = (tit(e) + ' ' + e.titulo_en + ' ' + e.paises.map(n => PA[n] ? PA[n].es + ' ' + pais(n) : '').join(' ') + ' ' + e.lineas.map(l => l.pregunta).join(' ')).toLowerCase();
         if (!h.includes(q)) return false;
       }
       if (st.plazo && !e.lineas.some(l => l.cierre && new Date(l.cierre) - ahora >= 0 && new Date(l.cierre) - ahora <= st.plazo * 864e5)) return false;
@@ -265,13 +361,13 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     SE.forEach((s, i) => {
       const g = vis.filter(e => e.sector === s.id).sort(ORD[st.orden]);
       if (!g.length && filtrando) return;
-      h += '<section class="sec"><div class="sech"><h2>Sector ' + (i + 1) + ' · ' + esc(s.nombre) + '</h2><span class="mo">' + g.length + ' · ' + dinero(g.reduce((a, e) => a + e.vol, 0)) + '</span></div>' +
-        (g.length ? g.map(tarjeta).join('') : '<p class="vacio">Sin mercados abiertos en este ciclo. Ese silencio también es un dato.</p>') + '</section>';
+      h += '<section class="sec"><div class="sech"><h2>' + t('sector', 'Sector {n}', { n: i + 1 }) + ' · ' + esc(sec(s)) + '</h2><span class="mo">' + g.length + ' · ' + dinero(g.reduce((a, e) => a + e.vol, 0)) + '</span></div>' +
+        (g.length ? g.map(tarjeta).join('') : '<p class="vacio">' + t('vacioS', 'Sin mercados abiertos en este ciclo. Ese silencio también es un dato.') + '</p>') + '</section>';
     });
-    $('#sectores').innerHTML = h || '<p class="vacio">Nada coincide con el filtro.</p>';
+    $('#sectores').innerHTML = h || '<p class="vacio">' + t('nada', 'Nada coincide con el filtro.') + '</p>';
     const c = $('#chip');
     c.hidden = !st.pais;
-    if (st.pais) c.textContent = 'Filtrando: ' + (st.pais === 'mundo' ? 'sin país' : (PA[st.pais] ? PA[st.pais].es : st.pais)) + ' ✕';
+    if (st.pais) c.textContent = tx('filtrando', 'Filtrando: {x} ✕', { x: st.pais === 'mundo' ? tx('sinp', 'sin país') : pais(st.pais) });
     if (marcaMapa) marcaMapa();
   }
   $('#q').oninput = e => { st.q = e.target.value; pinta(); };
@@ -279,22 +375,22 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   $('#orden').onchange = e => { st.orden = e.target.value; pinta(); };
   $('#chip').onclick = () => { st.pais = null; pinta(); };
   const sinPais = EV.filter(e => !e.paises.length).length;
-  $('#bMundo').textContent = 'Sin país: ' + sinPais;
+  $('#bMundo').textContent = tx('sinpais', 'Sin país: {n}', { n: sinPais });
   $('#bMundo').onclick = () => { st.pais = st.pais === 'mundo' ? null : 'mundo'; pinta(); };
 
   // --- rankings ---
   const RANK = {
-    mov: ['Movimientos 24 h', () => movs, x => (x.l.d1 > 0 ? '+' : '') + x.l.d1.toFixed(0) + ' pts'],
-    prob: ['Más probables', () => [...LN].sort((a, b) => b.l.p - a.l.p), () => ''],
-    imp: ['Improbables', () => LN.filter(x => !x.l.delgado).sort((a, b) => a.l.p - b.l.p), () => ''],
-    cie: ['Cierran pronto', () => LN.filter(x => x.l.cierre && new Date(x.l.cierre) > Date.now()).sort((a, b) => new Date(a.l.cierre) - new Date(b.l.cierre)), x => fecha(x.l.cierre)],
-    din: ['Más dinero 24 h', () => [...LN].sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)],
-    nue: ['Nuevos', () => LN.filter(x => x.e.nuevo).sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)]
+    mov: [tx('rk_mov', 'Movimientos 24 h'), () => movs, x => '\u200e' + (x.l.d1 > 0 ? '+' : '') + x.l.d1.toFixed(0) + ' ' + tx('pts', 'pts')],
+    prob: [tx('rk_prob', 'Más probables'), () => [...LN].sort((a, b) => b.l.p - a.l.p), () => ''],
+    imp: [tx('rk_imp', 'Improbables'), () => LN.filter(x => !x.l.delgado).sort((a, b) => a.l.p - b.l.p), () => ''],
+    cie: [tx('rk_cie', 'Cierran pronto'), () => LN.filter(x => x.l.cierre && new Date(x.l.cierre) > Date.now()).sort((a, b) => new Date(a.l.cierre) - new Date(b.l.cierre)), x => fecha(x.l.cierre)],
+    din: [tx('rk_din', 'Más dinero 24 h'), () => [...LN].sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)],
+    nue: [tx('rk_nue', 'Nuevos'), () => LN.filter(x => x.e.nuevo).sort((a, b) => b.l.vol24 - a.l.vol24), x => dinero(x.l.vol24)]
   };
   function pintaRank() {
-    $('#tabs').innerHTML = Object.keys(RANK).map(k => '<button data-k="' + k + '"' + (k === st.rank ? ' class="on"' : '') + '>' + RANK[k][0] + '</button>').join('');
+    $('#tabs').innerHTML = Object.keys(RANK).map(k => '<button data-k="' + k + '"' + (k === st.rank ? ' class="on"' : '') + '>' + esc(RANK[k][0]) + '</button>').join('');
     const filas = RANK[st.rank][1]().slice(0, 6);
-    $('#rank').innerHTML = filas.length ? filas.map(x => '<div class="rk"><a href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a><span class="mo">' + esc(x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span><span class="mo">' + esc(RANK[st.rank][2](x)) + '</span></div>').join('') : '<p class="vacio">Nada en esta lista por ahora.</p>';
+    $('#rank').innerHTML = filas.length ? filas.map(x => '<div class="rk"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a><span class="mo">' + esc('\u200e' + x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span><span class="mo">' + esc(RANK[st.rank][2](x)) + '</span></div>').join('') : '<p class="vacio">' + t('rkvacio', 'Nada en esta lista por ahora.') + '</p>';
   }
   $('#tabs').onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (k) { st.rank = k; pintaRank(); } };
 
@@ -311,12 +407,12 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     let d = '';
     HI.forEach((h, i) => { d += i ? ' H' + X(h[0]).toFixed(1) + ' V' + Y(h[1]).toFixed(1) : 'M' + X(h[0]).toFixed(1) + ' ' + Y(h[1]).toFixed(1); });
     const lejos = HI.reduce((a, h) => h[1] > a[1] ? h : a), ult = HI[HI.length - 1];
-    LAM.push({ t: 'El reloj, ' + x0 + '–' + x1, h: '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:#111" role="img" aria-label="Historia del Reloj del Juicio Final"><line x1="12" y1="22" x2="' + (W - 12) + '" y2="22" stroke="#C8102E" stroke-width="2"/><text x="12" y="15" fill="#C8102E" font-size="10" font-family="monospace">MEDIANOCHE</text><path d="' + d + '" fill="none" stroke="#F2C200" stroke-width="2"/><circle cx="' + X(lejos[0]) + '" cy="' + Y(lejos[1]) + '" r="3.5" fill="#F4F1E6"/><text x="' + X(lejos[0]) + '" y="' + (Y(lejos[1]) + 14) + '" fill="#F4F1E6" font-size="10" text-anchor="middle" font-family="monospace">' + lejos[0] + ': ' + Math.round(lejos[1] / 60) + ' min</text><circle cx="' + X(ult[0]) + '" cy="' + Y(ult[1]) + '" r="3.5" fill="#C8102E"/><text x="' + (X(ult[0]) - 6) + '" y="' + (Y(ult[1]) + 16) + '" fill="#F2C200" font-size="10" text-anchor="end" font-family="monospace">' + ult[0] + ': ' + ult[1] + ' s</text></svg><p style="font-size:12.5px;margin:6px 0 0">Distancia a la medianoche según el Bulletin of the Atomic Scientists. Más cerca de la línea roja es peor.</p>' });
+    LAM.push({ t: tx('l_reloj', 'El reloj, {a}–{b}', { a: x0, b: x1 }), h: '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:#111;direction:ltr" role="img" aria-label="Historia del Reloj del Juicio Final"><line x1="12" y1="22" x2="' + (W - 12) + '" y2="22" stroke="#C8102E" stroke-width="2"/><text x="12" y="15" fill="#C8102E" font-size="10" font-family="monospace">' + t('media', 'MEDIANOCHE') + '</text><path d="' + d + '" fill="none" stroke="#F2C200" stroke-width="2"/><circle cx="' + X(lejos[0]) + '" cy="' + Y(lejos[1]) + '" r="3.5" fill="#F4F1E6"/><text x="' + X(lejos[0]) + '" y="' + (Y(lejos[1]) + 14) + '" fill="#F4F1E6" font-size="10" text-anchor="middle" font-family="monospace">' + lejos[0] + ': ' + Math.round(lejos[1] / 60) + ' min</text><circle cx="' + X(ult[0]) + '" cy="' + Y(ult[1]) + '" r="3.5" fill="#C8102E"/><text x="' + (X(ult[0]) - 6) + '" y="' + (Y(ult[1]) + 16) + '" fill="#F2C200" font-size="10" text-anchor="end" font-family="monospace">' + ult[0] + ': ' + ult[1] + ' s</text></svg><p style="font-size:12.5px;margin:6px 0 0">' + t('l_relojP', 'Distancia a la medianoche según el Bulletin of the Atomic Scientists. Más cerca de la línea roja es peor.') + '</p>' });
   }
   if ((D.mientras_tanto || []).length) {
     LAM.push({ t: 'Mientras tanto', h: D.mientras_tanto.map(c => {
       const p = PA[c.pais];
-      return '<div class="caso"><b>' + esc(c.lugar) + '</b><div class="gra">' + (+c.cifra).toLocaleString('es-MX') + '</div>' +
+      return '<div class="caso"><b>' + esc(c.lugar) + '</b><div class="gra">' + (+c.cifra).toLocaleString(LOC) + '</div>' +
         '<p>' + esc(c.etiqueta) + ', al ' + fecha(c.fecha + 'T12:00:00Z') + '. Fuente: <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.fuente) + '</a>.</p>' +
         '<p><b>Lo califican como genocidio:</b> ' + esc(c.califican) + ' ' + esc(c.estado) + '</p>' +
         (c.nota ? '<p>' + esc(c.nota) + '</p>' : '') +
@@ -324,19 +420,21 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     }).join('') });
   }
   const escalera = EV.filter(e => new Set(e.lineas.map(l => (l.cierre || '').slice(0, 10)).filter(Boolean)).size >= 3).sort((a, b) => b.vol - a.vol)[0];
-  if (escalera) LAM.push({ t: '¿Cuándo? Escalera de plazos', h: '<p style="margin:0 0 8px"><b>' + esc(tit(escalera)) + '</b></p>' + barras(escalera.lineas.map(l => ({ t: 'antes del ' + fecha(l.cierre), v: l.p * 100 })), v => Math.round(v) + '%') + '<p style="font-size:12.5px">Probabilidad que el mercado asigna a cada fecha límite.</p>' });
-  const porSector = SE.map(s => ({ t: s.nombre.split(':')[0].slice(0, 22), v: EV.filter(e => e.sector === s.id).reduce((a, e) => a + e.vol, 0) })).filter(f => f.v > 0).sort((a, b) => b.v - a.v);
-  if (porSector.length) LAM.push({ t: 'Dinero por sector', h: barras(porSector, dinero) });
-  if (movs.length) LAM.push({ t: 'Mayores movimientos, 24 h', h: barras(movs.slice(0, 6).map(x => ({ t: nombre(x).slice(0, 26), v: x.l.d1, c: x.l.d1 > 0 ? 'sube' : '' })), v => (v > 0 ? '+' : '') + v.toFixed(0) + ' pts') + '<p style="font-size:12.5px">Rojo: la probabilidad subió. Negro: bajó.</p>' });
+  if (escalera) LAM.push({ t: tx('l_esc', '¿Cuándo? Escalera de plazos'), h: '<p style="margin:0 0 8px"><b>' + esc(tit(escalera)) + '</b></p>' + barras(escalera.lineas.map(l => ({ t: tx('antes', 'antes del {f}', { f: fecha(l.cierre) }), v: l.p * 100 })), v => Math.round(v) + '%') + '<p style="font-size:12.5px">' + t('l_escP', 'Probabilidad que el mercado asigna a cada fecha límite.') + '</p>' });
+  const porSector = SE.map(s => ({ t: sec(s).split(/[:：]/)[0].slice(0, 22), v: EV.filter(e => e.sector === s.id).reduce((a, e) => a + e.vol, 0) })).filter(f => f.v > 0).sort((a, b) => b.v - a.v);
+  if (porSector.length) LAM.push({ t: tx('l_sec', 'Dinero por sector'), h: barras(porSector, dinero) });
+  if (movs.length) LAM.push({ t: tx('l_mov', 'Mayores movimientos, 24 h'), h: barras(movs.slice(0, 6).map(x => ({ t: nombre(x).slice(0, 26), v: x.l.d1, c: x.l.d1 > 0 ? 'sube' : '' })), v => '\u200e' + (v > 0 ? '+' : '') + v.toFixed(0) + ' ' + tx('pts', 'pts')) + '<p style="font-size:12.5px">' + t('l_movP', 'Rojo: la probabilidad subió. Negro: bajó.') + '</p>' });
   const AR = D.arsenales || {};
-  if ((AR.paises || []).length) LAM.push({ t: 'Arsenales nucleares', h: '<div class="gra">' + (+AR.total).toLocaleString('es-MX') + '</div><p style="margin:0 0 8px;font-size:12.5px">ojivas en el mundo, ' + esc(AR.fecha) + '. Fuente: <a href="' + esc(AR.url) + '" target="_blank" rel="noopener">' + esc(AR.fuente) + '</a>.</p>' + barras(AR.paises.map(p => ({ t: p[0], v: p[1] })), v => v.toLocaleString('es-MX')) });
-  const mudos = SE.filter(s => !EV.some(e => e.sector === s.id)).map(s => s.nombre);
-  const silencio = (D.sin_mercado || []).map(x => '<p><b>' + esc(x.lugar) + '.</b> ' + esc(x.nota || '') + '</p>').join('') + (mudos.length ? '<p><b>Sectores sin un solo mercado hoy:</b> ' + esc(mudos.join(' · ')) + '.</p>' : '');
-  if (silencio) LAM.push({ t: 'Lo que el mercado no mira', h: silencio + '<p style="font-size:12.5px">Que no haya apuestas no significa que no pase nada.</p>' });
+  if ((AR.paises || []).length) LAM.push({ t: tx('l_ars', 'Arsenales nucleares'), h: '<div class="gra">' + (+AR.total).toLocaleString(LOC) + '</div><p style="margin:0 0 8px;font-size:12.5px">' + t('l_arsP', 'ojivas en el mundo, {f}. Fuente: {s}.', { f: esc(AR.fecha), s: '<a href="' + esc(AR.url) + '" target="_blank" rel="noopener">' + esc(AR.fuente) + '</a>' }) + '</p>' + barras(AR.paises.map(p => ({ t: p[0], v: p[1] })), v => v.toLocaleString(LOC)) });
+  const mudos = SE.filter(s => !EV.some(e => e.sector === s.id)).map(sec);
+  const silencio = (D.sin_mercado || []).map(x => '<p><b>' + esc(x.lugar) + '.</b> ' + esc(x.nota || '') + '</p>').join('') + (mudos.length ? '<p><b>' + t('l_silS', 'Sectores sin un solo mercado hoy:') + '</b> ' + esc(mudos.join(' · ')) + '.</p>' : '');
+  if (silencio) LAM.push({ t: tx('l_sil', 'Lo que el mercado no mira'), h: silencio + '<p style="font-size:12.5px">' + t('l_silP', 'Que no haya apuestas no significa que no pase nada.') + '</p>' });
   let li = 0, lt = null;
+  PARA.push(() => clearInterval(lt));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ver = n => { li = (n + LAM.length) % LAM.length; $('#lamT').textContent = LAM[li].t; $('#lam').innerHTML = LAM[li].h; $('#lamN').textContent = (li + 1) + ' / ' + LAM.length; };
   const anda = () => { clearInterval(lt); if (!quieto && LAM.length > 1) lt = setInterval(() => ver(li + 1), 9000); };
+  $('#carrusel').hidden = !LAM.length;
   if (LAM.length) {
     $('#ant').onclick = () => { ver(li - 1); anda(); };
     $('#sig').onclick = () => { ver(li + 1); anda(); };
@@ -344,7 +442,7 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     cj.onmouseenter = () => clearInterval(lt);
     cj.onmouseleave = anda;
     ver(0); anda();
-  } else { $('#carrusel').hidden = true; }
+  }
 
   // --- reloj ---
   if (R.segundos != null) {
@@ -353,19 +451,48 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     const puntos = [0, -Math.PI / 6, -Math.PI / 3, -Math.PI / 2].map(g => '<circle cx="' + px(46, g).split(',')[0] + '" cy="' + px(46, g).split(',')[1] + '" r="3" fill="#F4F1E6"/>').join('');
     const prox = new Date((+R.fecha.slice(0, 4) + 1) + '-02-01T00:00:00Z');
     $('#reloj').innerHTML = '<div style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="Reloj a ' + R.segundos + ' segundos de la medianoche"><circle cx="60" cy="60" r="54" fill="none" stroke="#F4F1E6" stroke-width="2"/>' + puntos + '<line x1="60" y1="60" x2="' + px(30, 0).replace(',', '" y2="') + '" stroke="#F4F1E6" stroke-width="5"/><line x1="60" y1="60" x2="' + px(46, a).replace(',', '" y2="') + '" stroke="#F2C200" stroke-width="3"/><circle cx="60" cy="60" r="4" fill="#F2C200"/></svg>' +
-      '<div><div class="gra">' + R.segundos + ' s</div><p style="margin:2px 0">para la medianoche</p></div></div>' +
-      '<p style="font-size:12.5px;margin:8px 0 0">Fijado el ' + fecha(R.fecha + 'T12:00:00Z') + ' por el <a href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.fuente) + '</a>.' + (Date.now() > prox ? ' <b>Revisar: ya debería haber un anuncio nuevo.</b>' : '') + '</p>';
+      '<div><div class="gra">' + R.segundos + ' s</div><p style="margin:2px 0">' + t('r_para', 'para la medianoche') + '</p></div></div>' +
+      '<p style="font-size:12.5px;margin:8px 0 0">' + t('r_fij', 'Fijado el {f} por el {s}.', { f: esc(fecha(R.fecha + 'T12:00:00Z')), s: '<a href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.fuente) + '</a>' }) + (Date.now() > prox ? ' <b>Revisar: ya debería haber un anuncio nuevo.</b>' : '') + '</p>';
   }
+
+  // --- cuotas destacadas: política del Sur global y política exterior del Norte ---
+  const DS = D.destacadas || {}, NOR = new Set(DS.norte || []), cuantas = DS.por_grupo || 4;
+  const lider = e => ({ e, l: e.lineas.reduce((a, b) => b.p > a.p ? b : a) });
+  const masDinero = g => g.sort((a, b) => b.vol24 - a.vol24).slice(0, cuantas).map(lider);
+  const grupos = [
+    [t('destS', 'Política del Sur global'), masDinero(EV.filter(e => e.paises.length && !e.paises.some(n => NOR.has(n))))],
+    [t('destN', 'Política exterior del Norte global'), masDinero(EV.filter(e => e.paises.length > 1 && e.paises.some(n => NOR.has(n))))]
+  ].filter(g => g[1].length);
+  $('#destacadas').hidden = !grupos.length;
+  $('#dest').innerHTML = grupos.map(g => '<h3 class="dqg">' + g[0] + '</h3>' + g[1].map(x => '<div class="dq"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a>' +
+    '<div class="dqf"><span class="se">' + esc(x.e.paises.map(pais).join(' · ')) + '</span><span class="od">' + esc(x.l.momio) + '</span><span class="mo">' + pct(x.l.p) + '</span></div>' +
+    '<div class="ba"><i style="width:' + Math.max(1, Math.round(x.l.p * 100)) + '%"></i></div></div>').join('')).join('');
+
+  // --- metodología y lista de lectura ---
+  const M = D.metodo || {};
+  const pon = (id, v) => { if (v != null && v !== '') $('#' + id).textContent = v; };
+  pon('mEt', (M.etiquetas || []).join(', '));
+  pon('mVol', M.min_volumen ? dinero(M.min_volumen) : '');
+  pon('mLin', M.max_lineas);
+  pon('mEv', M.max_eventos);
+  pon('mMod', M.modelo);
+  pon('mFu', (M.fuentes_titulares || []).join(', '));
+  pon('mHo', M.horas_titulares);
+  const LE = D.lecturas || [];
+  $('#lecturas').hidden = !LE.length;
+  $('#lectIn').innerHTML = LE.map(g => '<h4>' + esc(g.grupo) + '</h4>' + (g.obras || []).map(o => '<p><b>' + esc(o.autor) + '.</b> <i>' + esc(o.titulo) + '</i> (' + esc(o.anio) + '). ' + esc(o.nota) + '</p>').join('')).join('');
 
   pintaRank();
   pinta();
 
   // --- mapa ---
   const caja = $('#mapa');
-  if (!window.d3 || !window.topojson) { caja.innerHTML = '<p class="vacio">El mapa no pudo cargarse.</p>'; return; }
-  let mundo;
-  try { mundo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'); }
-  catch (e) { caja.innerHTML = '<p class="vacio">El mapa no pudo cargarse.</p>'; return; }
+  if (!window.d3 || !window.topojson) { caja.innerHTML = '<p class="vacio">' + t('mapaX', 'El mapa no pudo cargarse.') + '</p>'; return true; }
+  try { MUNDO = MUNDO || await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'); }
+  catch (e) { caja.innerHTML = '<p class="vacio">' + t('mapaX', 'El mapa no pudo cargarse.') + '</p>'; return true; }
+  if (yo !== GEN) return true;
+  const mundo = MUNDO;
+  caja.innerHTML = '';
   const W = 760, H = 390;
   const svg = d3.select(caja).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Mapa del dinero apostado por país');
   svg.append('defs').html('<pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ece6d2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9b199" stroke-width="2"/></pattern>');
@@ -382,17 +509,88 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
     .style('cursor', d => con(d) ? 'pointer' : 'default')
     .on('mouseenter', (ev, d) => {
       const p = PA[idp(d)];
-      let t = '<b>' + esc(p ? p.es : d.properties.name) + '</b> · ';
-      if (con(d)) { t += dinero(p.vol) + ' apostados en ' + p.n + ' escenario' + (p.n > 1 ? 's' : ''); if (p.pob) t += ' · ' + porHab(p.vol / p.pob) + ' por habitante'; }
-      else t += 'sin mercados abiertos';
-      $('#mapaInfo').innerHTML = t;
+      let info = '<b>' + esc(p ? pais(idp(d)) : d.properties.name) + '</b> · ';
+      if (con(d)) {
+        info += LENG === 'es' ? esc(dinero(p.vol)) + ' apostados en ' + p.n + ' escenario' + (p.n > 1 ? 's' : '') : t('m_ap', '{d} apostados en {n} escenarios', { d: esc(dinero(p.vol)), n: p.n });
+        if (p.pob) info += ' · ' + t('hab', '{x} por habitante', { x: esc(porHab(p.vol / p.pob)) });
+      } else info += t('m_sin', 'sin mercados abiertos');
+      $('#mapaInfo').innerHTML = info;
     })
     .on('click', (ev, d) => { if (!con(d)) return; const k = idp(d); st.pais = st.pais === k ? null : k; pinta(); });
   marcaMapa = () => formas.attr('stroke', d => idp(d) === st.pais ? '#C8102E' : '#111').attr('stroke-width', d => idp(d) === st.pais ? 2.5 : 0.4);
-  let sur = true;
+  let sur = SUR;
   const gira = () => g.attr('transform', sur ? 'rotate(180 ' + W / 2 + ' ' + H / 2 + ')' : null);
+  const rotulo = () => { $('#bSur').textContent = sur ? tx('sur', 'Sur arriba') : tx('norte', 'Norte arriba'); };
   gira();
-  $('#bSur').onclick = () => { sur = !sur; gira(); $('#bSur').textContent = sur ? 'Sur arriba' : 'Norte arriba'; };
+  rotulo();
+  $('#bSur').onclick = () => { sur = SUR = !sur; gira(); rotulo(); };
+  return true;
+}
+
+// --- tamaño de letra ---
+const TAM = [0.9, 1, 1.15, 1.3, 1.45];
+let ti = 1;
+try { const g = localStorage.getItem('fdm-letra'); if (g !== null && TAM[+g]) ti = +g; } catch (e) {}
+function letra() {
+  document.body.style.zoom = TAM[ti];
+  $('#bMenos').disabled = ti === 0;
+  $('#bMas').disabled = ti === TAM.length - 1;
+  try { localStorage.setItem('fdm-letra', ti); } catch (e) {}
+}
+$('#bMenos').onclick = () => { if (ti > 0) { ti--; letra(); } };
+$('#bMas').onclick = () => { if (ti < TAM.length - 1) { ti++; letra(); } };
+letra();
+
+// --- actualizar sin recargar la página ---
+$('#bAct').onclick = async () => {
+  const b = $('#bAct');
+  b.disabled = true;
+  b.textContent = tx('act1', 'Actualizando…');
+  const ok = await arranca().catch(() => false);
+  b.textContent = ok ? tx('act2', 'Actualizado') : tx('act3', 'No se pudo actualizar');
+  setTimeout(() => { b.disabled = false; b.textContent = tx('act', 'Actualizar'); }, 2000);
+};
+
+// --- lengua ---
+function fijos() {
+  document.documentElement.lang = LENG === 'es' ? 'es-MX' : LENG;
+  document.documentElement.dir = L._rtl ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => {
+    if (el.dataset.es == null) el.dataset.es = el.textContent;
+    el.textContent = L[el.dataset.t] != null ? L[el.dataset.t] : el.dataset.es;
+  });
+  $('#q').placeholder = tx('buscar', 'Buscar país o tema');
+  const n = $('#notaL');
+  n.hidden = LENG === 'es';
+  n.textContent = (L._sin_revisar ? 'Borrador hecho con IA, sin revisar por hablantes: puede tener errores. ' : '') +
+    tx('solo', 'Los mercados, los titulares, la metodología y la lista de lectura están en español o en su idioma original.');
+}
+function lengua(c) {
+  LENG = LENGUAS[c] ? c : 'es';
+  L = LENGUAS[LENG] || {};
+  LOC = L._loc || 'es-MX';
+  try { localStorage.setItem('fdm-lengua', LENG); } catch (e) {}
+  $('#lengua').value = LENG;
+  fijos();
+}
+$('#lengua').onchange = e => { lengua(e.target.value); arranca(); };
+
+(async () => {
+  try {
+    const r = await fetch('lenguas.json');
+    if (r.ok) LENGUAS = await r.json();
+  } catch (e) {}
+  const sel = $('#lengua');
+  Object.keys(LENGUAS).forEach(c => {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = LENGUAS[c]._nombre + (LENGUAS[c]._sin_revisar ? ' (borrador)' : '');
+    sel.appendChild(o);
+  });
+  let c = 'es';
+  try { c = localStorage.getItem('fdm-lengua') || 'es'; } catch (e) {}
+  lengua(c);
+  arranca();
 })();
 </script>
 </body>

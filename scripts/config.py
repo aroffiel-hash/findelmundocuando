@@ -202,3 +202,150 @@ SIN_MERCADO = []
 MODELO = 'openai/gpt-4.1'
 LOTE = 6
 MAX_LLAMADAS = 4
+
+
+# ---------- Titulares (la tira de noticias) ----------
+# Fuentes RSS. Quita o agrega líneas; el nombre es el que se ve en la tira.
+FUENTES_TITULARES = [
+    ('La Jornada', 'https://www.jornada.com.mx/rss/mundo.xml?v=1'),
+    ('teleSUR', 'https://www.telesurtv.net/feed/'),
+    ('Democracy Now!', 'https://www.democracynow.org/democracynow.rss'),  # en inglés; el RSS en español (/es/democracynow.rss) va con días de retraso
+    ('BBC Mundo', 'https://feeds.bbci.co.uk/mundo/rss.xml'),
+    ('Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'),
+    ('Middle East Eye', 'https://www.middleeasteye.net/rss'),
+    ('Africanews', 'https://www.africanews.com/feed/rss'),
+]
+TITULARES_HORAS = 48        # antigüedad máxima de un titular
+TITULARES_POR_FUENTE = 3
+TITULARES_MAX = 18
+
+# Un titular entra si menciona un país del tablero (que no sea solo EE.UU.) o uno de estos temas.
+TITULARES_TEMAS = ['nuclear', 'nucleares', 'atomic', 'atómica', 'atómico', 'atómicas', 'missile', 'missiles', 'misil',
+                   'misiles', 'genocide', 'genocidio', 'ceasefire', 'alto el fuego',
+                   'cese al fuego', 'airstrike', 'airstrikes', 'bombardeo', 'bombardeos',
+                   'coup', 'golpe de estado', 'famine', 'hambruna', 'world war',
+                   'guerra mundial', 'sanctions', 'sanciones', 'invasion', 'invasión',
+                   'pandemic', 'pandemia']
+# Y nunca entra si trae una de estas palabras.
+TITULARES_VETO = ['football', 'soccer', 'cup', 'league', 'fútbol', 'futbol', 'world cup', 'copa mundial',
+                  'copa del mundo', 'champions', 'premier league', 'nba', 'nfl', 'mlb', 'f1',
+                  'fórmula 1', 'tennis', 'tenis', 'cricket', 'olympics', 'juegos olímpicos',
+                  'oscars', 'academy awards', 'premios óscar', 'premios oscar', 'grammy',
+                  'netflix', 'box office', 'taquilla', 'movie', 'film', 'película',
+                  'celebrity', 'cantante', 'singer', 'grand theft auto', 'video game',
+                  'videojuego', 'horóscopo']
+IGNORAR_ES = ['nuevo méxico', 'golfo de méxico', 'grandes lagos']
+
+# Palabras en español para reconocer países en titulares (el nombre del país ya cuenta).
+CLAVES_ES = {
+    '364': 'iraní|iraníes|teherán', '376': 'israelí|israelíes',
+    '275': 'palestino|palestina|palestinos|palestinas|cisjordania|hamás',
+    '422': 'libanés|libanesa|hezbolá', '760': 'sirio|siria|sirios|damasco',
+    '887': 'yemení|hutí|hutíes', '368': 'iraquí|iraquíes|bagdad',
+    '682': 'saudí|saudita|saudíes|riad', '792': 'turco|turca|turcos',
+    '643': 'ruso|rusa|rusos|rusas|moscú', '804': 'ucraniano|ucraniana|ucranianos|kiev',
+    '276': 'alemán|alemana', '250': 'francés|francesa', '826': 'británico|británica|londres',
+    '156': 'chino|china|chinos|pekín', '158': 'taiwanés|taiwanesa',
+    '408': 'norcoreano|norcoreana|pionyang', '410': 'surcoreano|surcoreana|seúl',
+    '392': 'japonés|japonesa|tokio', '586': 'pakistaní|paquistaní|paquistán',
+    '004': 'afgano|afgana|afganos|talibán|talibanes',
+    '729': 'sudanés|sudanesa|jartum', '231': 'etíope', '706': 'somalí',
+    '180': 'congoleño|congoleña|república democrática del congo',
+    '566': 'nigeriano|nigeriana', '434': 'libio', '818': 'egipcio|egipcia|el cairo',
+    '710': 'sudafricano|sudafricana', '484': 'mexicano|mexicana|mexicanos',
+    '862': 'venezolano|venezolana|venezolanos', '192': 'cubano|cubana|cubanos|la habana',
+    '170': 'colombiano|colombiana|bogotá|petro', '076': 'brasileño|brasileña',
+    '032': 'argentino|argentina|argentinos', '332': 'haitiano|haitiana|haitianos',
+    '218': 'ecuatoriano|ecuatoriana', '604': 'peruano|peruana', '152': 'chileno|chilena',
+    '068': 'boliviano|boliviana', '558': 'nicaragüense', '340': 'hondureño|hondureña',
+    '320': 'guatemalteco|guatemalteca', '222': 'salvadoreño|salvadoreña',
+    '840': 'estadounidense|estadounidenses|ee.uu.|ee. uu.|casa blanca|pentágono|washington',
+}
+
+
+# ---------- Cuotas destacadas ----------
+# Dos grupos: política del Sur global (mercados que solo nombran países del Sur) y política
+# exterior del Norte global (un país del Norte junto a otro país). El Norte sigue la lista de
+# economías desarrolladas de la UNCTAD: Norteamérica, Europa, Israel, Japón, Corea del Sur,
+# Australia. Todo país que no esté aquí cuenta como Sur.
+NORTE_GLOBAL = [
+    '840', '124', '304',                                    # Estados Unidos, Canadá, Groenlandia
+    '643', '804', '112', '616', '276', '250', '826', '348',  # Rusia, Ucrania, Bielorrusia, Polonia, Alemania, Francia, Reino Unido, Hungría
+    '498', '688', '233', '428', '440', '246', '208',         # Moldavia, Serbia, Estonia, Letonia, Lituania, Finlandia, Dinamarca
+    '376', '392', '410', '036',                             # Israel, Japón, Corea del Sur, Australia
+]
+DESTACADAS_POR_GRUPO = 4
+
+
+# ---------- Lista de lectura ----------
+# (autor, título, año de la primera edición, una línea de por qué)
+LECTURAS = [
+    ('Clásicos anticoloniales', [
+        ('C. L. R. James', 'Los jacobinos negros', 1938,
+         'La Revolución haitiana: personas esclavizadas que vencieron a Francia.'),
+        ('Aimé Césaire', 'Discurso sobre el colonialismo', 1950,
+         'Corto y feroz. Sostiene que el colonialismo también embrutece a quien coloniza.'),
+        ('Frantz Fanon', 'Piel negra, máscaras blancas', 1952,
+         'Qué le hace el racismo colonial a la cabeza de quien lo vive.'),
+        ('Albert Memmi', 'Retrato del colonizado', 1957,
+         'Los dos lados de la relación colonial, vistos desde Túnez.'),
+        ('Frantz Fanon', 'Los condenados de la tierra', 1961,
+         'Violencia colonial y descolonización, escrito durante la guerra de Argelia.'),
+        ('Kwame Nkrumah', 'Neocolonialismo: última etapa del imperialismo', 1965,
+         'Cómo se sigue mandando sobre un país independiente a través de su economía.'),
+    ]),
+    ('El saqueo y sus cuentas', [
+        ('Eric Williams', 'Capitalismo y esclavitud', 1944,
+         'Sostiene que la esclavitud del Caribe ayudó a financiar la industria británica.'),
+        ('Eduardo Galeano', 'Las venas abiertas de América Latina', 1971,
+         'Cinco siglos de extracción en América Latina, escrito para leerse de corrido.'),
+        ('Walter Rodney', 'De cómo Europa subdesarrolló a África', 1972,
+         'El atraso de África como resultado de la trata y el colonialismo, no como punto de partida.'),
+        ('Ruy Mauro Marini', 'Dialéctica de la dependencia', 1973,
+         'Teoría de la dependencia: por qué la periferia no «alcanza» al centro.'),
+        ('Samir Amin', 'El eurocentrismo', 1988,
+         'Contra la idea de que la historia de Europa es la medida de todas las demás.'),
+        ('Mike Davis', 'Los holocaustos de la era victoriana tardía', 2001,
+         'Las hambrunas de fines del siglo XIX en India, China y Brasil, y el papel de los imperios.'),
+    ]),
+    ('Teoría poscolonial y decolonial', [
+        ('Edward W. Said', 'Orientalismo', 1978,
+         'Cómo Occidente construyó un «Oriente» a la medida de su dominio.'),
+        ('Ngũgĩ wa Thiong’o', 'Descolonizar la mente', 1986,
+         'La lengua como campo de batalla: por qué dejó de escribir en inglés.'),
+        ('Gayatri Chakravorty Spivak', '¿Puede hablar el subalterno?', 1988,
+         'Quién habla por quién, y qué voces quedan fuera incluso de la crítica.'),
+        ('Dipesh Chakrabarty', 'Al margen de Europa', 2000,
+         'Pensar la historia sin poner a Europa como modelo universal.'),
+        ('Aníbal Quijano', 'Colonialidad del poder, eurocentrismo y América Latina', 2000,
+         'La raza como forma de clasificar al mundo que sobrevivió al fin de las colonias.'),
+        ('Achille Mbembe', 'Necropolítica', 2003,
+         'El poder entendido como decidir quién puede vivir y quién debe morir.'),
+        ('Silvia Rivera Cusicanqui', 'Ch’ixinakax utxiwa', 2010,
+         'Descolonizar como práctica y no solo como discurso académico, desde Bolivia.'),
+    ]),
+    ('México y América Latina', [
+        ('Pablo González Casanova', 'Sociología de la explotación', 1969,
+         'Incluye su idea del colonialismo interno: la colonia que sigue dentro del país.'),
+        ('Guillermo Bonfil Batalla', 'México profundo', 1987,
+         'El México de raíz mesoamericana, negado por el proyecto nacional.'),
+        ('Enrique Dussel', '1492: El encubrimiento del Otro', 1992,
+         'Sostiene que la modernidad europea empieza con la conquista de América.'),
+        ('Arturo Escobar', 'La invención del Tercer Mundo', 1995,
+         'El «desarrollo» como discurso que fabricó al Tercer Mundo.'),
+    ]),
+    ('El mundo que cubre este boletín', [
+        ('Mahmood Mamdani', 'Ciudadano y súbdito', 1996,
+         'La herencia del gobierno colonial en los Estados africanos de hoy.'),
+        ('Ilan Pappé', 'La limpieza étnica de Palestina', 2006,
+         'Sostiene, con archivos y testimonios, que la expulsión de 1948 fue planeada.'),
+        ('Vijay Prashad', 'Las naciones oscuras', 2007,
+         'El Tercer Mundo como proyecto político, de Bandung a su derrota.'),
+        ('Daniel Immerwahr', 'Cómo ocultar un imperio', 2019,
+         'Los territorios y las bases de Estados Unidos que no salen en su mapa.'),
+        ('Vincent Bevins', 'El método Yakarta', 2020,
+         'Las matanzas anticomunistas de la Guerra Fría, de Indonesia a América Latina.'),
+        ('Rashid Khalidi', 'Palestina: cien años de colonialismo y resistencia', 2020,
+         'Un siglo de historia palestina contado por un historiador y su familia.'),
+    ]),
+]

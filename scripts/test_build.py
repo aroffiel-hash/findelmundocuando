@@ -39,5 +39,35 @@ class Listas(unittest.TestCase):
         self.assertEqual(B.sector_de('Will Trump sign the bill?', ['840']), 'eeuu')
 
 
+class Titulares(unittest.TestCase):
+    def test_paises_en_espanol(self):
+        self.assertEqual(B.paises_titular('Israel bombardea el sur de Líbano'), ['376', '422'])
+        self.assertEqual(B.paises_titular('Ataque iraní contra una base'), ['364'])
+        self.assertEqual(B.paises_titular('Incendios en Nuevo México'), [])
+
+    def test_relevante(self):
+        self.assertIsNotNone(B.relevante('Rusia prueba un misil con capacidad nuclear'))
+        self.assertIsNotNone(B.relevante('Sudan ceasefire talks collapse'))
+        self.assertIsNone(B.relevante('El Real Madrid remonta y gana'))
+        self.assertIsNone(B.relevante('Trump firma una orden sobre vivienda'))
+        self.assertIsNone(B.relevante('Irán vence a Irak en el partido de fútbol'))
+        self.assertIsNone(B.relevante('Iraq bans Grand Theft Auto VI'))
+
+    def test_rss(self):
+        rss = ('<rss><channel><title>Canal</title><item><title><![CDATA[Uno &amp; dos]]></title>'
+               '<link>https://ejemplo.org/a</link><pubDate>Wed, 09 Dec 2026 10:00:00 GMT</pubDate></item>'
+               '<item><title>Sin enlace bueno</title><link>javascript:alert(1)</link></item>'
+               '</channel></rss>').encode('utf-8')
+        filas = B.leer_rss(rss)
+        self.assertEqual(len(filas), 1)
+        self.assertEqual(filas[0][0], 'Uno & dos')
+        self.assertEqual(filas[0][1], 'https://ejemplo.org/a')
+        self.assertEqual(filas[0][2].year, 2026)
+        atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Tres</title>'
+                '<link href="https://ejemplo.org/b"/><updated>2026-12-09T10:00:00Z</updated></entry></feed>'
+                ).encode('utf-8')
+        self.assertEqual(B.leer_rss(atom)[0][:2], ('Tres', 'https://ejemplo.org/b'))
+
+
 if __name__ == '__main__':
     unittest.main()
