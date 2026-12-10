@@ -10,9 +10,49 @@ ETIQUETAS_VETADAS = {'sports', 'esports', 'crypto', 'pop-culture', 'culture', 'e
 
 MIN_VOLUMEN = 10000            # dólares apostados mínimos por línea
 MAX_LINEAS_POR_EVENTO = 6
-MAX_EVENTOS_POR_SECTOR = 14
+MAX_EVENTOS_POR_SECTOR = 14   # de guerra y catástrofe
+MAX_PODER_POR_SECTOR = 6      # de quién manda
 MAX_PAGINAS = 4                # páginas de 100 eventos por etiqueta
 MIN_EVENTOS_PARA_PUBLICAR = 8  # con menos, se conserva el último dato bueno
+
+# ---------- De qué trata cada mercado ----------
+# Cada mercado cae en uno de tres tipos, según su título y sus preguntas (en inglés):
+#   catastrofe  guerra, armas, golpes, hambrunas, pandemias, crisis: lo que promete el encabezado
+#   poder       quién gobierna: salidas de líderes, elecciones nacionales
+#   ruido       todo lo demás (bancos centrales, precios de chips, política local): no se publica
+# Se revisa en este orden: catástrofe, ruido, poder. Lo que no cae en ninguna lista es ruido.
+CLAVES_CATASTROFE = [
+    'war', 'wars', 'world war', 'civil war', 'invade', 'invades', 'invaded', 'invasion',
+    'strike', 'strikes', 'airstrike', 'airstrikes', 'attack', 'attacks', 'bomb', 'bombs',
+    'bombing', 'military', 'clash', 'clashes', 'troops', 'ceasefire', 'truce', 'peace deal',
+    'peace agreement', 'diplomatic meeting', 'nuclear', 'nuke', 'nukes', 'missile', 'missiles',
+    'icbm', 'warhead', 'capture', 'captures', 'captured', 'enter', 'enters', 'blockade',
+    'blockades', 'annex', 'annexes', 'no longer under', 'strait', 'canal', 'coup', 'regime',
+    'martial law', 'genocide', 'famine', 'pandemic', 'epidemic', 'outbreak', 'bird flu', 'h5n1',
+    'earthquake', 'hurricane', 'tsunami', 'volcano', 'recession', 'depression', 'default',
+    'defaults', 'financial crisis', 'crude oil', 'hostage', 'hostages', 'assassinated',
+    'assassination', 'terrorist', 'expel', 'embargo', 'sanctions', 'drone', 'drones', 'nato',
+    'doomsday', 'extinction',
+]
+CLAVES_RUIDO = [
+    'governor', 'mayor', 'mayoral', 'congress election', 'senate', 'house of representatives',
+    'primary', 'local elections', 'odds leader', 'runner-up', 'ceo', 'ceos', 'standing committee', 'decision in', 'rate cut',
+    'rate cuts', 'interest rate', 'interest rates', 'fed decision', 'fed decisions', 'inflation',
+    'gdp', 'mortgage', 'national debt', 'taxes', 'rental price', 'valuation', 'ipo', 'market cap',
+    'ai model', 'best ai', 'millennium', 'revenue', 'acquired', 'rename', 'bank of',
+    'reserve bank', 'central bank', 'national bank', 'ecb',
+]
+CLAVES_PODER = [
+    'out as', 'out by', 'out before', 'out of power', 'out in', 'resign', 'resigns',
+    'resignation', 'impeach', 'impeached', 'impeachment', 'removed from office', 'election',
+    'elections', 'presidential', 'president', 'prime minister', 'supreme leader',
+    'general secretary', 'chancellor', 'leader', 'government formed', 'coalition', 'referendum',
+    'successor', 'custody', 'arrested', 'prison', 'exile', 'return to', 'extradited',
+]
+# Frases que se borran antes de clasificar, porque suenan a catástrofe y no lo son.
+IGNORAR_TIPO = ['enter the race', 'enters the race', 'enter the primary', 'price war',
+                'star wars', 'culture war', 'war of words', 'nuclear option', 'nuclear family',
+                'strike down', 'strikes down', 'military companies', 'crude oil production']
 
 # Tus listas (slugs de polymarket.com/event/<slug>)
 FIJADOS = []        # siempre visibles
@@ -41,6 +81,7 @@ TEMAS_ALTOS = [
 ]
 # Temas que aplican si no hay un país (distinto de EE.UU.) en el texto.
 TEMAS = [
+    ('europa', ['nato']),
     ('ia', ['ai', 'agi', 'artificial intelligence', 'superintelligence', 'openai', 'anthropic']),
     ('pandemias', ['pandemic', 'bird flu', 'h5n1', 'outbreak', 'virus', 'measles', 'hurricane',
                    'earthquake', 'climate', 'hottest year', 'famine', 'wildfire', 'wildfires',
@@ -48,7 +89,7 @@ TEMAS = [
     ('economia', ['fed', 'federal reserve', 'interest rate', 'interest rates', 'rate cut',
                   'recession', 'inflation', 'cpi', 'oil', 'crude', 'brent', 'wti', 'opec',
                   'tariff', 'tariffs', 'gdp', 'gold', 'wheat', 'food prices', 'debt ceiling',
-                  'unemployment', 'default']),
+                  'unemployment', 'default', 'defaults', 'debt']),
 ]
 
 # Frases que se borran antes de buscar países.
@@ -67,7 +108,7 @@ PAISES = dict([
     P('275', 'Palestina', 'PSE', 'asia-occidental', 'palestine|palestinian|palestinians|gaza|west bank|hamas|rafah'),
     P('422', 'Líbano', 'LBN', 'asia-occidental', 'lebanon|lebanese|hezbollah|beirut'),
     P('760', 'Siria', 'SYR', 'asia-occidental', 'syria|syrian|damascus'),
-    P('887', 'Yemen', 'YEM', 'asia-occidental', 'yemen|yemeni|houthi|houthis'),
+    P('887', 'Yemen', 'YEM', 'asia-occidental', 'yemen|yemeni|houthi|houthis|bab el-mandeb|red sea|aden'),
     P('368', 'Irak', 'IRQ', 'asia-occidental', 'iraq|iraqi|baghdad'),
     P('682', 'Arabia Saudita', 'SAU', 'asia-occidental', 'saudi arabia|saudi|riyadh'),
     P('634', 'Catar', 'QAT', 'asia-occidental', 'qatar|qatari|doha'),
@@ -79,7 +120,7 @@ PAISES = dict([
     P('051', 'Armenia', 'ARM', 'asia-occidental', 'armenia|armenian'),
     P('031', 'Azerbaiyán', 'AZE', 'asia-occidental', 'azerbaijan|azerbaijani|baku'),
     P('643', 'Rusia', 'RUS', 'europa', 'russia|russian|russians|putin|kremlin|moscow'),
-    P('804', 'Ucrania', 'UKR', 'europa', 'ukraine|ukrainian|ukrainians|zelensky|zelenskyy|kyiv|crimea|donbas'),
+    P('804', 'Ucrania', 'UKR', 'europa', 'ukraine|ukrainian|ukrainians|zelensky|zelenskyy|kyiv|crimea|crimean|donbas'),
     P('112', 'Bielorrusia', 'BLR', 'europa', 'belarus|belarusian|lukashenko'),
     P('616', 'Polonia', 'POL', 'europa', 'poland|polish'),
     P('276', 'Alemania', 'DEU', 'europa', 'germany|german'),
@@ -200,6 +241,8 @@ SIN_MERCADO = []
 
 # Modelo de GitHub Models para los textos. Si falla, el tablero sale con el texto original.
 MODELO = 'openai/gpt-4.1'
+# Respaldo si GitHub Models falla: Groq, con el secreto GROQ_API_KEY del repositorio.
+MODELO_GROQ = 'llama-3.3-70b-versatile'
 LOTE = 6
 MAX_LLAMADAS = 4
 

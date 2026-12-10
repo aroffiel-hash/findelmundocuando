@@ -163,6 +163,39 @@ def paises_de(texto):
     return [n for n, _ in sorted(hallados.items(), key=lambda kv: kv[1])]
 
 
+def tipo_de(texto):
+    """'catastrofe', 'poder' o 'ruido', según las listas de config."""
+    t = texto.lower()
+    for frase in C.IGNORAR_TIPO:
+        t = t.replace(frase, ' ')
+    if tiene(t, C.CLAVES_CATASTROFE):
+        return 'catastrofe'
+    if tiene(t, C.CLAVES_RUIDO):
+        return 'ruido'
+    if tiene(t, C.CLAVES_PODER):
+        return 'poder'
+    return 'ruido'
+
+
+MESES = dict(january='enero', february='febrero', march='marzo', april='abril', may='mayo',
+             june='junio', july='julio', august='agosto', september='septiembre',
+             october='octubre', november='noviembre', december='diciembre')
+_RX_DIA = re.compile(r'^(?:by |before |on )?(' + '|'.join(MESES) + r') (\d{1,2})(?:st|nd|rd|th)?(?:,? (\d{4}))?$', re.I)
+_RX_MES = re.compile(r'^(?:by |before |in )?(' + '|'.join(MESES) + r') (\d{4})$', re.I)
+
+
+def fecha_es(etiqueta):
+    """'January 31, 2027' -> '31 de enero de 2027'. Si no es una fecha, cadena vacía."""
+    t = (etiqueta or '').strip()
+    m = _RX_DIA.match(t)
+    if m:
+        return '%d de %s' % (int(m.group(2)), MESES[m.group(1).lower()]) + (' de ' + m.group(3) if m.group(3) else '')
+    m = _RX_MES.match(t)
+    if m:
+        return '%s de %s' % (MESES[m.group(1).lower()], m.group(2))
+    return ''
+
+
 def sector_de(texto, paises):
     t = texto.lower()
     for sid, claves in C.TEMAS_ALTOS:
@@ -224,9 +257,10 @@ def linea_de(m, minimo):
     p = precio(m)
     if p is None:
         return None
+    etiqueta = (m.get('groupItemTitle') or '').strip()
     return dict(
         id=str(m.get('id')), pregunta=(m.get('question') or '').strip(),
-        etiqueta=(m.get('groupItemTitle') or '').strip(), etiqueta_es='',
+        etiqueta=etiqueta, etiqueta_es=fecha_es(etiqueta),
         p=round(p, 4), momio=momio(p),
         d1=round(num(m.get('oneDayPriceChange')) * 100, 1),
         d7=round(num(m.get('oneWeekPriceChange')) * 100, 1),
@@ -258,13 +292,16 @@ def evento_de(e):
     texto = titulo + ' ' + ' '.join(l['pregunta'] for l in lineas)
     paises = paises_de(texto)
     sector = C.REUBICADOS.get(slug) or sector_de(texto, paises)
+    tipo = tipo_de(texto)
+    if fijado and tipo == 'ruido':
+        tipo = 'catastrofe'
     sub = next((C.PAISES[n]['sub'] for n in paises if C.PAISES[n]['sub']), '')
     letra = (e.get('description') or '').strip()
     if not letra:
         letra = next(((m.get('description') or '').strip() for m in (e.get('markets') or [])
                       if isinstance(m, dict) and m.get('description')), '')
     return dict(
-        id=str(e.get('id')), slug=slug, titulo_en=titulo, titulo='', sector=sector,
+        id=str(e.get('id')), slug=slug, titulo_en=titulo, titulo='', sector=sector, tipo=tipo,
         paises=paises, subregion=sub,
         vol=round(num(e.get('volume')) or sum(l['vol'] for l in lineas)),
         vol24=round(num(e.get('volume24hr')) or sum(l['vol24'] for l in lineas)),
@@ -444,27 +481,52 @@ def limpio(texto, fuente, tope=320):
     return t
 
 
+def proveedores():
+    """Servicios que redactan los textos, en orden de preferencia."""
+    lista = []
+    if os.environ.get('GITHUB_TOKEN'):
+        lista.append(('GitHub Models', 'https://models.github.ai/inference/chat/completions',
+                      C.MODELO, os.environ['GITHUB_TOKEN'],
+                      {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}))
+    if os.environ.get('GROQ_API_KEY'):
+        lista.append(('Groq', 'https://api.groq.com/openai/v1/chat/completions',
+                      C.MODELO_GROQ, os.environ['GROQ_API_KEY'], {}))
+    return lista
+
+
+def redacta(proveedor, entrada):
+    _, url, modelo, token, extra = proveedor
+    cuerpo = json.dumps(dict(model=modelo, temperature=0.2, messages=[
+        dict(role='system', content=SISTEMA),
+        dict(role='user', content=json.dumps(entrada, ensure_ascii=False))])).encode('utf-8')
+    cabeceras = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
+    cabeceras.update(extra)
+    d = pedir(url, cuerpo, cabeceras, 120)
+    crudo = d['choices'][0]['message']['content']
+    return json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
+
+
 def textos(eventos, cache):
-    token = os.environ.get('GITHUB_TOKEN')
-    pendientes = [e for e in eventos if clave_de(e) not in cache]
-    if not token or not pendientes:
+    """Pide los textos que faltan. Una 'semilla' (solo título) también cuenta como faltante."""
+    vivos = proveedores()
+    pendientes = [e for e in eventos if cache.get(clave_de(e), {'semilla': True}).get('semilla')]
+    if not vivos or not pendientes:
         return
+    pendientes.sort(key=lambda e: (e['tipo'] != 'catastrofe', -e['vol24']))
     pendientes = pendientes[:C.LOTE * C.MAX_LLAMADAS]
     for i in range(0, len(pendientes), C.LOTE):
         lote = pendientes[i:i + C.LOTE]
         entrada = [dict(id=e['id'], titulo=e['titulo_en'], reglas=e['letra'][:700],
                         lineas=[dict(id=l['id'], texto=l['etiqueta'] or l['pregunta'])
                                 for l in e['lineas']]) for e in lote]
-        cuerpo = json.dumps(dict(model=C.MODELO, temperature=0.2, messages=[
-            dict(role='system', content=SISTEMA),
-            dict(role='user', content=json.dumps(entrada, ensure_ascii=False))])).encode('utf-8')
-        try:
-            d = pedir('https://models.github.ai/inference/chat/completions', cuerpo,
-                      {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}, 120)
-            crudo = d['choices'][0]['message']['content']
-            obj = json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
-        except Exception as err:
-            AVISOS.append('Textos sin generar: %s' % err)
+        obj = None
+        while vivos and obj is None:
+            try:
+                obj = redacta(vivos[0], entrada)
+            except Exception as err:
+                AVISOS.append('Textos sin generar con %s: %s' % (vivos[0][0], err))
+                vivos.pop(0)
+        if obj is None:
             return
         por_id = {e['id']: e for e in lote}
         for item in obj.get('eventos') or []:
@@ -475,8 +537,9 @@ def textos(eventos, cache):
                 l['pregunta'] + ' ' + l['etiqueta'] for l in ev['lineas'])
             pol = item.get('polaridad')
             lin = item.get('lineas') if isinstance(item.get('lineas'), dict) else {}
+            previo = cache.get(clave_de(ev)) or {}
             cache[clave_de(ev)] = dict(
-                titulo=limpio(item.get('titulo'), fuente, 110),
+                titulo=limpio(item.get('titulo'), fuente, 110) or previo.get('titulo', ''),
                 cuenta_si=limpio(item.get('cuenta_si'), fuente),
                 importa=limpio(item.get('importa'), fuente),
                 polaridad=pol if pol in ('escalada', 'distension', 'neutro') else 'neutro',
@@ -486,18 +549,20 @@ def textos(eventos, cache):
 
 
 def aplica_textos(eventos, cache):
+    """Pone los textos en español. data/titulos.json (escrito a mano) manda sobre el modelo."""
+    manual = carga(DATOS / 'titulos.json')
     usado = {}
     for ev in eventos:
-        t = cache.get(clave_de(ev))
-        if not t:
-            continue
-        usado[clave_de(ev)] = t
-        ev['titulo'] = t.get('titulo') or ''
-        ev['cuenta_si'] = t.get('cuenta_si') or ''
-        ev['importa'] = t.get('importa') or ''
-        ev['polaridad'] = t.get('polaridad') or ''
-        for l in ev['lineas']:
-            l['etiqueta_es'] = (t.get('lineas') or {}).get(l['id'], '')
+        t = cache.get(clave_de(ev)) or {}
+        m = manual.get(ev['titulo_en']) or {}
+        if t:
+            usado[clave_de(ev)] = t
+            ev['cuenta_si'] = t.get('cuenta_si') or ''
+            ev['importa'] = t.get('importa') or ''
+            for l in ev['lineas']:
+                l['etiqueta_es'] = (t.get('lineas') or {}).get(l['id']) or l['etiqueta_es']
+        ev['titulo'] = m.get('titulo') or t.get('titulo') or ''
+        ev['polaridad'] = m.get('polaridad') or t.get('polaridad') or ''
     return usado
 
 
@@ -519,15 +584,19 @@ def main():
         for e in eventos_de(slug):
             if isinstance(e, dict) and e.get('id') is not None:
                 crudos.setdefault(str(e['id']), e)
-    todos = [x for x in (evento_de(e) for e in crudos.values()) if x]
+    validos = [x for x in (evento_de(e) for e in crudos.values()) if x]
+    ruido = [x for x in validos if x['tipo'] == 'ruido']
+    todos = [x for x in validos if x['tipo'] != 'ruido']
     por_sector = {}
     for ev in todos:
         por_sector.setdefault(ev['sector'], []).append(ev)
     eventos = []
     for sid, _ in C.SECTORES:
         grupo = sorted(por_sector.get(sid, []), key=lambda v: (not v['fijado'], -v['vol24'], -v['vol']))
-        eventos += grupo[:C.MAX_EVENTOS_POR_SECTOR]
-    print('Eventos: %d crudos, %d válidos, %d publicados' % (len(crudos), len(todos), len(eventos)))
+        eventos += [v for v in grupo if v['tipo'] == 'catastrofe'][:C.MAX_EVENTOS_POR_SECTOR]
+        eventos += [v for v in grupo if v['tipo'] == 'poder'][:C.MAX_PODER_POR_SECTOR]
+    print('Eventos: %d crudos, %d válidos, %d fuera por tema, %d publicados' %
+          (len(crudos), len(validos), len(ruido), len(eventos)))
 
     previo = sitio_url()
     if len(eventos) < C.MIN_EVENTOS_PARA_PUBLICAR:
@@ -555,10 +624,15 @@ def main():
     print('Titulares:')
     noticias = titulares({n for n, p in paises.items() if p['n']})
 
+    cat = [e for e in eventos if e['tipo'] == 'catastrofe']
+    pod = [e for e in eventos if e['tipo'] == 'poder']
     salida = dict(
         version=2, generado=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        pozo=dict(total=sum(e['vol'] for e in eventos), d24=sum(e['vol24'] for e in eventos),
-                  eventos=len(eventos), lineas=sum(len(e['lineas']) for e in eventos)),
+        pozo=dict(total=sum(e['vol'] for e in cat), d24=sum(e['vol24'] for e in cat),
+                  eventos=len(cat), lineas=sum(len(e['lineas']) for e in cat),
+                  poder=dict(total=sum(e['vol'] for e in pod), d24=sum(e['vol24'] for e in pod),
+                             eventos=len(pod)),
+                  fuera=dict(eventos=len(ruido), total=sum(e['vol'] for e in ruido))),
         sectores=[dict(id=s, nombre=n) for s, n in C.SECTORES],
         eventos=eventos, paises=paises, reloj=C.RELOJ, arsenales=C.ARSENALES,
         mientras_tanto=mientras_tanto(), sin_mercado=C.SIN_MERCADO, titulares=noticias,

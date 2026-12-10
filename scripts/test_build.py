@@ -39,6 +39,32 @@ class Listas(unittest.TestCase):
         self.assertEqual(B.sector_de('Will Trump sign the bill?', ['840']), 'eeuu')
 
 
+class Tipos(unittest.TestCase):
+    def test_catastrofe(self):
+        for q in ('Will the U.S. invade Iran before 2027?', 'Sudan civil war ceasefire by...?',
+                  'Russia nuclear test by...?', 'New pandemic in 2026?', 'US recession by end of 2026?',
+                  'Kharg Island no longer under Iranian control by...?', 'Cuban regime falls by...?'):
+            self.assertEqual(B.tipo_de(q), 'catastrofe', q)
+
+    def test_poder(self):
+        for q in ('Putin out as President of Russia by...?', 'Next French Presidential Election',
+                  'Prime Minister of Israel after the next election?', 'Nigerian Presidential Election Winner'):
+            self.assertEqual(B.tipo_de(q), 'poder', q)
+
+    def test_ruido(self):
+        for q in ('Fed Decision in January?', 'H100 average rental price in January 2027?',
+                  'Bauchi, Nigeria Governor Election Winner', 'Which company has best AI model end of 2026?',
+                  'Next Israeli Minister of Interior?', 'French presidential odds leader on December 31?',
+                  'Will Trump rename an ocean by...?', 'Will Jane Doe enter the race by June?'):
+            self.assertEqual(B.tipo_de(q), 'ruido', q)
+
+    def test_fechas(self):
+        self.assertEqual(B.fecha_es('January 31, 2027'), '31 de enero de 2027')
+        self.assertEqual(B.fecha_es('December 11'), '11 de diciembre')
+        self.assertEqual(B.fecha_es('June 2027'), 'junio de 2027')
+        self.assertEqual(B.fecha_es('Gadi Eisenkot'), '')
+
+
 class Titulares(unittest.TestCase):
     def test_paises_en_espanol(self):
         self.assertEqual(B.paises_titular('Israel bombardea el sur de Líbano'), ['376', '422'])

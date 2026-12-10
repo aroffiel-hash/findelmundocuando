@@ -50,7 +50,7 @@ button:hover,button.on{background:var(--ne);color:var(--am)}
 .chip.esc{background:var(--ro);border-color:var(--ro);color:#fff}
 .chip.dis{background:var(--ne);color:var(--pa)}
 .chip.nv{background:var(--am)}
-.ln{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--li)}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto 54px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--li)}
 .ln .lt{font-size:14px}
 .ln .od{font:700 26px/1 "Barlow Condensed",Impact,sans-serif;text-align:end}
 .ln .pr{font-weight:600;text-align:end}
@@ -111,8 +111,34 @@ button:disabled:hover{background:var(--pa);color:var(--ne)}
 .dq .ba{height:5px;background:var(--li)}
 .dq .ba i{display:block;height:5px;background:var(--ne)}
 .lect h4{font:700 15px/1.2 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:12px 0 2px;color:var(--ne)}
+.ln .fr{font:700 22px/1 "Barlow Condensed",Impact,sans-serif;text-align:end;white-space:nowrap}
+.vb{font-size:11px;font-weight:700;text-transform:uppercase;border:1.5px solid var(--ne);padding:0 5px;color:var(--ne);background:#fbf9f1;white-space:nowrap}
+.vb.a{background:var(--am)}
+.vb.n{background:var(--ne);color:var(--pa);border-color:var(--pa)}
+.ia{position:relative;width:84px;aspect-ratio:1;flex:none;--v:#cfc8b2;--l:var(--ro);background-image:radial-gradient(circle,var(--v) 0 38%,transparent 42%);background-size:10% 10%}
+.ia i{position:absolute;inset:0;background-image:radial-gradient(circle,var(--l) 0 38%,transparent 42%);background-size:10% 10%}
+.tipos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tipos button{font-size:15px;padding:8px 12px}
+.tipos .mo{font-size:12px;opacity:.7}
+.parte{border:2px solid var(--ne);background:var(--ne);color:var(--pa);margin-bottom:18px}
+.parte>h2{font:700 18px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;background:var(--am);color:var(--ne);margin:0;padding:8px 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.parte>h2 small{font:400 12px "IBM Plex Mono",ui-monospace,monospace;text-transform:none}
+.parte>p{margin:0;padding:8px 12px 0;font-size:12.5px;color:#bdb7a4}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc{display:flex;flex-direction:column;gap:6px;padding:12px;text-decoration:none;color:inherit;border-inline-start:1px solid #333}
+.pc:first-child{border-inline-start:0}
+.pc:hover{background:#1c1c1c}
+.pk{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--am);letter-spacing:.03em}
+.pq{font-size:16px;line-height:1.3}
+.pl{font-size:13px;color:#bdb7a4}
+.pf{display:flex;gap:12px;align-items:center;margin-top:4px}
+.pf .ia{--v:#3d3a33;--l:var(--am)}
+.pt{display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}
+.pn{font:700 30px/1 "Barlow Condensed",Impact,sans-serif;color:var(--am);white-space:nowrap}
+.pcm{font-size:12.5px;color:#bdb7a4}
+.pd{font-size:12px;color:#bdb7a4;margin-top:auto}
 footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;color:var(--gr)}
-@media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr)}.lado{order:-1}}
+@media(max-width:920px){.rejilla{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:minmax(0,1fr)}.pc{border-inline-start:0;border-top:1px solid #333}.pc:first-child{border-top:0}}
 @media(prefers-reduced-motion:reduce){.tira{white-space:normal}.tira div{animation:none;padding:7px 20px}}
 </style>
 </head>
@@ -137,6 +163,12 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
 
 <main class="rejilla">
   <div class="col">
+    <section class="parte" id="parte" hidden>
+      <h2><span data-t="parteT">Parte de hoy</span><small id="parteF"></small></h2>
+      <p data-t="parteP">Así lo cree quien apuesta; no es un pronóstico.</p>
+      <div class="pg" id="parteIn"></div>
+    </section>
+    <div class="tipos" id="tipos"></div>
     <div class="controles">
       <input id="q" type="search" placeholder="Buscar país o tema" aria-label="Buscar">
       <select id="plazo" aria-label="Plazo">
@@ -207,10 +239,10 @@ footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;font-size:13px;colo
   </details>
   <details><summary data-t="metT">Metodología y fuentes</summary>
     <p><b>De dónde salen los números.</b> De la API pública de Polymarket, un mercado de predicción donde se apuesta con dinero real. En cada ciclo se piden los eventos abiertos con estas etiquetas: <span id="mEt">geopolitics, world, economy y otras</span>. Se descartan los que traen etiquetas de deportes, criptomonedas o espectáculos.</p>
-    <p><b>Qué entra al tablero.</b> Solo preguntas de Sí o No con al menos <span id="mVol">$10 mil</span> apostados. De cada evento se muestran hasta <span id="mLin">6</span> líneas, las de más dinero, y de cada sector hasta <span id="mEv">14</span> eventos, los que más dinero movieron en 24 horas.</p>
-    <p><b>Probabilidad y momio.</b> La probabilidad es el punto medio entre la mejor oferta de compra y la mejor de venta. Si entre las dos hay más de 10 centavos, se usa el precio de la última operación. El momio sale de esa probabilidad. «Mercado delgado» quiere decir que esa diferencia pasa de 10 centavos o que hay menos de $1,000 de liquidez: ese número vale poco.</p>
+    <p><b>Qué entra al tablero.</b> Solo preguntas de Sí o No con al menos <span id="mVol">$10 mil</span> apostados. Cada mercado se clasifica por las palabras de su título: «guerra y catástrofe», «quién manda» o ninguna de las dos. Los que no caen en ninguna (bancos centrales, empresas de tecnología, política local) no se publican, y la cifra grande de arriba solo cuenta los de guerra y catástrofe. De cada evento se muestran hasta <span id="mLin">6</span> líneas, las de más dinero, y de cada sector hasta <span id="mEv">14</span> mercados de guerra y catástrofe y 6 de quién manda, los que más dinero movieron en 24 horas.</p>
+    <p><b>Probabilidad y momio.</b> La probabilidad es el punto medio entre la mejor oferta de compra y la mejor de venta. Si entre las dos hay más de 10 centavos, se usa el precio de la última operación. El momio sale de esa probabilidad. La frase «1 en 12» es esa misma probabilidad redondeada, y la etiqueta (improbable, un volado, probable) sale de rangos fijos. Nada de esto es un pronóstico: es lo que cree quien apuesta. «Mercado delgado» quiere decir que esa diferencia pasa de 10 centavos o que hay menos de $1,000 de liquidez: ese número vale poco.</p>
     <p><b>Sectores y países.</b> Se asignan por palabras clave en el título y las preguntas. Lo nuclear manda sobre el país; después decide el primer país mencionado que no sea Estados Unidos. Es un método burdo y a veces se equivoca.</p>
-    <p><b>Textos en español.</b> Los redacta un modelo de lenguaje (<span id="mMod">openai/gpt-4.1</span>, por GitHub Models) a partir de las reglas de cada mercado. También decide si un escenario es «escalada» o «distensión». Si un texto trae una cifra que no está en el original, se descarta. Se le pide decir «gobierno» y nunca «régimen», y «Asia Occidental» en lugar de «Medio Oriente».</p>
+    <p><b>Textos en español.</b> Los títulos de los mercados los tradujo un modelo y se corrigen a mano. Lo demás lo redacta un modelo de lenguaje (<span id="mMod">openai/gpt-4.1</span>, por GitHub Models) a partir de las reglas de cada mercado. También decide si un escenario es «escalada» o «distensión». Si un texto trae una cifra que no está en el original, se descarta. Se le pide decir «gobierno» y nunca «régimen», y «Asia Occidental» en lugar de «Medio Oriente».</p>
     <p><b>Titulares.</b> Vienen de los RSS de <span id="mFu">varios medios</span> y tienen menos de <span id="mHo">48</span> horas. Solo pasan los que mencionan un país del tablero o un tema de guerra o armas nucleares; el filtro es por palabras y deja pasar cosas que no vienen al caso. No se traducen ni se editan, y cada uno enlaza a su medio.</p>
     <p><b>Cuotas destacadas.</b> El Norte global son las economías que la UNCTAD clasifica como desarrolladas: Norteamérica, Europa (con Rusia y Ucrania), Israel, Japón, Corea del Sur y Australia. Todo lo demás cuenta como Sur. «Política del Sur global» son los mercados que solo nombran países del Sur; «política exterior del Norte global», los que nombran a un país del Norte junto con otro país.</p>
     <p><b>Lenguas.</b> Solo se traduce la interfaz. Portugués, árabe, farsi y chino los tradujo un modelo de lenguaje. Los de lenguas indígenas son borradores cortos, sin revisar por hablantes.</p>
@@ -240,7 +272,7 @@ const t = (k, es, v) => pon2(esc(L[k] != null ? L[k] : es), v);    // para HTML:
 const ISO2 = {};
 'IRN:IR,ISR:IL,PSE:PS,LBN:LB,SYR:SY,YEM:YE,IRQ:IQ,SAU:SA,QAT:QA,ARE:AE,TUR:TR,JOR:JO,KWT:KW,OMN:OM,ARM:AM,AZE:AZ,RUS:RU,UKR:UA,BLR:BY,POL:PL,DEU:DE,FRA:FR,GBR:GB,HUN:HU,MDA:MD,SRB:RS,EST:EE,LVA:LV,LTU:LT,FIN:FI,DNK:DK,CHN:CN,TWN:TW,PRK:KP,KOR:KR,JPN:JP,PHL:PH,MMR:MM,VNM:VN,THA:TH,KHM:KH,IDN:ID,IND:IN,PAK:PK,AFG:AF,BGD:BD,LKA:LK,NPL:NP,SDN:SD,SSD:SS,ETH:ET,ERI:ER,SOM:SO,COD:CD,RWA:RW,UGA:UG,BDI:BI,MLI:ML,NER:NE,BFA:BF,TCD:TD,NGA:NG,LBY:LY,EGY:EG,TUN:TN,DZA:DZ,MAR:MA,ESH:EH,ZAF:ZA,KEN:KE,MOZ:MZ,ZWE:ZW,CMR:CM,MEX:MX,VEN:VE,CUB:CU,COL:CO,BRA:BR,ARG:AR,HTI:HT,ECU:EC,PER:PE,CHL:CL,BOL:BO,NIC:NI,HND:HN,GTM:GT,SLV:SV,PAN:PA,GUY:GY,USA:US,CAN:CA,GRL:GL,AUS:AU'
   .split(',').forEach(p => { ISO2[p.slice(0, 3)] = p.slice(4); });
-const ST = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov' };
+const ST = { q: '', plazo: 0, orden: 'vol24', pais: null, rank: 'mov', tipo: 'catastrofe' };
 const PARA = [];
 let GEN = 0, MUNDO = null, SUR = true, HAY = false;
 
@@ -266,11 +298,43 @@ async function arranca() {
   if (yo !== GEN) return false;
   HAY = true;
   while (PARA.length) PARA.pop()();
-  const EV = D.eventos || [], PA = D.paises || {}, SE = D.sectores || [];
+  const TODOS = D.eventos || [], PA = D.paises || {}, SE = D.sectores || [];
+  const tipoDe = e => e.tipo || 'catastrofe';
+  const EV = TODOS.filter(e => ST.tipo === 'todo' || tipoDe(e) === ST.tipo);
   let nombres = null;
   try { if (L._loc) nombres = new Intl.DisplayNames([LOC], { type: 'region', fallback: 'none' }); } catch (e) {}
   const pais = n => { const p = PA[n]; if (!p) return n; return (nombres && ISO2[p.iso3] && nombres.of(ISO2[p.iso3])) || p.es; };
   const sec = s => tx('sec_' + s.id, s.nombre);
+
+  // --- la probabilidad dicha para quien no apuesta ---
+  const frec = p => {
+    if (p < 0.01) return tx('f_menos', 'menos de 1 en 100');
+    if (p > 0.99) return tx('f_mas', 'más de 99 de cada 100');
+    if (p < 0.15) {
+      let n = Math.round(1 / p);
+      if (n > 50) n = Math.round(n / 10) * 10; else if (n > 20) n = Math.round(n / 5) * 5;
+      return tx('f_1en', '1 en {n}', { n });
+    }
+    if (p <= 0.85) return tx('f_de10', '{x} de cada 10', { x: Math.round(p * 10) });
+    return tx('f_de100', '{x} de cada 100', { x: Math.round(p * 100) });
+  };
+  const verbo = p => {
+    const v = p < 0.03 ? ['v1', 'Casi imposible', ''] : p < 0.15 ? ['v2', 'Muy improbable', ''] : p < 0.4 ? ['v3', 'Improbable', ''] :
+      p <= 0.6 ? ['v4', 'Un volado', ' a'] : p < 0.85 ? ['v5', 'Probable', ' a'] : p < 0.97 ? ['v6', 'Muy probable', ' n'] : ['v7', 'Casi seguro', ' n'];
+    return '<span class="vb' + v[2] + '">' + t(v[0], v[1]) + '</span>';
+  };
+  const iconos = p => {
+    const n = Math.max(0, Math.min(100, Math.round(p * 100))), f = Math.floor(n / 10) * 10, r = (n % 10) * 10;
+    return '<span class="ia" role="img" aria-label="' + n + ' / 100"><i style="clip-path:polygon(0 0,100% 0,100% ' + f + '%,' + r + '% ' + f + '%,' + r + '% ' + (f + 10) + '%,0 ' + (f + 10) + '%)"></i></span>';
+  };
+  const COMP = [[0.5, 'como un volado'], [0.25, 'como que caigan dos águilas seguidas'], [1 / 6, 'como sacar un 6 con un dado'], [0.125, 'como tres águilas seguidas'],
+    [1 / 13, 'como sacar un as de la baraja'], [1 / 36, 'como sacar doble 6 con dos dados'], [1 / 54, 'como que salga tu carta a la primera en la Lotería']];
+  const compara = p => {
+    if (L._loc) return '';
+    let m = null;
+    COMP.forEach(x => { const d = Math.abs(p - x[0]) / x[0]; if (d <= 0.2 && (!m || d < m[0])) m = [d, x[1]]; });
+    return m ? m[1] : '';
+  };
   const LN = [];
   EV.forEach(e => (e.lineas || []).forEach(l => LN.push({ e, l })));
   const st = ST;
@@ -285,7 +349,8 @@ async function arranca() {
   if (horas > 12) { const v = $('#viejo'); v.hidden = false; v.textContent = tx('viejo', 'Atención: los datos tienen más de 12 horas. La actualización automática puede estar detenida.'); }
   const pz = D.pozo || {};
   $('#pozo').innerHTML = '<div class="gr">' + dinero(pz.total) + '</div>' +
-    '<p>' + tx('pozo', 'apostados sobre <b>{n}</b> escenarios de catástrofe. <b>{d}</b> solo en las últimas 24 horas.', { n: pz.eventos || 0, d: esc(dinero(pz.d24)) }) + '</p>' +
+    '<p>' + tx('pozo', 'apostados sobre <b>{n}</b> escenarios de guerra y catástrofe. <b>{d}</b> solo en las últimas 24 horas.', { n: pz.eventos || 0, d: esc(dinero(pz.d24)) }) + '</p>' +
+    (pz.poder && pz.fuera ? '<p style="font-size:13px;color:#bdb7a4">' + tx('pozo2', 'Aparte hay <b>{d}</b> apostados sobre quién manda, en <b>{n}</b> mercados. Quedan fuera <b>{m}</b> mercados de bancos centrales, tecnología y política local.', { d: esc(dinero(pz.poder.total)), n: pz.poder.eventos, m: pz.fuera.eventos }) + '</p>' : '') +
     '<p class="mo" style="font-size:13px;color:#F2C200">' + t('taxi', 'Desde que abriste esta página: ≈ {x} más (estimación)', { x: '<span id="taxi">$0</span>' }) + '</p>';
   const dl = n => dinero(n).replace('.0 ', ' ');
   $('#le1').textContent = tx('le1', 'menos de {x}', { x: dl(1e4) });
@@ -313,9 +378,9 @@ async function arranca() {
     const d = l.d1 || 0, ad = Math.abs(d);
     const sello = ad >= 2 ? '<span class="mv' + (ad >= 10 ? ' al' : '') + '">' + (d > 0 ? t('sube', 'SUBE {n} PTS', { n: ad.toFixed(0) }) : t('baja', 'BAJA {n} PTS', { n: ad.toFixed(0) })) + '</span>' : '';
     const sem = Math.abs(l.d7 || 0) >= 2 ? '<span>' + t('d7', '7 días: {n} pts', { n: '\u200e' + (l.d7 > 0 ? '+' : '') + l.d7.toFixed(0) }) + '</span>' : '';
-    return '<div class="ln"><div class="lt" dir="auto">' + esc(etq(e, l) || tx('si', 'Sí')) + '</div><div class="od">' + esc(l.momio) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
+    return '<div class="ln"><div class="lt" dir="auto">' + esc(etq(e, l) || tx('si', 'Sí')) + '</div><div class="fr">' + esc(frec(l.p)) + '</div><div class="pr mo">' + pct(l.p) + '</div>' +
       '<div class="ba"><i style="width:' + Math.max(1, Math.round(l.p * 100)) + '%"></i></div>' +
-      '<div class="pie">' + sello + sem + '<span>' + t('gana', '$100 al «Sí» ganan ${x}', { x: gana(l.p) }) + '</span>' + (l.delgado ? '<span>' + t('delgado', 'mercado delgado') + '</span>' : '') + (l.cierre ? '<span>' + t('cierra', 'cierra {f}', { f: esc(fecha(l.cierre)) }) + '</span>' : '') + '</div></div>';
+      '<div class="pie">' + verbo(l.p) + sello + sem + '<span class="mo">' + t('momio', 'momio {m}', { m: esc('\u200e' + l.momio) }) + '</span><span>' + t('gana', '$100 al «Sí» ganan ${x}', { x: gana(l.p) }) + '</span>' + (l.delgado ? '<span>' + t('delgado', 'mercado delgado') + '</span>' : '') + (l.cierre ? '<span>' + t('cierra', 'cierra {f}', { f: esc(fecha(l.cierre)) }) + '</span>' : '') + '</div></div>';
   }
   function tarjeta(e) {
     const chips = e.paises.map(n => '<span class="chip">' + esc(pais(n)) + '</span>').join('') +
@@ -455,13 +520,51 @@ async function arranca() {
       '<p style="font-size:12.5px;margin:8px 0 0">' + t('r_fij', 'Fijado el {f} por el {s}.', { f: esc(fecha(R.fecha + 'T12:00:00Z')), s: '<a href="' + esc(R.url) + '" target="_blank" rel="noopener">' + esc(R.fuente) + '</a>' }) + (Date.now() > prox ? ' <b>Revisar: ya debería haber un anuncio nuevo.</b>' : '') + '</p>';
   }
 
+  // --- tipos de mercado ---
+  const TIPOS = [['catastrofe', tx('t_cat', 'Guerra y catástrofe')], ['poder', tx('t_pod', 'Quién manda')], ['todo', tx('t_todo', 'Todo')]];
+  $('#tipos').innerHTML = TIPOS.map(x => '<button data-k="' + x[0] + '"' + (x[0] === ST.tipo ? ' class="on"' : '') + '>' + esc(x[1]) +
+    ' <span class="mo">' + TODOS.filter(e => x[0] === 'todo' || tipoDe(e) === x[0]).length + '</span></button>').join('');
+  $('#tipos').onclick = ev => { const b = ev.target.closest('button'); if (b && b.dataset.k !== ST.tipo) { ST.tipo = b.dataset.k; arranca(); } };
+
+  // --- parte de hoy: tres mercados de guerra y catástrofe, dichos en frase ---
+  const CL = [];
+  TODOS.filter(e => tipoDe(e) === 'catastrofe').forEach(e => e.lineas.forEach(l => { if (!l.delgado) CL.push({ e, l }); }));
+  const usados = new Set(), picos = [];
+  const toma = (k, es, x) => { if (x && !usados.has(x.e.id)) { usados.add(x.e.id); picos.push({ k, es, x }); } };
+  const porDinero = [...CL].sort((a, b) => b.l.vol24 - a.l.vol24);
+  toma('p_din', 'Donde más dinero se movió hoy', porDinero[0]);
+  toma('p_mov', 'Lo que más se movió en 24 horas', CL.filter(x => Math.abs(x.l.d1) >= 2 && !usados.has(x.e.id)).sort((a, b) => Math.abs(b.l.d1) - Math.abs(a.l.d1))[0]);
+  toma('p_vol', 'El volado del día', CL.filter(x => x.l.vol24 >= 1000 && Math.abs(x.l.p - 0.5) <= 0.15 && !usados.has(x.e.id)).sort((a, b) => Math.abs(a.l.p - 0.5) - Math.abs(b.l.p - 0.5))[0]);
+  for (const x of porDinero) { if (picos.length >= 3) break; toma('p_tam', 'También se apuesta fuerte', x); }
+  $('#parte').hidden = !picos.length;
+  $('#parteF').textContent = fecha(D.generado);
+  $('#parteIn').innerHTML = picos.map(({ k, es, x }) => {
+    const d = x.l.d1 || 0, ad = Math.abs(d).toFixed(0), cmp = compara(x.l.p);
+    return '<a class="pc" href="#e-' + esc(x.e.id) + '"><span class="pk">' + t(k, es) + '</span><b class="pq" dir="auto">' + esc(tit(x.e)) + '</b>' +
+      (etq(x.e, x.l) ? '<span class="pl" dir="auto">' + esc(etq(x.e, x.l)) + '</span>' : '') +
+      '<span class="pf">' + iconos(x.l.p) + '<span class="pt"><span class="pn">' + esc(frec(x.l.p)) + '</span>' + verbo(x.l.p) +
+      '<span class="mo">' + pct(x.l.p) + (Math.abs(d) >= 2 ? ' · ' + (d > 0 ? t('sube', 'SUBE {n} PTS', { n: ad }) : t('baja', 'BAJA {n} PTS', { n: ad })).toLowerCase() : '') + '</span>' +
+      (cmp ? '<span class="pcm">' + esc(cmp) + '</span>' : '') + '</span></span>' +
+      '<span class="pd mo">' + t('p_hoy', '{d} apostados hoy', { d: esc(dinero(x.l.vol24)) }) + '</span></a>';
+  }).join('');
+  $('#parteIn').onclick = ev => {
+    const a = ev.target.closest('a');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (document.getElementById(id)) return;
+    ev.preventDefault();
+    ST.tipo = 'catastrofe'; ST.q = ''; ST.plazo = 0; ST.pais = null;
+    $('#q').value = ''; $('#plazo').value = '0';
+    arranca().then(() => { const el = document.getElementById(id); if (el) el.scrollIntoView(); });
+  };
+
   // --- cuotas destacadas: política del Sur global y política exterior del Norte ---
   const DS = D.destacadas || {}, NOR = new Set(DS.norte || []), cuantas = DS.por_grupo || 4;
   const lider = e => ({ e, l: e.lineas.reduce((a, b) => b.p > a.p ? b : a) });
   const masDinero = g => g.sort((a, b) => b.vol24 - a.vol24).slice(0, cuantas).map(lider);
   const grupos = [
-    [t('destS', 'Política del Sur global'), masDinero(EV.filter(e => e.paises.length && !e.paises.some(n => NOR.has(n))))],
-    [t('destN', 'Política exterior del Norte global'), masDinero(EV.filter(e => e.paises.length > 1 && e.paises.some(n => NOR.has(n))))]
+    [t('destS', 'Política del Sur global'), masDinero(TODOS.filter(e => e.paises.length && !e.paises.some(n => NOR.has(n))))],
+    [t('destN', 'Política exterior del Norte global'), masDinero(TODOS.filter(e => e.paises.length > 1 && e.paises.some(n => NOR.has(n))))]
   ].filter(g => g[1].length);
   $('#destacadas').hidden = !grupos.length;
   $('#dest').innerHTML = grupos.map(g => '<h3 class="dqg">' + g[0] + '</h3>' + g[1].map(x => '<div class="dq"><a dir="auto" href="#e-' + esc(x.e.id) + '">' + esc(nombre(x)) + '</a>' +

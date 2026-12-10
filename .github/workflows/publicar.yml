@@ -34,6 +34,7 @@ jobs:
       - name: Generar datos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python scripts/build.py
       - name: Foto diaria (un commit al día mantiene vivo el cron)
         run: |
