@@ -239,10 +239,13 @@ MIENTRAS_TANTO = [
 # Crisis que quieres señalar aunque no tengan mercado. Ej.: dict(lugar='...', nota='...')
 SIN_MERCADO = []
 
-# Modelo de GitHub Models para los textos. Si falla, el tablero sale con el texto original.
-MODELO = 'openai/gpt-4.1'
-# Respaldo si GitHub Models falla: Groq, con el secreto GROQ_API_KEY del repositorio.
-MODELO_GROQ = 'openai/gpt-oss-120b'   # Groq retiró llama-3.3-70b-versatile el 16 de agosto de 2026
+# Servicios que redactan los textos, en orden de preferencia:
+# (nombre, URL, modelo, variable con la llave, fecha desde la que redacta; la fecha se muestra en la metodología).
+# GitHub Models contesta "OK" sin JSON en todas las corridas desde el 10-12-2026; se quitó de la lista el 27-12-2026.
+# Groq con openai/gpt-oss-120b está en la lista desde el 10-12-2026 (commit a921944).
+PROVEEDORES = [
+    ('Groq', 'https://api.groq.com/openai/v1/chat/completions', 'openai/gpt-oss-120b', 'GROQ_API_KEY', '2026-12-10'),
+]
 LOTE = 6
 MAX_LLAMADAS = 4
 

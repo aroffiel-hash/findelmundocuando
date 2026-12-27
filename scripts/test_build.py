@@ -127,5 +127,26 @@ class Titulares(unittest.TestCase):
         self.assertEqual(B.foto_en('<p>sin imagen</p>'), '')
 
 
+
+class Redactores(unittest.TestCase):
+    def test_proveedores_desde_config(self):
+        import os
+        antes = os.environ.pop('GROQ_API_KEY', None)
+        try:
+            self.assertEqual(B.proveedores(), [])
+            os.environ['GROQ_API_KEY'] = 'x'
+            self.assertEqual([p[0] for p in B.proveedores()], [n for n, *_ in B.C.PROVEEDORES])
+        finally:
+            os.environ.pop('GROQ_API_KEY', None)
+            if antes is not None:
+                os.environ['GROQ_API_KEY'] = antes
+
+    def test_redactores_cuenta_y_fecha(self):
+        usado = {'a': {'titulo': 't'}, 'b': {'proveedor': 'Groq', 'modelo': 'openai/gpt-oss-120b'},
+                 'c': {'proveedor': 'Otro', 'modelo': 'm'}}
+        r = B.redactores(usado)
+        self.assertEqual(r[0], dict(proveedor='Groq', modelo='openai/gpt-oss-120b', desde='2026-12-10', textos=2))
+        self.assertEqual(r[1]['desde'], '')
+
 if __name__ == '__main__':
     unittest.main()

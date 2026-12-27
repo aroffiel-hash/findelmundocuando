@@ -543,16 +543,9 @@ def limpio(texto, fuente, tope=320):
 
 
 def proveedores():
-    """Servicios que redactan los textos, en orden de preferencia."""
-    lista = []
-    if os.environ.get('GITHUB_TOKEN'):
-        lista.append(('GitHub Models', 'https://models.github.ai/inference/chat/completions',
-                      C.MODELO, os.environ['GITHUB_TOKEN'],
-                      {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}))
-    if os.environ.get('GROQ_API_KEY'):
-        lista.append(('Groq', 'https://api.groq.com/openai/v1/chat/completions',
-                      C.MODELO_GROQ, os.environ['GROQ_API_KEY'], {}))
-    return lista
+    """Servicios que redactan los textos, en orden de preferencia (config.PROVEEDORES), si tienen llave."""
+    return [(nombre, url, modelo, os.environ[var], {}) for nombre, url, modelo, var, _ in C.PROVEEDORES
+            if os.environ.get(var)]
 
 
 def redacta(proveedor, entrada):
@@ -600,6 +593,7 @@ def textos(eventos, cache):
             lin = item.get('lineas') if isinstance(item.get('lineas'), dict) else {}
             previo = cache.get(clave_de(ev)) or {}
             cache[clave_de(ev)] = dict(
+                proveedor=vivos[0][0], modelo=vivos[0][2],
                 titulo=limpio(item.get('titulo'), fuente, 110) or previo.get('titulo', ''),
                 cuenta_si=limpio(item.get('cuenta_si'), fuente),
                 importa=limpio(item.get('importa'), fuente),
@@ -625,6 +619,19 @@ def aplica_textos(eventos, cache):
         ev['titulo'] = m.get('titulo') or t.get('titulo') or ''
         ev['polaridad'] = m.get('polaridad') or t.get('polaridad') or ''
     return usado
+
+
+def redactores(usado):
+    """Quién redactó los textos que se publican: [{proveedor, modelo, desde, textos}]. Los textos guardados antes de
+    registrar el proveedor (10 al 27-12-2026) son de Groq: en ese periodo GitHub Models contestó "OK" sin JSON en
+    todas las corridas, y antes del 10-12-2026 no había textos guardados."""
+    desde = {(n, m): d for n, _, m, _, d in C.PROVEEDORES}
+    cuenta = {}
+    for t in usado.values():
+        k = (t.get('proveedor') or 'Groq', t.get('modelo') or 'openai/gpt-oss-120b')
+        cuenta[k] = cuenta.get(k, 0) + 1
+    return [dict(proveedor=p, modelo=m, desde=desde.get((p, m), ''), textos=n)
+            for (p, m), n in sorted(cuenta.items(), key=lambda x: -x[1])]
 
 
 # ---------- glosario: quién es quién y dónde queda cada lugar ----------
@@ -732,7 +739,7 @@ def main():
                                        for a, t, y, n in obras]) for g, obras in C.LECTURAS],
         metodo=dict(etiquetas=C.ETIQUETAS, min_volumen=C.MIN_VOLUMEN,
                     max_lineas=C.MAX_LINEAS_POR_EVENTO, max_eventos=C.MAX_EVENTOS_POR_SECTOR,
-                    modelo=C.MODELO, horas_titulares=C.TITULARES_HORAS,
+                    redactores=redactores(usado), horas_titulares=C.TITULARES_HORAS,
                     fuentes_titulares=[f for f, _ in C.FUENTES_TITULARES]),
         destacadas=dict(norte=C.NORTE_GLOBAL, por_grupo=C.DESTACADAS_POR_GRUPO),
         glosario=glosario,
