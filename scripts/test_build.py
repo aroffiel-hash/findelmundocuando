@@ -148,5 +148,39 @@ class Redactores(unittest.TestCase):
         self.assertEqual(r[0], dict(proveedor='Groq', modelo='openai/gpt-oss-120b', desde='2026-12-10', textos=2))
         self.assertEqual(r[1]['desde'], '')
 
+
+class Limpio(unittest.TestCase):
+    F = 'Resolves Yes by December 31, 2026, 11:59 PM ET if ten countries sign; 1,000 troops.'
+
+    def test_hora_en_24_h_y_miles(self):
+        self.assertTrue(B.limpio('Antes de las 23:59 del 31 de diciembre de 2026.', self.F))
+        self.assertTrue(B.limpio('Si firman 10 países y hay 1000 soldados.', self.F))
+        self.assertTrue(B.limpio('Con 1.000 soldados.', self.F))
+
+    def test_decimales_no_se_concatenan(self):
+        f = 'December 15, 2026'
+        self.assertEqual(B.limpio('1.5 millones', f), '')
+        self.assertEqual(B.limpio('20.26', f), '')
+        self.assertEqual(B.limpio('Antes del 20 de diciembre.', f), '')
+        self.assertTrue(B.limpio('Antes del 15 de diciembre de 2026.', f))
+
+    def test_miles_solo_de_tres_en_tres(self):
+        self.assertTrue(B.limpio('12.500 personas', 'at least 12,500 people'))
+        self.assertEqual(B.limpio('1.25 personas', 'at least 125 people'), '')
+
+    def test_hora_como_unidad(self):
+        f = 'by December 31, 2026, 11:59 PM ET'
+        self.assertTrue(B.limpio('Antes de las 23:59 del 31 de diciembre de 2026.', f))
+        self.assertTrue(B.limpio('Antes de las 11:59 p. m. del 31 de diciembre de 2026.', f))
+        self.assertEqual(B.limpio('Antes de las 23 horas del 31 de diciembre.', f), '')
+        self.assertEqual(B.limpio('Antes de las 22:59 del 31 de diciembre.', f), '')
+
+    def test_cifra_inventada(self):
+        self.assertEqual(B.limpio('Antes del 15 de enero de 2027.', self.F), '')
+
+    def test_recorte_con_puntos(self):
+        t = B.limpio('palabra ' * 60, self.F, 40)
+        self.assertTrue(t.endswith('…') and len(t) <= 40)
+
 if __name__ == '__main__':
     unittest.main()

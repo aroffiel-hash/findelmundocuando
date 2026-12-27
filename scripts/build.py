@@ -525,7 +525,8 @@ SISTEMA = (
     'distension si implica menos, neutro en otro caso. Reglas de lenguaje: usa "gobierno" para '
     'todos los países y nunca "régimen"; di "Asia Occidental", no "Medio Oriente"; nombra países, '
     'no continentes; sin adjetivos sensacionalistas. No inventes hechos, fechas ni números: usa '
-    'solo lo que viene en el texto recibido.'
+    'solo lo que viene en el texto recibido. Escribe horas y cantidades como vienen en las reglas '
+    '(por ejemplo, 11:59 PM ET).'
 )
 
 
@@ -534,12 +535,65 @@ def clave_de(ev):
     return ev['id'] + ':' + huella
 
 
+PALABRAS_NUM = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7',
+                'eight': '8', 'nine': '9', 'ten': '10', 'eleven': '11', 'twelve': '12'}
+DESCARTES = {}
+
+
+def recorta(t, tope):
+    """Corta en el último espacio antes del tope y marca el corte con '…'."""
+    if len(t) <= tope:
+        return t
+    return t[:tope - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
+HORA = re.compile(r'(?<![\d:])(\d{1,2}):(\d{2})(?:\s*([AaPp])\.?\s*[Mm]\b\.?)?')
+CIFRA = re.compile(r'\d+(?:[.,]\d+)*')
+MILES = re.compile(r'\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*')
+
+
+def cifra(n):
+    """Una cifra tal como se compara: sin separador de miles solo si agrupa exactamente tres dígitos
+    (1.000, 12,500); los decimales quedan tal cual (1.5 no es 15)."""
+    n = n.strip('.,')
+    return re.sub(r'[.,]', '', n) if MILES.fullmatch(n) else n
+
+
+def horas_de(fuente):
+    """Horas de la fuente, cada una válida como unidad: 11:59 PM acepta "11:59" y "23:59"."""
+    validas = set()
+    for h, m, ampm in HORA.findall(fuente):
+        validas.add('%d:%s' % (int(h), m))
+        if ampm:
+            validas.add('%d:%s' % (int(h) % 12 + (12 if ampm.lower() == 'p' else 0), m))
+    return validas
+
+
+def numeros_de(fuente):
+    """Cifras sueltas de la fuente (las horas no cuentan: un 23 aislado no sale de 11:59 PM),
+    más los números del uno al doce escritos con palabra en inglés."""
+    nums = {cifra(n) for n in CIFRA.findall(HORA.sub(' ', fuente))}
+    nums |= {v for k, v in PALABRAS_NUM.items() if re.search(r'\b%s\b' % k, fuente, re.I)}
+    return nums
+
+
 def limpio(texto, fuente, tope=320):
-    t = ' '.join(str(texto or '').split())[:tope]
-    for n in re.findall(r'\d[\d.,]*', t):
-        if n.strip('.,') not in fuente:
-            return ''
+    """Texto del modelo, o '' si trae una cifra u hora que no está en la fuente.
+    Se compara cifra por cifra, no como subcadena: "20" no sale de "2026"."""
+    t = recorta(' '.join(str(texto or '').split()), tope)
+    horas, nums = horas_de(fuente), numeros_de(fuente)
+    for h, m, _ in HORA.findall(t):
+        if '%d:%s' % (int(h), m) not in horas:
+            return _descarta('%s:%s' % (h, m))
+    for n in CIFRA.findall(HORA.sub(' ', t)):
+        if cifra(n) not in nums:
+            return _descarta(n.strip('.,'))
     return t
+
+
+def _descarta(n):
+    DESCARTES[n] = DESCARTES.get(n, 0) + 1
+    return ''
 
 
 def proveedores():
@@ -563,7 +617,9 @@ def redacta(proveedor, entrada):
 def textos(eventos, cache):
     """Pide los textos que faltan. Una 'semilla' (solo título) también cuenta como faltante."""
     vivos = proveedores()
-    pendientes = [e for e in eventos if cache.get(clave_de(e), {'semilla': True}).get('semilla')]
+    # Faltantes: sin texto, 'semilla', o con cuenta_si vacío que aún no se reintentó (una sola vez).
+    pendientes = [e for e in eventos if cache.get(clave_de(e), {'semilla': True}).get('semilla')
+                  or (not cache[clave_de(e)].get('cuenta_si') and not cache[clave_de(e)].get('reintentado'))]
     if not vivos or not pendientes:
         return
     pendientes.sort(key=lambda e: (e['tipo'] != 'catastrofe', -e['vol24']))
@@ -593,7 +649,7 @@ def textos(eventos, cache):
             lin = item.get('lineas') if isinstance(item.get('lineas'), dict) else {}
             previo = cache.get(clave_de(ev)) or {}
             cache[clave_de(ev)] = dict(
-                proveedor=vivos[0][0], modelo=vivos[0][2],
+                proveedor=vivos[0][0], modelo=vivos[0][2], reintentado=bool(previo),
                 titulo=limpio(item.get('titulo'), fuente, 110) or previo.get('titulo', ''),
                 cuenta_si=limpio(item.get('cuenta_si'), fuente),
                 importa=limpio(item.get('importa'), fuente),
@@ -750,6 +806,8 @@ def main():
     escribe(DATOS / 'textos.json', usado)
     escribe(SITIO / 'foto.json', dict(fecha=salida['generado'],
                                        lineas={l['id']: l['p'] for e in eventos for l in e['lineas']}))
+    if DESCARTES:
+        print('Textos descartados por cifras que no están en la fuente:', DESCARTES)
     for a in AVISOS:
         print('AVISO:', a)
     print('Listo: site/data.json')
