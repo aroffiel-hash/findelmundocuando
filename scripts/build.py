@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -605,7 +606,9 @@ def proveedores():
 
 def redacta(proveedor, entrada):
     _, url, modelo, token, extra = proveedor
-    cuerpo = json.dumps(dict(model=modelo, temperature=0.2, messages=[
+    # Modo JSON de Groq (console.groq.com/docs/structured-outputs, 27-12-2026: lo admiten todos los modelos y exige
+    # que la instrucción pida JSON, como hace SISTEMA). Si el modelo no logra JSON válido, Groq responde 400.
+    cuerpo = json.dumps(dict(model=modelo, temperature=0.2, response_format=dict(type='json_object'), messages=[
         dict(role='system', content=SISTEMA),
         dict(role='user', content=json.dumps(entrada, ensure_ascii=False))])).encode('utf-8')
     cabeceras = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
@@ -613,9 +616,21 @@ def redacta(proveedor, entrada):
     d = pedir(url, cuerpo, cabeceras, 120)
     USO['tokens'] = (d.get('usage') or {}).get('total_tokens')
     crudo = d['choices'][0]['message']['content']
-    return json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
+    obj = json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
+    if not isinstance(obj, dict) or not isinstance(obj.get('eventos'), list):
+        raise ValueError('la respuesta no trae la lista "eventos"')
+    return obj
 
 
+def es_de_formato(err):
+    """La respuesta llegó pero no sirve: JSON inválido o sin la forma pedida, o el 400 con que Groq avisa que el
+    modelo no logró JSON válido. No descarta al proveedor. Un 401, 403, 429, otro error HTTP o de red, sí."""
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code == 400
+    return isinstance(err, (ValueError, KeyError, IndexError, TypeError, AttributeError))
+
+
+GENERADOS = []           # ids de los eventos con texto generado en esta corrida
 USO = {'tokens': None}   # tokens de la última llamada, según el proveedor
 
 
@@ -654,15 +669,30 @@ def textos(eventos, cache, dormir=time.sleep, reloj=time.monotonic):
         entrada = [dict(id=e['id'], titulo=e['titulo_en'], reglas=e['letra'][:700],
                         lineas=[dict(id=l['id'], texto=l['etiqueta'] or l['pregunta'])
                                 for l in e['lineas']]) for e in lote]
-        obj = None
+        obj, malos = None, 0
         while vivos and obj is None:
+            USO['tokens'] = None
             try:
                 obj = redacta(vivos[0], entrada)
             except Exception as err:
+                if es_de_formato(err):
+                    # un reintento de este lote; si vuelve a fallar, se sigue con los demás lotes
+                    malos += 1
+                    historial.append((reloj(), USO['tokens'] or C.TOKENS_SI_NO_SE_SABE))
+                    if malos < 2:
+                        espera = espera_para_llamar(historial, reloj())
+                        if espera:
+                            dormir(espera)
+                        continue
+                    AVISOS.append('Un lote de %d textos sin generar con %s (formato inválido dos veces): %s'
+                                  % (len(lote), vivos[0][0], err))
+                    break
                 AVISOS.append('Textos sin generar con %s: %s' % (vivos[0][0], err))
                 vivos.pop(0)
-        if obj is None:
+        if not vivos:
             return
+        if obj is None:
+            continue
         historial.append((reloj(), USO['tokens'] or C.TOKENS_SI_NO_SE_SABE))
         por_id = {e['id']: e for e in lote}
         for item in obj.get('eventos') or []:
@@ -674,6 +704,7 @@ def textos(eventos, cache, dormir=time.sleep, reloj=time.monotonic):
             pol = item.get('polaridad')
             lin = item.get('lineas') if isinstance(item.get('lineas'), dict) else {}
             previo = cache.get(clave_de(ev)) or {}
+            GENERADOS.append(ev['id'])
             cache[clave_de(ev)] = dict(
                 proveedor=vivos[0][0], modelo=vivos[0][2], reintentado=bool(previo),
                 titulo=limpio(item.get('titulo'), fuente, 110) or previo.get('titulo', ''),
@@ -831,6 +862,8 @@ def main():
     escribe(DATOS / 'textos.json', usado)
     escribe(SITIO / 'foto.json', dict(fecha=salida['generado'],
                                        lineas={l['id']: l['p'] for e in eventos for l in e['lineas']}))
+    print('Textos generados en esta corrida: %d; publicados con "cuenta si" vacío: %d de %d'
+          % (len(GENERADOS), sum(1 for e in eventos if not (e.get('cuenta_si') or '').strip()), len(eventos)))
     if DESCARTES:
         print('Textos descartados por cifras que no están en la fuente:', DESCARTES)
     for a in AVISOS:

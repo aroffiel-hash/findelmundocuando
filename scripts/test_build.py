@@ -189,6 +189,91 @@ class Pausas(unittest.TestCase):
         self.assertLess(ahora[0], 200)                       # y la corrida no se alarga más de unos minutos
 
 
+class FormatoInvalido(unittest.TestCase):
+    """Un JSON inválido no descarta al proveedor: un reintento del lote y, si vuelve a fallar, los demás lotes siguen.
+    Un 401, 403 o 429 sí lo descarta para toda la corrida."""
+
+    def corre(self, respuestas, lotes=3):
+        import os
+        eventos = [dict(id=str(i), tipo='otro', vol24=100 - i, titulo_en='T%d' % i, letra='Rules %d' % i, lineas=[])
+                   for i in range(B.C.LOTE * lotes)]
+        self.pedidos = []
+
+        def redacta(proveedor, entrada):
+            self.pedidos.append([e['id'] for e in entrada])
+            r = respuestas.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return {'eventos': [dict(id=e['id'], titulo='Título', cuenta_si='', importa='') for e in entrada]}
+        antes = (B.redacta, os.environ.get('GROQ_API_KEY'), list(B.AVISOS))
+        B.redacta, os.environ['GROQ_API_KEY'] = redacta, 'x'
+        del B.AVISOS[:]
+        try:
+            cache = {}
+            B.textos(eventos, cache, dormir=lambda s: None, reloj=lambda: 0)
+            return cache, list(B.AVISOS)
+        finally:
+            B.redacta = antes[0]
+            B.AVISOS[:] = antes[2]
+            if antes[1] is None:
+                del os.environ['GROQ_API_KEY']
+            else:
+                os.environ['GROQ_API_KEY'] = antes[1]
+
+    def http(self, codigo):
+        import urllib.error
+        return urllib.error.HTTPError('https://x', codigo, 'x', {}, None)
+
+    def test_json_invalido_se_reintenta_una_vez(self):
+        cache, avisos = self.corre([ValueError("Expecting ',' delimiter"), 'ok', 'ok', 'ok'])
+        self.assertEqual(len(cache), 18)                       # los tres lotes tienen texto
+        self.assertEqual(self.pedidos[0], self.pedidos[1])     # el reintento es del mismo lote
+        self.assertEqual(avisos, [])
+
+    def test_dos_fallos_de_formato_saltan_el_lote_y_siguen(self):
+        cache, avisos = self.corre([ValueError('JSON'), self.http(400), 'ok', 'ok'])
+        self.assertEqual(len(cache), 12)                       # el primer lote queda sin texto; los otros dos, sí
+        self.assertEqual(len(self.pedidos), 4)
+        self.assertEqual(len(avisos), 1)
+        self.assertIn('formato inválido dos veces', avisos[0])
+
+    def test_401_403_y_429_descartan_al_proveedor(self):
+        for codigo in (401, 403, 429):
+            cache, avisos = self.corre([self.http(codigo), 'ok', 'ok'])
+            self.assertEqual((len(cache), len(self.pedidos)), (0, 1), codigo)
+            self.assertIn('HTTP Error %d' % codigo, avisos[0])
+        cache, avisos = self.corre(['ok', self.http(429), 'ok'])
+        self.assertEqual((len(cache), len(self.pedidos)), (6, 2))   # lo ya generado se conserva
+
+    def test_es_de_formato(self):
+        self.assertTrue(B.es_de_formato(ValueError('x')))
+        self.assertTrue(B.es_de_formato(KeyError('choices')))
+        self.assertTrue(B.es_de_formato(self.http(400)))
+        for codigo in (401, 403, 429, 500, 503):
+            self.assertFalse(B.es_de_formato(self.http(codigo)))
+        self.assertFalse(B.es_de_formato(TimeoutError()))
+
+    def test_redacta_pide_modo_json_y_exige_la_lista(self):
+        visto = {}
+
+        def pedir(url, cuerpo, cabeceras, espera):
+            visto['cuerpo'] = B.json.loads(cuerpo)
+            return {'choices': [{'message': {'content': visto['respuesta']}}], 'usage': {'total_tokens': 1234}}
+        antes = B.pedir
+        B.pedir = pedir
+        try:
+            visto['respuesta'] = '{"eventos": [{"id": "1"}]}'
+            obj = B.redacta(('Groq', 'https://x', 'm', 'llave', {}), [])
+            self.assertEqual(obj['eventos'][0]['id'], '1')
+            self.assertEqual(visto['cuerpo']['response_format'], {'type': 'json_object'})
+            self.assertEqual(B.USO['tokens'], 1234)
+            visto['respuesta'] = '{"otra": 1}'
+            with self.assertRaises(ValueError):
+                B.redacta(('Groq', 'https://x', 'm', 'llave', {}), [])
+        finally:
+            B.pedir = antes
+
+
 class Limpio(unittest.TestCase):
     F = 'Resolves Yes by December 31, 2026, 11:59 PM ET if ten countries sign; 1,000 troops.'
 
