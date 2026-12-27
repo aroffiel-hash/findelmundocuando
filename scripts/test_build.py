@@ -149,6 +149,46 @@ class Redactores(unittest.TestCase):
         self.assertEqual(r[1]['desde'], '')
 
 
+class Pausas(unittest.TestCase):
+    def test_espera_para_llamar(self):
+        # presupuesto: 75 % de 8 mil = 6 mil tokens en cualquier minuto
+        self.assertEqual(B.espera_para_llamar([], 0), 0)
+        self.assertEqual(B.espera_para_llamar([(0, 3000)], 1), 0)                 # 3,000 + 3,000 previstos caben
+        self.assertEqual(B.espera_para_llamar([(0, 3000), (1, 2500)], 2), 58)     # hasta que salga la primera
+        self.assertEqual(B.espera_para_llamar([(0, 3000), (1, 2500)], 70), 0)     # ya pasó el minuto
+        self.assertEqual(B.espera_para_llamar([(0, 7000)], 5), 55)                # una sola llamada enorme
+
+    def test_cuatro_llamadas_no_pasan_de_8_mil_tokens_por_minuto(self):
+        import os
+        eventos = [dict(id=str(i), tipo='otro', vol24=100 - i, titulo_en='T%d' % i, letra='Rules %d' % i, lineas=[])
+                   for i in range(B.C.LOTE * B.C.MAX_LLAMADAS)]
+        usos, hechas, ahora = [3000, 2500, 3500, 3000], [], [0.0]
+
+        def redacta(proveedor, entrada):
+            ahora[0] += 2                                    # cada llamada tarda 2 s
+            hechas.append((ahora[0], usos[len(hechas)]))
+            B.USO['tokens'] = hechas[-1][1]
+            return {'eventos': [dict(id=e['id'], titulo='Título', cuenta_si='', importa='') for e in entrada]}
+
+        def dormir(s):
+            ahora[0] += s
+        antes_redacta, antes_llave = B.redacta, os.environ.get('GROQ_API_KEY')
+        B.redacta, os.environ['GROQ_API_KEY'] = redacta, 'x'
+        try:
+            cache = {}
+            B.textos(eventos, cache, dormir=dormir, reloj=lambda: ahora[0])
+        finally:
+            B.redacta = antes_redacta
+            if antes_llave is None:
+                del os.environ['GROQ_API_KEY']
+            else:
+                os.environ['GROQ_API_KEY'] = antes_llave
+        self.assertEqual((len(cache), len(hechas)), (24, 4))
+        for t0, _ in hechas:                                 # en ningún minuto se pasa del límite
+            self.assertLessEqual(sum(u for t, u in hechas if t0 <= t < t0 + 60), B.C.TOKENS_POR_MINUTO)
+        self.assertLess(ahora[0], 200)                       # y la corrida no se alarga más de unos minutos
+
+
 class Limpio(unittest.TestCase):
     F = 'Resolves Yes by December 31, 2026, 11:59 PM ET if ten countries sign; 1,000 troops.'
 

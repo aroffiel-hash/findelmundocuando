@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -610,11 +611,30 @@ def redacta(proveedor, entrada):
     cabeceras = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
     cabeceras.update(extra)
     d = pedir(url, cuerpo, cabeceras, 120)
+    USO['tokens'] = (d.get('usage') or {}).get('total_tokens')
     crudo = d['choices'][0]['message']['content']
     return json.loads(crudo[crudo.index('{'):crudo.rindex('}') + 1])
 
 
-def textos(eventos, cache):
+USO = {'tokens': None}   # tokens de la última llamada, según el proveedor
+
+
+def espera_para_llamar(historial, ahora):
+    """Segundos que hay que esperar antes de la siguiente llamada para que, en cualquier minuto, los tokens no pasen
+    de C.TOKENS_POR_MINUTO * C.MARGEN_TOKENS. `historial`: [(segundo, tokens)] de las llamadas hechas. La siguiente
+    se supone tan grande como la mayor que se ha visto (o C.TOKENS_SI_NO_SE_SABE si no hay dato)."""
+    tope = C.TOKENS_POR_MINUTO * C.MARGEN_TOKENS
+    previstos = max([u for _, u in historial] + [0]) or C.TOKENS_SI_NO_SE_SABE
+    espera = 0
+    for t, _ in sorted(historial):
+        dentro = sum(u for ti, u in historial if ti > ahora + espera - 60)
+        if dentro + previstos <= tope:
+            break
+        espera = max(espera, t + 60 - ahora)     # hasta que esa llamada salga del último minuto
+    return max(0, math.ceil(espera))
+
+
+def textos(eventos, cache, dormir=time.sleep, reloj=time.monotonic):
     """Pide los textos que faltan. Una 'semilla' (solo título) también cuenta como faltante."""
     vivos = proveedores()
     # Faltantes: sin texto, 'semilla', o con cuenta_si vacío que aún no se reintentó (una sola vez).
@@ -624,8 +644,13 @@ def textos(eventos, cache):
         return
     pendientes.sort(key=lambda e: (e['tipo'] != 'catastrofe', -e['vol24']))
     pendientes = pendientes[:C.LOTE * C.MAX_LLAMADAS]
+    historial = []
     for i in range(0, len(pendientes), C.LOTE):
+        espera = espera_para_llamar(historial, reloj())   # entre llamadas, nunca después de la última
+        if espera:
+            dormir(espera)
         lote = pendientes[i:i + C.LOTE]
+        USO['tokens'] = None
         entrada = [dict(id=e['id'], titulo=e['titulo_en'], reglas=e['letra'][:700],
                         lineas=[dict(id=l['id'], texto=l['etiqueta'] or l['pregunta'])
                                 for l in e['lineas']]) for e in lote]
@@ -638,6 +663,7 @@ def textos(eventos, cache):
                 vivos.pop(0)
         if obj is None:
             return
+        historial.append((reloj(), USO['tokens'] or C.TOKENS_SI_NO_SE_SABE))
         por_id = {e['id']: e for e in lote}
         for item in obj.get('eventos') or []:
             ev = por_id.get(str(item.get('id')))
@@ -656,7 +682,6 @@ def textos(eventos, cache):
                 polaridad=pol if pol in ('escalada', 'distension', 'neutro') else 'neutro',
                 lineas={str(k): limpio(v, fuente, 60) for k, v in lin.items()},
             )
-        time.sleep(1)
 
 
 def aplica_textos(eventos, cache):

@@ -248,6 +248,12 @@ PROVEEDORES = [
 ]
 LOTE = 6
 MAX_LLAMADAS = 4
+# Capa gratuita de Groq para openai/gpt-oss-120b (console.groq.com/docs/rate-limits, 27-12-2026): 8 mil tokens por
+# minuto, por organización. Antes de cada llamada se espera lo necesario para que, en cualquier minuto, los tokens
+# de las llamadas hechas más los previstos para la siguiente no pasen del límite con margen (build.espera_para_llamar).
+TOKENS_POR_MINUTO = 8000
+MARGEN_TOKENS = 0.75          # se usa como máximo esta parte del límite por minuto
+TOKENS_SI_NO_SE_SABE = 4000   # si la respuesta no trae el uso, se supone una llamada grande
 
 
 # ---------- Titulares (la tira de noticias) ----------
