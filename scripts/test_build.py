@@ -89,6 +89,22 @@ class Glosario(unittest.TestCase):
         self.assertEqual(g('Tshisekedi out as President of the DRC by December 31, 2026?', ['180']), ['p-180'])
 
 
+class Modelo(unittest.TestCase):
+    def test_fecha_inventada(self):
+        f = B.sin_fecha_inventada
+        self.assertEqual(f('¿Invadirá Rusia a un país de la OTAN antes del 31 de diciembre de 2025?', 'Will Russia invade a NATO country by...?'), '¿Invadirá Rusia a un país de la OTAN?')
+        self.assertEqual(f('¿Firmará Ucrania un acuerdo de paz con Rusia antes de la fecha indicada?', 'Ukraine signs peace deal with Russia by...?'), '¿Firmará Ucrania un acuerdo de paz con Rusia?')
+        self.assertEqual(f('¿Quedará libre Bolsonaro antes del 31 de marzo de 2027?', 'Jair Bolsonaro released from custody by March 31, 2027?'), '¿Quedará libre Bolsonaro antes del 31 de marzo de 2027?')
+        self.assertEqual(f(None, 'x'), '')
+
+    def test_fechas_por_codigo(self):
+        ev = dict(id='1', titulo_en='Houthis enter Aden by...?', letra='', lineas=[dict(id='a', etiqueta='December 31, 2026', etiqueta_es='antes del 31 de diciembre de 2026'), dict(id='b', etiqueta='Marine Le Pen', etiqueta_es='Marine Le Pen')])
+        cache = {B.clave_de(ev): dict(titulo='¿Entran antes del 1 de enero de 2020?', cuenta_si='x', importa='y', polaridad='escalada', lineas={'a': '31 dic 2026', 'b': 'Le Pen'})}
+        B.aplica_textos([ev], cache)
+        self.assertEqual(ev['lineas'][0]['etiqueta_es'], 'antes del 31 de diciembre de 2026')
+        self.assertEqual(ev['lineas'][1]['etiqueta_es'], 'Le Pen')
+
+
 class Titulares(unittest.TestCase):
     def test_paises_en_espanol(self):
         self.assertEqual(B.paises_titular('Israel bombardea el sur de Líbano'), ['376', '422'])

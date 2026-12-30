@@ -9,7 +9,6 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -520,7 +519,8 @@ SISTEMA = (
     'Polymarket con título, reglas de resolución y líneas. Devuelve SOLO un objeto JSON con esta '
     'forma: {"eventos":[{"id":"...","titulo":"...","lineas":{"<id de línea>":"..."},'
     '"cuenta_si":"...","importa":"...","polaridad":"escalada|distension|neutro"}]}. '
-    'titulo: la pregunta en español claro, máximo 90 caracteres. lineas: una etiqueta corta '
+    'titulo: la pregunta en español claro, máximo 90 caracteres; si el título original no trae fecha '
+    '(por ejemplo, termina en "by...?"), no pongas ninguna fecha en el título. lineas: una etiqueta corta '
     '(máximo 40 caracteres) por cada línea recibida. cuenta_si: en una o dos frases, qué tiene que '
     'pasar exactamente para que se resuelva como Sí, según las reglas. importa: una frase sobre a '
     'quién afectaría y cómo. polaridad: escalada si que ocurra implica más violencia o daño, '
@@ -657,7 +657,10 @@ def textos(eventos, cache, dormir=time.sleep, reloj=time.monotonic):
                   or (not cache[clave_de(e)].get('cuenta_si') and not cache[clave_de(e)].get('reintentado'))]
     if not vivos or not pendientes:
         return
-    pendientes.sort(key=lambda e: (e['tipo'] != 'catastrofe', -e['vol24']))
+    manual = carga(DATOS / 'titulos.json')
+    # Primero lo que saldría en inglés (sin título a mano ni del modelo), luego catástrofe, luego dinero.
+    con_titulo = lambda e: bool((manual.get(e['titulo_en']) or {}).get('titulo') or (cache.get(clave_de(e)) or {}).get('titulo'))
+    pendientes.sort(key=lambda e: (con_titulo(e), e['tipo'] != 'catastrofe', -e['vol24']))
     pendientes = pendientes[:C.LOTE * C.MAX_LLAMADAS]
     historial = []
     for i in range(0, len(pendientes), C.LOTE):
@@ -715,6 +718,13 @@ def textos(eventos, cache, dormir=time.sleep, reloj=time.monotonic):
             )
 
 
+def sin_fecha_inventada(titulo, titulo_en):
+    """El modelo a veces mete en el título una fecha que la pregunta original no trae (y se equivoca). Se la quita."""
+    if not titulo or re.search(r'\d', titulo_en):
+        return titulo or ''
+    return re.sub(r'\s+(?:antes|hasta|para)\s+(?:de la|del|de|el|la)\s+[^?¿]*?(?=\?|$)', '', titulo).strip()
+
+
 def aplica_textos(eventos, cache):
     """Pone los textos en español. data/titulos.json (escrito a mano) manda sobre el modelo."""
     manual = carga(DATOS / 'titulos.json')
@@ -727,8 +737,10 @@ def aplica_textos(eventos, cache):
             ev['cuenta_si'] = t.get('cuenta_si') or ''
             ev['importa'] = t.get('importa') or ''
             for l in ev['lineas']:
-                l['etiqueta_es'] = (t.get('lineas') or {}).get(l['id']) or l['etiqueta_es']
-        ev['titulo'] = m.get('titulo') or t.get('titulo') or ''
+                # Las fechas las escribe el código ("antes del 31 de diciembre"); el modelo solo nombra lo demás.
+                if not fecha_es(l['etiqueta']):
+                    l['etiqueta_es'] = (t.get('lineas') or {}).get(l['id']) or l['etiqueta_es']
+        ev['titulo'] = m.get('titulo') or sin_fecha_inventada(t.get('titulo'), ev['titulo_en'])
         ev['polaridad'] = m.get('polaridad') or t.get('polaridad') or ''
     return usado
 

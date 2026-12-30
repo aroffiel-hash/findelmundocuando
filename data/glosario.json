@@ -34,6 +34,19 @@
    ]
   },
   {
+   "id": "taiz",
+   "tipo": "lugar",
+   "t": "Taiz",
+   "q": "¿Qué es Taiz?",
+   "d": "Ciudad del suroeste de Yemen, la tercera más grande del país. Lleva años partida y sitiada: una parte la tiene el gobierno que reconoce la ONU y otra los hutíes.",
+   "claves": "\\btaiz\\b",
+   "iso": "887",
+   "pt": [
+    44.02,
+    13.58
+   ]
+  },
+  {
    "id": "babelmandeb",
    "tipo": "lugar",
    "t": "Estrecho de Bab el-Mandeb",
@@ -89,8 +102,8 @@
    "tipo": "lugar",
    "t": "Ciudades del frente en Ucrania",
    "q": "¿Qué ciudad es esa?",
-   "d": "Krasnopillia, Oríjiv, Kostiantínivka y Vovchansk son ciudades y pueblos de Ucrania sobre la línea de combate. Se apuesta a si el ejército ruso logra entrar o tomarlos.",
-   "claves": "krasnopill|orikhiv|kostyantynivka|vovchansk|which cities will russia",
+   "d": "Krasnopillia, Oríjiv, Kostiantínivka, Druzhkivka y Vovchansk son ciudades y pueblos de Ucrania sobre la línea de combate. Se apuesta a si el ejército ruso logra entrar o tomarlos.",
+   "claves": "krasnopill|orikhiv|kostyantynivka|vovchansk|druzhkivka|which cities will russia",
    "iso": "804"
   },
   {
@@ -157,6 +170,15 @@
    "d": "Primer ministro de Israel. En 2024 la Corte Penal Internacional ordenó arrestarlo por crímenes de guerra y de lesa humanidad en Gaza.",
    "claves": "netanyahu",
    "iso": "376"
+  },
+  {
+   "id": "pahlavi",
+   "tipo": "actor",
+   "t": "Reza Pahlavi",
+   "q": "¿Quién es Reza Pahlavi?",
+   "d": "Hijo del último sha de Irán, el monarca que cayó con la revolución de 1979. Vive exiliado en Estados Unidos y se ofrece para encabezar una transición si cae el gobierno iraní.",
+   "claves": "pahlavi",
+   "iso": "364"
   },
   {
    "id": "xi",
